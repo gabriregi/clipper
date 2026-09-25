@@ -32,7 +32,7 @@ flowchart LR
 
 - **Event-driven, non cron-driven:** il trigger è la notifica di nuovo upload, non un controllo ogni ora. Il polling resta solo come fallback.
 - **Idempotenza:** ogni job ha una chiave deterministica (`source_video_id + stage + version`), così rieseguire un job non crea duplicati né doppi post.
-- **State machine esplicita** per ogni clip: `DISCOVERED → ACQUIRED → CLIPPED → SCORED → APPROVED/REJECTED → SCHEDULED → PUBLISHED → MEASURED`.
+- **State machine esplicita** per ogni clip: `DISCOVERED → ACQUIRED → CLIPPED → SCORED → APPROVED/IN_REVIEW/REJECTED → SCHEDULED → PUBLISHED → MEASURED`, più `FAILED` da cui si riparte dall'ingresso dello stadio fallito (tabella completa in ADR 0002).
 - **Artifact immutabili:** ogni output (transcript JSON, clip MP4, SRT/ASS, metadata JSON) va su storage con path versionato; il DB conserva solo i puntatori.
 - **Human-in-the-loop come ramo, non come passaggio obbligatorio:** il gate umano è un'eccezione instradata dal quality gate (sezione 5).
 - **Provider sostituibili (nuovo):** LLM, ASR, storage e publisher stanno dietro interfacce. Il default è gratuito e locale; un provider a pagamento si può aggiungere in futuro senza toccare il resto.
@@ -400,7 +400,7 @@ Interfacce (Protocol):
 
 ```python
 class LLMProvider(Protocol):
-    def generate_json(self, system: str, user: str, schema: type[BaseModel]) -> BaseModel: ...
+    def generate_json(self, system: str, user: str, schema: type[ModelT]) -> ModelT: ...  # ModelT: TypeVar(bound=BaseModel)
 
 
 class ASRProvider(Protocol):
@@ -414,7 +414,7 @@ class Storage(Protocol):
 
 
 class Publisher(Protocol):
-    platform: str
+    platform: Platform   # StrEnum: youtube | tiktok | instagram
 
     def publish(self, req: PublishRequest) -> PublishResult: ...  # idempotente
 ```
