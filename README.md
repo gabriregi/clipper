@@ -7,4 +7,5 @@ cp .env.example .env
 uv sync --all-extras
 docker compose up -d
 uv run clipper doctor
+uv run clipper db upgrade
 ```

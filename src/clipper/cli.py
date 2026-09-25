@@ -13,6 +13,8 @@ from clipper.logs import configure_logging
 from clipper.settings import get_settings
 
 app = typer.Typer(help="Pipeline di clipping self-hosted.", no_args_is_help=True)
+db_app = typer.Typer(help="Migrazioni del database.", no_args_is_help=True)
+app.add_typer(db_app, name="db")
 
 
 @app.callback()
@@ -34,3 +36,19 @@ def doctor(
         typer.echo(format_report(results, settings))
     if not all(r.ok for r in results):
         raise typer.Exit(code=1)
+
+
+@db_app.command("upgrade")
+def db_upgrade(revision: Annotated[str, typer.Argument()] = "head") -> None:
+    """Applica le migrazioni fino a `revision` (default: head)."""
+    from clipper.db import migrate
+
+    migrate.upgrade(get_settings().database_url, revision)
+
+
+@db_app.command("downgrade")
+def db_downgrade(revision: Annotated[str, typer.Argument()]) -> None:
+    """Annulla le migrazioni fino a `revision` (es. `-1` o `base`)."""
+    from clipper.db import migrate
+
+    migrate.downgrade(get_settings().database_url, revision)

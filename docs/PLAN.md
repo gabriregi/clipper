@@ -212,9 +212,11 @@ Un singolo server con Docker Compose basta fino a qualche centinaio di clip al g
 - `source_videos` (video_id, source_id, durata, stato, ingested_at)
 - `clips` (clip_id, source_video_id, start_ms, end_ms, score, sub_scores JSONB, check_results JSONB, stato, storage_path)
 - `reviews` (clip_id, decisione, machine_score, reviewer, ts)
-- `posts` (clip_id, platform, account_id, variant_id, publish_mode, platform_post_id, scheduled_at, published_at)
+- `posts` (clip_id, platform, account_id, variant_id, publish_mode, idempotency_key, status, platform_post_id, permalink, scheduled_at, published_at), univoco su `(clip_id, platform, account_id)`
 - `metrics` (post_id, ts, views, avg_watch_time, completion_rate, likes, shares, comments)
 - `jobs` (idempotency_key, stage, stato, attempts, last_error, updated_at)
+
+Schema effettivo in `src/clipper/db/models.py` e `migrations/` (ADR 0004); `uv run clipper db upgrade` applica le migrazioni.
 
 **Affidabilità:**
 
