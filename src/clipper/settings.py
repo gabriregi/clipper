@@ -7,7 +7,9 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
+import yaml
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -30,7 +32,7 @@ class Settings(BaseSettings):
     s3_access_key: str = "minioadmin"
     s3_secret_key: SecretStr = SecretStr("minioadmin")
     s3_bucket: str = "clipper"
-    s3_region: str = "auto"
+    s3_region: str = "us-east-1"  # "auto" per Cloudflare R2
     ollama_url: str = "http://localhost:11434"
 
     # Strumenti di sistema
@@ -48,3 +50,13 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
+
+
+def load_yaml_config(name: str, config_dir: Path | None = None) -> dict[str, Any]:
+    """Legge `config/<name>.yaml`; soglie, pesi e limiti stanno lì, non nel codice."""
+    directory = config_dir if config_dir is not None else get_settings().config_dir
+    path = directory / f"{name}.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: atteso un mapping YAML")
+    return data

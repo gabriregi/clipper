@@ -15,6 +15,8 @@ from clipper.settings import get_settings
 app = typer.Typer(help="Pipeline di clipping self-hosted.", no_args_is_help=True)
 db_app = typer.Typer(help="Migrazioni del database.", no_args_is_help=True)
 app.add_typer(db_app, name="db")
+storage_app = typer.Typer(help="Object storage.", no_args_is_help=True)
+app.add_typer(storage_app, name="storage")
 
 
 @app.callback()
@@ -52,3 +54,26 @@ def db_downgrade(revision: Annotated[str, typer.Argument()]) -> None:
     from clipper.db import migrate
 
     migrate.downgrade(get_settings().database_url, revision)
+
+
+@storage_app.command("retention")
+def storage_retention(
+    apply: Annotated[bool, typer.Option("--apply", help="Cancella davvero.")] = False,
+) -> None:
+    """Elenca (o con --apply cancella) raw e render scaduti secondo config/storage.yaml."""
+    from datetime import UTC, datetime
+
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.storage.retention import RetentionPolicy, collect_facts, run_retention
+    from clipper.storage.s3 import S3Storage
+
+    settings = get_settings()
+    policy = RetentionPolicy.from_config(settings.config_dir)
+    with make_session_factory(make_engine(settings.database_url))() as session:
+        facts = collect_facts(session, policy)
+    storage = S3Storage.from_settings(settings)
+    expired = run_retention(storage, facts, policy, datetime.now(UTC), dry_run=not apply)
+    for key in expired:
+        typer.echo(key)
+    verb = "cancellati" if apply else "da cancellare (dry run, usa --apply)"
+    typer.echo(f"{len(expired)} oggetti {verb}")

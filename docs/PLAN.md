@@ -204,7 +204,7 @@ Un singolo server con Docker Compose basta fino a qualche centinaio di clip al g
 | Notifiche e review | bot Telegram | review dal telefono con inline keyboard; alert sugli errori; pacchetti semi-manuali |
 | Osservabilità | log JSON strutturati (structlog) + Grafana o Metabase self-hosted (+ Sentry free tier, opzionale) | capire dove si blocca la pipeline senza leggere log a mano |
 
-**Retention dello storage (nuovo, per restare nei 10 GB gratuiti):** il raw footage si cancella dopo che tutte le sue clip sono in stato finale; i render MP4 si cancellano 14 giorni dopo la pubblicazione; transcript, metadata e metriche (piccoli) si tengono per sempre, perché sono i dati di training.
+**Retention dello storage (nuovo, per restare nei 10 GB gratuiti):** il raw footage si cancella dopo che tutte le sue clip sono in stato finale; i render MP4 si cancellano 14 giorni dopo la pubblicazione; transcript, metadata e metriche (piccoli) si tengono per sempre, perché sono i dati di training. Regole in `config/storage.yaml`, chiavi `{kind}/{video_id}/{version}/{name}`, comando `clipper storage retention [--apply]` (ADR 0005).
 
 **Data model minimo (Postgres):**
 

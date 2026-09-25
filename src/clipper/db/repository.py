@@ -40,7 +40,7 @@ class NotFoundError(LookupError):
     pass
 
 
-def _aware(dt: datetime | None) -> datetime | None:
+def ensure_aware(dt: datetime | None) -> datetime | None:
     """SQLite non conserva il fuso: i valori salvati sono sempre UTC."""
     if dt is None or dt.tzinfo is not None:
         return dt
@@ -116,7 +116,7 @@ def get_source_video(session: Session, video_id: str) -> SourceVideo | None:
     row = session.get(SourceVideoRow, video_id)
     if row is None:
         return None
-    ingested_at = _aware(row.ingested_at)
+    ingested_at = ensure_aware(row.ingested_at)
     assert ingested_at is not None
     return SourceVideo(
         video_id=row.video_id,
@@ -124,7 +124,7 @@ def get_source_video(session: Session, video_id: str) -> SourceVideo | None:
         title=row.title,
         duration_s=row.duration_s,
         is_live=row.is_live,
-        published_at=_aware(row.published_at),
+        published_at=ensure_aware(row.published_at),
         ingested_at=ingested_at,
         state=ClipState(row.state),
     )

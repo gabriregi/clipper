@@ -1,0 +1,8 @@
+# Layout e retention dell'object storage (PLAN §8, ADR 0005).
+retention:
+  # Render MP4 cancellati N giorni dopo la prima pubblicazione della clip.
+  render_days_after_publish: 14
+  # Raw footage cancellato quando tutte le clip del video sono in uno di questi stati.
+  raw_release_states: [REJECTED, PUBLISHED, MEASURED]
+
+presigned_url_ttl_s: 3600
