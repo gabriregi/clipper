@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from clipper.settings import Settings
@@ -28,7 +30,7 @@ def test_env_example_matches_settings() -> None:
     root = Path(__file__).resolve().parents[2]
     documented = {
         line.split("=", 1)[0]
-        for line in (root / ".env.example").read_text().splitlines()
+        for line in (root / ".env.example").read_text(encoding="utf-8").splitlines()
         if line and not line.startswith("#")
     }
     fields = {name.upper() for name in Settings.model_fields} - {"CONFIG_DIR"}
@@ -38,6 +40,13 @@ def test_env_example_matches_settings() -> None:
 def test_env_example_keeps_safe_defaults() -> None:
     from pathlib import Path
 
-    text = (Path(__file__).resolve().parents[2] / ".env.example").read_text()
+    text = (Path(__file__).resolve().parents[2] / ".env.example").read_text(encoding="utf-8")
     assert "DRY_RUN=true" in text
     assert "KILL_SWITCH=true" in text
+
+
+def test_env_file_with_bom(tmp_path: Path) -> None:
+    env = tmp_path / ".env"
+    env.write_bytes("\ufeffREDIS_URL=redis://bom:6379/0\n".encode())
+    settings = Settings(_env_file=env)  # type: ignore[call-arg]
+    assert settings.redis_url == "redis://bom:6379/0"

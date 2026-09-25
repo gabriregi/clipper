@@ -192,7 +192,7 @@ Un singolo server con Docker Compose basta fino a qualche centinaio di clip al g
 
 | Componente | Scelta consigliata (gratuita) | Perché |
 |---|---|---|
-| Compute | **Oracle Cloud Always Free** (istanza ARM Ampere, fino a 4 OCPU e 24 GB RAM) oppure il vostro PC di casa + Docker Compose | costo zero; 24 GB di RAM reggono un LLM 7B quantizzato; verificate i limiti attuali del free tier |
+| Compute | **Oracle Cloud Always Free** (istanza ARM Ampere, fino a 4 OCPU e 24 GB RAM) oppure il vostro PC di casa + Docker Compose. **Scelta attuale: PC Windows con 32 GB, servizi in Docker Desktop, Ollama e Python nativi** (ADR 0003, `docs/SETUP-windows.md`) | costo zero; 24 GB di RAM reggono un LLM 7B quantizzato; verificate i limiti attuali del free tier |
 | GPU (opzionale) | GPU di casa, worker dedicato che si collega alla stessa Redis | zero costi ricorrenti; la pipeline funziona anche senza |
 | Esposizione endpoint | Cloudflare Tunnel | HTTPS gratuito per WebSub e bot, senza IP pubblico |
 | Orchestrazione | Python + RQ (fase 1) → Prefect OSS (fase 3) | RQ è minimale; Prefect dà retry, scheduling e osservabilità in Python |
@@ -400,7 +400,9 @@ Interfacce (Protocol):
 
 ```python
 class LLMProvider(Protocol):
-    def generate_json(self, system: str, user: str, schema: type[ModelT]) -> ModelT: ...  # ModelT: TypeVar(bound=BaseModel)
+    def generate_json(
+        self, system: str, user: str, schema: type[ModelT]
+    ) -> ModelT: ...  # ModelT: TypeVar(bound=BaseModel)
 
 
 class ASRProvider(Protocol):
@@ -414,7 +416,7 @@ class Storage(Protocol):
 
 
 class Publisher(Protocol):
-    platform: Platform   # StrEnum: youtube | tiktok | instagram
+    platform: Platform  # StrEnum: youtube | tiktok | instagram
 
     def publish(self, req: PublishRequest) -> PublishResult: ...  # idempotente
 ```

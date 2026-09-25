@@ -7,15 +7,18 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # La produzione gira su Windows (ADR 0003): i test unitari girano su entrambi.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
           enable-cache: true
-      - name: Installa ffmpeg (con libass)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: uv sync --all-extras --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -36,7 +39,7 @@ jobs:
       - run: uv sync --all-extras --locked
       - name: Avvia i servizi
         run: |
-          docker compose up -d --wait postgres redis minio ollama
+          docker compose --profile ollama up -d --wait postgres redis minio ollama
           docker compose run --rm minio-init
       - run: uv run clipper doctor
       - run: uv run pytest -m integration
@@ -44,4 +47,4 @@ jobs:
         if: failure()
         run: docker compose logs
       - if: always()
-        run: docker compose down -v
+        run: docker compose --profile ollama down -v

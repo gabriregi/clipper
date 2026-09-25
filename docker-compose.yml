@@ -1,4 +1,5 @@
-# Servizi locali per lo sviluppo. `docker compose up -d --wait` e poi `uv run clipper doctor`.
+# Servizi locali. `docker compose up -d` (+ `--profile ollama` se Ollama non è installato nativo),
+# poi `uv run clipper doctor`.
 # I servizi applicativi (api, worker, bot) si aggiungono nei WP che li implementano
 # (WP-04, WP-06, WP-12): vedi docs/decisions/0001-bootstrap.md.
 name: clipper
@@ -67,8 +68,11 @@ services:
         mc mb --ignore-existing "local/$$S3_BUCKET"
     restart: "no"
 
+  # Su Windows conviene Ollama nativo (usa GPU e tutta la RAM): questo servizio parte
+  # solo con `docker compose --profile ollama up -d`. Vedi docs/SETUP-windows.md.
   ollama:
     image: ollama/ollama:latest
+    profiles: ["ollama"]
     ports:
       - "11434:11434"
     volumes:

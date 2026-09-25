@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_compose() -> dict[str, Any]:
-    data: dict[str, Any] = yaml.safe_load((ROOT / "docker-compose.yml").read_text())
+    data: dict[str, Any] = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
     return data
 
 
@@ -35,3 +35,8 @@ def test_ports_match_default_settings() -> None:
     assert "6379:6379" in services["redis"]["ports"]
     assert "9000:9000" in services["minio"]["ports"]
     assert "11434:11434" in services["ollama"]["ports"]
+
+
+def test_ollama_is_optional_profile() -> None:
+    """Su Windows Ollama gira nativo: il container non deve partire di default."""
+    assert load_compose()["services"]["ollama"]["profiles"] == ["ollama"]
