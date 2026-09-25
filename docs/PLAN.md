@@ -312,9 +312,9 @@ Questa sezione trasforma il piano in lavoro eseguibile da uno o più agenti in p
 
 - Python 3.12, gestione dipendenze con `uv`, `pyproject.toml` unico.
 - Qualità: `ruff` (lint + format), `mypy --strict` su `src/`, `pytest` + `pytest-asyncio`.
-- Servizi locali via `docker-compose.yml`: `postgres:16`, `redis:7`, `minio`, `ollama`, più i servizi applicativi `api`, `worker`, `bot`.
+- Servizi locali via `docker-compose.yml`: `postgres:16`, `redis:7`, `minio`, `ollama`, più i servizi applicativi `api`, `worker`, `bot` (aggiunti dai WP che li implementano: WP-06, WP-04, WP-12; vedi ADR 0001).
 - Librerie principali: `fastapi`, `pydantic` v2, `sqlalchemy` 2 + `alembic`, `rq`, `boto3`, `structlog`, `httpx`, `faster-whisper`, `scenedetect`, `opencv-python-headless`, `mediapipe`, `supervision`, `pyloudnorm`, `jiwer`, `imagehash`, `sentence-transformers`, `spacy`, `python-telegram-bot`, `google-api-python-client`, `lightgbm` (solo F4). FFmpeg di sistema con libass.
-- Ogni dipendenza pesante (mediapipe, sentence-transformers, spacy, lightgbm) sta in un extra opzionale di `pyproject.toml` (`[project.optional-dependencies]`), così i test dei moduli leggeri girano senza scaricarla.
+- Ogni dipendenza pesante (mediapipe, sentence-transformers, spacy, lightgbm) sta in un extra opzionale di `pyproject.toml` (`[project.optional-dependencies]`), così i test dei moduli leggeri girano senza scaricarla. L'extra lo aggiunge il WP che introduce la dipendenza.
 
 ### 13.2 Struttura del repository
 
@@ -375,12 +375,21 @@ Tutti gli stadi comunicano solo tramite questi modelli. Un agente che deve cambi
 ```python
 # src/clipper/contracts/states.py
 class ClipState(StrEnum):
-    DISCOVERED = "DISCOVERED"; ACQUIRED = "ACQUIRED"; CLIPPED = "CLIPPED"
-    SCORED = "SCORED"; APPROVED = "APPROVED"; REJECTED = "REJECTED"
-    IN_REVIEW = "IN_REVIEW"; SCHEDULED = "SCHEDULED"
-    PUBLISHED = "PUBLISHED"; MEASURED = "MEASURED"; FAILED = "FAILED"
+    DISCOVERED = "DISCOVERED"
+    ACQUIRED = "ACQUIRED"
+    CLIPPED = "CLIPPED"
+    SCORED = "SCORED"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    IN_REVIEW = "IN_REVIEW"
+    SCHEDULED = "SCHEDULED"
+    PUBLISHED = "PUBLISHED"
+    MEASURED = "MEASURED"
+    FAILED = "FAILED"
+
 
 ALLOWED_TRANSITIONS: dict[ClipState, set[ClipState]]  # transizione illegale -> eccezione
+
 
 def idempotency_key(source_video_id: str, stage: str, version: str, *extra: str) -> str: ...
 ```
@@ -393,17 +402,21 @@ Interfacce (Protocol):
 class LLMProvider(Protocol):
     def generate_json(self, system: str, user: str, schema: type[BaseModel]) -> BaseModel: ...
 
+
 class ASRProvider(Protocol):
     def transcribe(self, audio_path: Path, language: str | None) -> Transcript: ...
+
 
 class Storage(Protocol):
     def put(self, local: Path, key: str) -> str: ...
     def get(self, key: str, local: Path) -> Path: ...
     def presigned_url(self, key: str, ttl_s: int) -> str: ...
 
+
 class Publisher(Protocol):
     platform: str
-    def publish(self, req: PublishRequest) -> PublishResult: ...   # idempotente
+
+    def publish(self, req: PublishRequest) -> PublishResult: ...  # idempotente
 ```
 
 ### 13.4 Backlog in work package
