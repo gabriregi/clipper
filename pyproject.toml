@@ -22,6 +22,7 @@ dependencies = [
 # vedi docs/decisions/0001-bootstrap.md.
 [project.optional-dependencies]
 asr = ["faster-whisper>=1.1"]
+vision = ["scenedetect>=0.6"]  # porta opencv-python (ADR 0010)
 # Librerie CUDA per faster-whisper su GPU NVIDIA (Windows): ADR 0008.
 gpu = [
     "nvidia-cublas-cu12>=12.8; sys_platform == 'win32'",
@@ -73,7 +74,7 @@ plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 # Librerie pesanti senza type hint, importate in modo lazy.
-module = ["faster_whisper.*", "ctranslate2.*"]
+module = ["faster_whisper.*", "ctranslate2.*", "scenedetect.*"]
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]

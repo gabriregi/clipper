@@ -1,0 +1,11 @@
+# ADR 0010 — Generazione dei candidati e cambi scena (WP-09)
+
+Stato: accettato · 2026-09-26
+
+## Decisioni
+- **Il vincolo duro è geometrico, non euristico:** un candidato usa sempre `words[i].start`/`words[j-1].end` per una coppia di indici nel transcript; non esiste un percorso che scelga un istante dentro l'intervallo `[start, end]` di una parola. "Mai tagliare a metà parola" è quindi garantito per costruzione, non verificato a posteriori.
+- **Pool ricco, non un solo candidato per punto di inizio.** Per ogni inizio di frase si generano TUTTI i tagli di fine che rientrano in `[min_duration_s, max_duration_s]` (confini di frase più, se forniti, confini di parola vicini a un cambio scena), non solo "il migliore". La scelta finale è lavoro della fase di scoring (WP-10): darle una sola finestra per punto di partenza l'avrebbe privata delle alternative da confrontare.
+- **Fallback a un confine di parola qualunque** quando nessun punto di taglio "naturale" (frase o scena) rientra nei limiti di durata a partire da un dato inizio — capita con parlato senza punteggiatura o frasi molto lunghe. Resta comunque un confine tra due parole, mai a metà.
+- **PySceneDetect è un modulo separato** (`scene_detect.py`, extra opzionale `vision` con `scenedetect[opencv]`) da `candidates.py`, che riceve i tagli scena già come lista di secondi. Così i test di `generate_candidates` restano puri e veloci (nessuna dipendenza da OpenCV), e chi orchestra la pipeline decide se e quando invocare la detection sul video.
+- **`opencv-python`, non `opencv-python-headless`, nonostante §13.1.** `scenedetect` dichiara `opencv-python` (con i binding GUI) come dipendenza fissa, senza un modo per sostituirla con la variante headless. Su Linux (CI) servono le librerie di sistema `libgl1` e `libglib2.0-0`, altrimenti l'import di `cv2` fallisce; su Windows e macOS il wheel funziona senza librerie aggiuntive. Nessuna funzione GUI viene mai chiamata: `detect_scene_cuts` usa solo l'analisi dei frame.
+- **Verificato con un rilevamento scena vero** (non solo mock): un video sintetico con un taglio netto rosso→blu a 3 s produce esattamente un cambio scena a ~3 s con `AdaptiveDetector`; un video a tinta unita non ne produce nessuno.

@@ -96,7 +96,7 @@ Il processing trasforma un video lungo in N clip renderizzate con score, transcr
 
 1. **Audio extraction:** `ffmpeg -i src.mp4 -vn -ac 1 -ar 16000 audio.wav`.
 2. **ASR con timestamp per parola:** faster-whisper (CTranslate2) con `word_timestamps=True`. Su CPU: `compute_type=int8` e un modello più leggero (`distil-large-v3` o `medium`); su GPU (se ne avete una a casa): `large-v3`, `float16`. Misurate il real-time factor su un video di 10 minuti prima di scegliere il modello. Opzionale: WhisperX per il forced alignment wav2vec2 e diarization con pyannote.audio per sapere chi parla. Output: JSON con `word`, `start`, `end`, `confidence`.
-3. **Candidate generation:** sliding window di 15–60 s allineata ai confini di frase (mai tagliare a metà parola) e ai cambi scena rilevati con PySceneDetect (`AdaptiveDetector`).
+3. **Candidate generation:** sliding window di 15–60 s allineata ai confini di frase (mai tagliare a metà parola) e ai cambi scena rilevati con PySceneDetect (`AdaptiveDetector`). Implementazione in `src/clipper/processing/candidates.py` (puro, senza dipendenze video) e `scene_detect.py` (PySceneDetect, extra `vision`); per ogni inizio di frase si generano tutti i tagli di fine ammissibili, non uno solo (ADR 0010).
 4. **Highlight scoring multi-segnale, in due passaggi (nuovo, per reggere un LLM locale su CPU):**
    - **Pre-filtro economico** su tutti i candidati: segnali audio e visual qui sotto → si tengono i top-K (es. K=15).
    - **LLM locale** solo sui top-K, con output JSON strutturato: `hook_strength`, `standalone_coherence`, `emotional_peak`, `payoff`, `reason`. Il prompt include esempi di clip che hanno performato bene (few-shot dal vostro storico).

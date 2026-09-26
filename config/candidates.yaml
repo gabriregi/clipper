@@ -1,0 +1,6 @@
+# Generazione dei candidati: finestre allineate a frasi e cambi scena (PLAN §4b.3).
+min_duration_s: 15
+max_duration_s: 60
+# Quanto ci si può allontanare da un cambio scena per agganciare la fine di un candidato;
+# oltre questa soglia si sceglie solo in base ai confini di frase.
+scene_snap_tolerance_s: 1.0
