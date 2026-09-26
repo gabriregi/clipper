@@ -99,6 +99,9 @@ class Source(TimestampMixin, Base):
     rules: Mapped[dict[str, Any]] = mapped_column(default=dict, server_default="{}")
     footage_source: Mapped[str | None] = mapped_column(Text)
     rights_confirmed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Bookkeeping della subscription WebSub (WP-06, PLAN §3): quando rinnovata e per quanto.
+    websub_subscribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    websub_lease_seconds: Mapped[int | None] = mapped_column(Integer)
 
 
 class SourceVideoRow(StatefulMixin, TimestampMixin, Base):

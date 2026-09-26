@@ -40,3 +40,14 @@ def test_ports_match_default_settings() -> None:
 def test_ollama_is_optional_profile() -> None:
     """Su Windows Ollama gira nativo: il container non deve partire di default."""
     assert load_compose()["services"]["ollama"]["profiles"] == ["ollama"]
+
+
+def test_api_service_built_from_dockerfile_and_depends_on_its_services() -> None:
+    api = load_compose()["services"]["api"]
+    assert api["build"] == "."
+    assert "8000:8000" in api["ports"]
+    assert set(api["depends_on"]) == {"postgres", "redis"}
+
+
+def test_dockerfile_exists() -> None:
+    assert (ROOT / "Dockerfile").exists()

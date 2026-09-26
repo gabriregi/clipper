@@ -1,0 +1,16 @@
+# Ingestion: filtri, WebSub e fallback RSS (PLAN §3, ADR 0012).
+filters:
+  # Scarta gli Shorts nativi: PLAN dice "< 3 min".
+  min_duration_s: 180
+
+websub:
+  hub_url: https://pubsubhubbub.appspot.com/subscribe
+  # 4 giorni (PLAN §3: "per esempio ogni 4 giorni").
+  lease_seconds: 345600
+  # Rinnova con 12h di anticipo sulla scadenza.
+  renew_margin_s: 43200
+
+# Fallback quando una notifica WebSub va persa (PLAN §3).
+rss_poll_interval_s: 1800
+
+youtube_api_base_url: https://www.googleapis.com/youtube/v3

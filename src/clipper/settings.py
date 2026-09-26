@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     ollama_url: str = "http://localhost:11434"
     ollama_model: str | None = None  # se impostato, sostituisce `model` di config/llm.yaml
 
+    # Ingestion (WP-06): quota gratuita di YouTube Data API, e URL pubblico del webhook
+    # (Cloudflare Tunnel in produzione, PLAN §3) usato per costruire hub.callback.
+    youtube_api_key: str = ""
+    public_base_url: str = "http://localhost:8000"
+
     # Strumenti di sistema
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"

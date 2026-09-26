@@ -20,6 +20,8 @@ storage_app = typer.Typer(help="Object storage.", no_args_is_help=True)
 app.add_typer(storage_app, name="storage")
 queue_app = typer.Typer(help="Coda, retry e kill switch.", no_args_is_help=True)
 app.add_typer(queue_app, name="queue")
+ingestion_app = typer.Typer(help="WebSub e ingestion.", no_args_is_help=True)
+app.add_typer(ingestion_app, name="ingestion")
 
 
 @app.callback()
@@ -149,3 +151,78 @@ def queue_kill_switch(
     elif action != "status":
         raise typer.BadParameter("usa 'on', 'off' o 'status'")
     typer.echo("attivo" if kill_switch.is_active() else "disattivo")
+
+
+@ingestion_app.command("subscribe")
+def ingestion_subscribe(
+    channel_id: Annotated[str, typer.Argument(help="ID canale YouTube.")],
+) -> None:
+    """Sottoscrive (o rinnova) un canale su WebSub e registra la lease nel DB."""
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.db.repository import record_websub_subscription
+    from clipper.ingestion.websub import WebSubConfig, subscription_form
+
+    settings = get_settings()
+    config = WebSubConfig.from_config(settings.config_dir)
+    callback_url = f"{settings.public_base_url.rstrip('/')}/webhooks/youtube"
+    form = subscription_form(channel_id, callback_url, config)
+    response = httpx.post(config.hub_url, data=form, timeout=10.0)
+    response.raise_for_status()
+    now = datetime.now(UTC)
+    with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
+        record_websub_subscription(session, channel_id, now, config.lease_seconds)
+    typer.echo(
+        f"sottoscritto {channel_id} (callback={callback_url}, lease={config.lease_seconds}s)"
+    )
+
+
+@ingestion_app.command("renew")
+def ingestion_renew() -> None:
+    """Rinnova le sorgenti la cui lease WebSub scade entro il margine configurato."""
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.db.repository import record_websub_subscription, sources_due_for_websub_renewal
+    from clipper.ingestion.websub import WebSubConfig, subscription_form
+
+    settings = get_settings()
+    config = WebSubConfig.from_config(settings.config_dir)
+    callback_url = f"{settings.public_base_url.rstrip('/')}/webhooks/youtube"
+    now = datetime.now(UTC)
+    with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
+        due = sources_due_for_websub_renewal(session, now, config.renew_margin_s)
+        for source in due:
+            form = subscription_form(source.source_id, callback_url, config)
+            httpx.post(config.hub_url, data=form, timeout=10.0).raise_for_status()
+            record_websub_subscription(session, source.source_id, now, config.lease_seconds)
+            typer.echo(f"rinnovato {source.source_id}")
+    if not due:
+        typer.echo("nessuna sorgente da rinnovare")
+
+
+@ingestion_app.command("poll-rss")
+def ingestion_poll_rss(
+    channel_id: Annotated[str, typer.Argument(help="ID canale YouTube.")],
+) -> None:
+    """Fallback: legge il feed RSS pubblico del canale (PLAN §3), utile se WebSub non arriva."""
+    import httpx
+
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.ingestion.pipeline import ingest_entries
+    from clipper.ingestion.rss import poll_channel_feed
+    from clipper.queue import BackoffPolicy, JobQueue, make_redis_client
+
+    settings = get_settings()
+    with httpx.Client() as client:
+        entries = poll_channel_feed(client, channel_id)
+    redis = make_redis_client(settings)
+    queue = JobQueue(redis, BackoffPolicy.from_config(settings.config_dir))  # type: ignore[arg-type]
+    with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
+        new_count = ingest_entries(session, queue, entries)
+    typer.echo(f"{len(entries)} video nel feed, {new_count} nuovi")

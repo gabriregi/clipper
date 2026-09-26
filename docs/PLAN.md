@@ -75,7 +75,7 @@ Il trigger migliore è **WebSub** (PubSubHubbub): YouTube invia un POST Atom al 
 - **Drop folder (nuovo, sostituisce l'ingestion via URL di OpusClip):** una cartella sorvegliata (locale o bucket) dove finisce il raw footage scaricato dal brief della campagna; un watcher crea il job `ACQUIRED` appena il file è completo (dimensione stabile per N secondi + checksum).
 - **Download diretto con `yt-dlp`:** tecnicamente semplice, ma i ToS di YouTube vietano il download fuori dalle funzioni previste. Nel codice è un adapter **disattivato di default**, abilitabile solo per sorgenti con `rights_confirmed=true` nella tabella `sources` (sezione 10).
 
-Canali sorgente da tenere in una tabella `sources` (channel_id, priorità, campagna associata, regole di filtro, fonte del raw footage), così aggiungere un creator è un insert, non una modifica al codice.
+Implementazione in `src/clipper/ingestion/` e `src/clipper/api/` (endpoint `/webhooks/youtube`, comandi `clipper ingestion subscribe|renew|poll-rss`, ADR 0012). Canali sorgente da tenere in una tabella `sources` (channel_id, priorità, campagna associata, regole di filtro, fonte del raw footage), così aggiungere un creator è un insert, non una modifica al codice.
 
 ## 4. Processing: il motore di clipping in casa
 

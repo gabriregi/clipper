@@ -1,7 +1,7 @@
 # Servizi locali. `docker compose up -d` (+ `--profile ollama` se Ollama non è installato nativo),
 # poi `uv run clipper doctor`.
-# I servizi applicativi (api, worker, bot) si aggiungono nei WP che li implementano
-# (WP-04, WP-06, WP-12): vedi docs/decisions/0001-bootstrap.md.
+# I servizi applicativi worker e bot si aggiungono nei WP che li implementano (WP-04, WP-12):
+# vedi docs/decisions/0001-bootstrap.md. `api` (endpoint WebSub) è arrivato con WP-06.
 name: clipper
 
 services:
@@ -82,6 +82,23 @@ services:
       interval: 10s
       timeout: 5s
       retries: 20
+
+  # Endpoint WebSub (PLAN §3, WP-06). Non ancora costruito/verificato in questa sessione
+  # (Docker non disponibile qui): controllare al primo `docker compose up`.
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-clipper}:${POSTGRES_PASSWORD:-clipper}@postgres:5432/${POSTGRES_DB:-clipper}
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT_URL: http://minio:9000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 volumes:
   postgres-data:

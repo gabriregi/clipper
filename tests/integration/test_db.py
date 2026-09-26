@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -95,3 +95,43 @@ def test_check_constraint_rejects_unknown_state(session: Session) -> None:
                 "VALUES ('x', 'UC1', now(), 'BOGUS')"
             )
         )
+
+
+def test_enrich_source_video_updates_fields_without_touching_state(session: Session) -> None:
+    repo.upsert_source(session, "UC1")
+    repo.upsert_source_video(session, SourceVideo(video_id="v", source_id="UC1", ingested_at=NOW))
+    session.commit()
+    repo.enrich_source_video(session, "v", title="Real title", duration_s=725.0, is_live=False)
+    session.commit()
+    stored = repo.get_source_video(session, "v")
+    assert stored is not None
+    assert (stored.title, stored.duration_s, stored.state) == (
+        "Real title",
+        725.0,
+        ClipState.DISCOVERED,
+    )
+
+
+def test_enrich_missing_video_raises(session: Session) -> None:
+    with pytest.raises(repo.NotFoundError):
+        repo.enrich_source_video(session, "ghost", title="x", duration_s=1.0, is_live=False)
+
+
+def test_websub_subscription_bookkeeping_and_renewal_query(session: Session) -> None:
+    repo.upsert_source(session, "UC1")
+    repo.upsert_source(session, "UC2")
+    session.commit()
+
+    # UC1 mai sottoscritto, UC2 sottoscritto di recente: solo UC1 è da rinnovare.
+    repo.record_websub_subscription(session, "UC2", NOW, lease_seconds=345600)
+    session.commit()
+    due = repo.sources_due_for_websub_renewal(session, NOW, renew_margin_s=43200)
+    assert {s.source_id for s in due} == {"UC1"}
+
+    # Rinnovando UC1, sparisce dai "da rinnovare"; se poi la lease sta per scadere, ricompare.
+    repo.record_websub_subscription(session, "UC1", NOW, lease_seconds=345600)
+    session.commit()
+    assert repo.sources_due_for_websub_renewal(session, NOW, renew_margin_s=43200) == []
+    almost_expired = NOW + timedelta(seconds=345600 - 43200 + 1)
+    due_later = repo.sources_due_for_websub_renewal(session, almost_expired, renew_margin_s=43200)
+    assert {s.source_id for s in due_later} == {"UC1", "UC2"}

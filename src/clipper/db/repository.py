@@ -6,7 +6,7 @@ SQLite (usato dai test unitari).
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import inspect, select
@@ -137,6 +137,49 @@ def transition_source_video(session: Session, video_id: str, target: ClipState) 
     row.state = transition(ClipState(row.state), target).value
     session.flush()
     return target
+
+
+def enrich_source_video(
+    session: Session, video_id: str, *, title: str, duration_s: float, is_live: bool
+) -> SourceVideoRow:
+    """Aggiorna i campi da `videos.list` (WP-06, PLAN §3); non tocca lo stato."""
+    row = session.get(SourceVideoRow, video_id, with_for_update=True)
+    if row is None:
+        raise NotFoundError(f"source_video {video_id} inesistente")
+    row.title = title
+    row.duration_s = duration_s
+    row.is_live = is_live
+    session.flush()
+    return row
+
+
+def sources_due_for_websub_renewal(
+    session: Session, now: datetime, renew_margin_s: float
+) -> list[Source]:
+    """Sorgenti mai sottoscritte o la cui lease scade entro `renew_margin_s` (PLAN §3)."""
+    rows = session.scalars(select(Source))
+    due: list[Source] = []
+    for row in rows:
+        subscribed_at = ensure_aware(row.websub_subscribed_at)
+        if subscribed_at is None or row.websub_lease_seconds is None:
+            due.append(row)
+            continue
+        expires_at = subscribed_at + timedelta(seconds=row.websub_lease_seconds)
+        if now >= expires_at - timedelta(seconds=renew_margin_s):
+            due.append(row)
+    return due
+
+
+def record_websub_subscription(
+    session: Session, source_id: str, subscribed_at: datetime, lease_seconds: int
+) -> Source:
+    source = session.get(Source, source_id, with_for_update=True)
+    if source is None:
+        raise NotFoundError(f"source {source_id} inesistente")
+    source.websub_subscribed_at = subscribed_at
+    source.websub_lease_seconds = lease_seconds
+    session.flush()
+    return source
 
 
 # --- clips ---------------------------------------------------------------------
