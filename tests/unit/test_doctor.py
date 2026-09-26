@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -234,3 +235,35 @@ def test_cli_doctor_json(monkeypatch: pytest.MonkeyPatch) -> None:
     result = CliRunner().invoke(cli.app, ["doctor", "--json"])
     assert result.exit_code == 0
     assert '"name": "x"' in result.output
+
+
+TAGS = "http://localhost:11434/api/tags"
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    ("model", "installed", "ok"),
+    [
+        ("qwen2.5:14b-instruct", ["qwen2.5:14b-instruct"], True),
+        ("gemma3", ["gemma3:latest"], True),
+        ("qwen2.5:14b-instruct", ["gemma3:270m"], False),
+    ],
+)
+def test_ollama_model_installed(model: str, installed: list[str], ok: bool) -> None:
+    respx.get(TAGS).respond(200, json={"models": [{"name": n} for n in installed]})
+    settings = Settings(_env_file=None, ollama_model=model)  # type: ignore[call-arg]
+    result = doctor.check_ollama_model(settings)
+    assert result.ok is ok
+    if not ok:
+        assert f"ollama pull {model}" in result.detail
+
+
+def test_ollama_model_from_repo_config() -> None:
+    root = Path(__file__).resolve().parents[2]
+    settings = Settings(_env_file=None, config_dir=root / "config")  # type: ignore[call-arg]
+    assert doctor.configured_llm_model(settings) == "qwen2.5:14b-instruct"
+
+
+def test_ollama_model_missing_config(tmp_path: Path) -> None:
+    settings = Settings(_env_file=None, config_dir=tmp_path)  # type: ignore[call-arg]
+    assert not doctor.check_ollama_model(settings).ok

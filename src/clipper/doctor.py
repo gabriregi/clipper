@@ -16,7 +16,7 @@ import httpx
 import psycopg
 import redis
 
-from clipper.settings import Settings
+from clipper.settings import Settings, load_yaml_config
 
 LIBASS_FILTERS = ("ass", "subtitles")
 
@@ -131,6 +131,34 @@ def check_ollama(settings: Settings) -> DoctorCheck:
     return DoctorCheck(name, True, f"versione {version}")
 
 
+def configured_llm_model(settings: Settings) -> str | None:
+    if settings.ollama_model:
+        return settings.ollama_model
+    try:
+        model = load_yaml_config("llm", settings.config_dir).get("model")
+    except (OSError, ValueError):
+        return None
+    return str(model) if model else None
+
+
+def check_ollama_model(settings: Settings) -> DoctorCheck:
+    name = "ollama-model"
+    model = configured_llm_model(settings)
+    if model is None:
+        return DoctorCheck(name, False, "nessun modello in OLLAMA_MODEL o config/llm.yaml")
+    url = settings.ollama_url.rstrip("/") + "/api/tags"
+    try:
+        response = httpx.get(url, timeout=settings.doctor_timeout_s)
+        response.raise_for_status()
+        installed = {m.get("name") for m in response.json().get("models", [])}
+    except (httpx.HTTPError, ValueError) as exc:
+        return DoctorCheck(name, False, f"{url} non risponde correttamente: {exc}")
+    # Ollama aggiunge ":latest" ai nomi senza tag.
+    if model in installed or f"{model}:latest" in installed:
+        return DoctorCheck(name, True, model)
+    return DoctorCheck(name, False, f"{model} non installato: `ollama pull {model}`")
+
+
 DEFAULT_CHECKS: tuple[CheckFn, ...] = (
     check_ffmpeg,
     check_ffprobe,
@@ -138,6 +166,7 @@ DEFAULT_CHECKS: tuple[CheckFn, ...] = (
     check_redis,
     check_minio,
     check_ollama,
+    check_ollama_model,
 )
 
 

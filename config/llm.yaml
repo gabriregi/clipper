@@ -1,0 +1,13 @@
+# Provider LLM (PLAN §6, ADR 0006). Sulla macchina Windows da 32 GB un 14B quantizzato Q4
+# occupa ~10 GB; se la RAM non basta usare un 7-8B (es. qwen2.5:7b-instruct).
+provider: ollama
+model: qwen2.5:14b-instruct
+# Retry con l'errore di validazione nel prompt (PLAN §6: "fino a 2 retry").
+max_retries: 2
+timeout_s: 600
+options:
+  temperature: 0.2
+  num_ctx: 8192
+  # Tetto ai token generati: evita che un modello in loop occupi la CPU per minuti.
+  num_predict: 1024
+  seed: 42

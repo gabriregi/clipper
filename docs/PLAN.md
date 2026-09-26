@@ -146,7 +146,7 @@ L'umano oggi fa quality control: sceglie le clip, controlla tagli e caption, ver
 
 Titolo, caption e hashtag si generano con una sola chiamata LLM per clip, con output strutturato (JSON schema), così il risultato è validabile e non va ripulito a mano.
 
-**Provider LLM gratuito:** Ollama in locale con un modello instruct da 7–14B (famiglie Qwen o Llama), usando il parametro `format` con JSON schema per ottenere output strutturato. Il codice parla con un'interfaccia `LLMProvider`; opzionalmente si possono aggiungere provider con piano gratuito (es. Gemini, Groq), che però hanno limiti di rate e condizioni sull'uso dei dati da leggere prima.
+**Provider LLM gratuito:** Ollama in locale con un modello instruct da 7–14B (famiglie Qwen o Llama), usando il parametro `format` con JSON schema per ottenere output strutturato. Default: `qwen2.5:14b-instruct` in `config/llm.yaml`, con `num_predict` limitato; la keyword `pattern` non viene inviata a Ollama e si valida lato Pydantic (ADR 0006). Il codice parla con un'interfaccia `LLMProvider`; opzionalmente si possono aggiungere provider con piano gratuito (es. Gemini, Groq), che però hanno limiti di rate e condizioni sull'uso dei dati da leggere prima.
 
 **Input** della chiamata: transcript della clip, titolo del video sorgente, regole della campagna, piattaforma target, 5–10 esempi dei vostri post migliori (few-shot). **Output:**
 

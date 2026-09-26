@@ -44,6 +44,8 @@ git clone <url> clipper; cd clipper
 copy .env.example .env                    # DRY_RUN e KILL_SWITCH restano true
 uv sync --all-extras
 docker compose up -d                      # Ollama NON parte: usa quello nativo
+ollama pull qwen2.5:14b-instruct          # modello di config/llm.yaml (~9 GB)
+uv run clipper db upgrade
 uv run clipper doctor
 ```
 

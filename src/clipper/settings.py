@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     s3_bucket: str = "clipper"
     s3_region: str = "us-east-1"  # "auto" per Cloudflare R2
     ollama_url: str = "http://localhost:11434"
+    ollama_model: str | None = None  # se impostato, sostituisce `model` di config/llm.yaml
 
     # Strumenti di sistema
     ffmpeg_bin: str = "ffmpeg"
