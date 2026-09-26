@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
+      - name: ffmpeg e TTS offline per le fixture (su Windows i test che li richiedono vengono saltati)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
       - run: uv sync --all-extras --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -37,9 +40,11 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
-      - name: Installa ffmpeg (con libass)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Installa ffmpeg (con libass) e TTS offline
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
       - run: uv sync --all-extras --locked
+      - name: Scarica il modello ASR per i test (i test non scaricano nulla)
+        run: uv run python -c "from faster_whisper import download_model; download_model('base.en')"
       - name: Avvia i servizi
         run: |
           docker compose --profile ollama up -d --wait postgres redis minio ollama

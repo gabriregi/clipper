@@ -21,6 +21,7 @@ dependencies = [
 # Gli extra pesanti (asr, vision, nlp, ranker) li aggiunge il WP che li usa:
 # vedi docs/decisions/0001-bootstrap.md.
 [project.optional-dependencies]
+asr = ["faster-whisper>=1.1"]
 
 [project.scripts]
 clipper = "clipper.cli:app"
@@ -28,6 +29,7 @@ clipper = "clipper.cli:app"
 [dependency-groups]
 dev = [
     "boto3-stubs[s3]>=1.35",
+    "jiwer>=3.0",
     "moto[s3,server]>=5.0",
     "mypy>=1.11",
     "pytest>=8.3",
@@ -63,6 +65,11 @@ python_version = "3.12"
 strict = true
 files = ["src"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# Librerie pesanti senza type hint, importate in modo lazy.
+module = ["faster_whisper.*"]
+ignore_missing_imports = true
 
 [tool.pydantic-mypy]
 init_forbid_extra = true

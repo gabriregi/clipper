@@ -34,7 +34,7 @@ e applicatelo con `wsl --shutdown`. Budget indicativo sui 32 GB:
 | faster-whisper `distil-large-v3` int8 su CPU | ~2 GB |
 | Render FFmpeg (2 in parallelo) | ~2 GB |
 
-Se la RAM non basta, passate a un modello 7–8B (~5 GB). Con una GPU NVIDIA, Ollama la usa da solo; faster-whisper richiede le librerie CUDA (vedi WP-08).
+Se la RAM non basta, passate a un modello 7–8B (~5 GB). Con una GPU NVIDIA, Ollama la usa da solo; per faster-whisper servono cuBLAS e cuDNN 9 per CUDA 12 (`uv pip install nvidia-cublas-cu12 nvidia-cudnn-cu12`) e in `config/asr.yaml` `model: large-v3`, `device: cuda`, `compute_type: float16`.
 
 ## 3. Repository
 
@@ -46,6 +46,7 @@ uv sync --all-extras
 docker compose up -d                      # Ollama NON parte: usa quello nativo
 ollama pull qwen2.5:14b-instruct          # modello di config/llm.yaml (~9 GB)
 uv run clipper db upgrade
+uv run python -c "from faster_whisper import download_model; download_model('distil-large-v3')"
 uv run clipper doctor
 ```
 

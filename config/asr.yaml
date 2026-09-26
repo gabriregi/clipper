@@ -1,0 +1,15 @@
+# ASR con faster-whisper (PLAN §4b.2, ADR 0007).
+# CPU (macchina Windows senza GPU NVIDIA): distil-large-v3 int8, solo inglese.
+# Con GPU NVIDIA: model large-v3, device cuda, compute_type float16.
+model: distil-large-v3
+device: auto
+compute_type: int8
+beam_size: 5
+vad_filter: true
+language: en
+# Se true non scarica mai il modello: deve essere già in cache (utile offline e nei test).
+local_files_only: false
+
+audio:
+  sample_rate: 16000
+  channels: 1

@@ -461,6 +461,8 @@ Gli agenti non devono scaricare video da internet per i test. Uno script `tests/
 - video sintetici con FFmpeg (`testsrc2`, frame neri, silenzi) per i check deterministici;
 - un transcript JSON sintetico per candidati e caption.
 
+Il testo parlato non contiene numeri, perché Whisper li trascrive in cifre e il WER ne risulterebbe falsato (ADR 0007). Le fixture si rigenerano da sole al primo test che le usa.
+
 Per reframe e ASD serve un breve video reale con volti e licenza libera: lo aggiunge a mano il proprietario del repo in `tests/fixtures/faces/` (con la licenza annotata); i test relativi vengono saltati se il file manca.
 
 ### 13.6 Ordine di esecuzione per più agenti in parallelo
