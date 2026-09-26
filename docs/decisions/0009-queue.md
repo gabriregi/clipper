@@ -1,0 +1,14 @@
+# ADR 0009 — Coda su Redis: retry, DLQ, limiti, kill switch (WP-04)
+
+Stato: accettato · 2026-09-26
+
+## Decisioni
+- **La deduplica vive nel DB, non in Redis.** `JobQueue.enqueue` chiama `register_job` (WP-02, `idempotency_key` come chiave primaria): un job è "nuovo" solo se l'insert nel DB va a buon fine. Redis porta solo il payload da eseguire (liste per la coda pendente e la DLQ, uno zset per i retry ritardati). Così la fonte di verità sullo stato resta una sola, e `jobs.attempts`/`jobs.stato` restano coerenti anche se Redis viene svuotato per errore.
+- **Niente RQ/Celery per questo WP.** Lo stack (§13.1) elenca `rq`, ma implementarlo avrebbe richiesto funzioni di stadio già registrate come task, che non esistono ancora. Le primitive qui (liste, zset per i ritardi, script Lua per token bucket e semaforo) sono quanto basta per gli stadi che verranno; se in futuro serve il resto di RQ (worker pool, dashboard) si aggiunge sopra queste primitive senza cambiarle.
+- **Backoff "equal jitter"** di default (`config/queue.yaml`): metà del ritardo fissa, metà casuale (AWS, "Exponential Backoff and Jitter"). "full" e "none" restano disponibili per test o casi che li richiedano.
+- **`promote_due_retries` non è atomico tra processi**: due worker potrebbero rimettere in coda lo stesso job scaduto due volte. Non lo risolviamo con un lock perché la filosofia della pipeline (AGENTS.md) è che ogni stadio sia già idempotente di suo; un doppio dequeue esegue il job due volte ma non produce due risultati diversi.
+- **Dead-letter queue = lista Redis + stato DB `DEAD`.** L'alert richiesto dal piano è per ora un log strutturato (`job_dead_lettered`, livello error); un canale più visibile (Telegram) arriva con WP-12.
+- **Token bucket e semaforo con script Lua** (`EVAL`), per atomicità tra worker concorrenti senza lock applicativo. Il semaforo è a finestra scorrevole (TTL per titolare): un worker morto senza rilasciare lo slot lo libera da solo alla scadenza, invece di bloccarlo per sempre.
+- **`GuardedPublisher`** avvolge qualunque `Publisher` (WP-01): blocca tutto se il kill switch è attivo, e forza `dry_run=True` se `Settings.dry_run` lo impone, anche se il chiamante avesse costruito una `PublishRequest` con `dry_run=False`. I publisher veri (WP-17) si mettono dietro questo wrapper, non lo sostituiscono.
+- **Kill switch su Redis**, non solo in `Settings`: un flag runtime che un comando (`clipper queue kill-switch on/off`, poi il bot Telegram) può cambiare senza riavviare i worker. Di default segue `Settings.kill_switch` (attivo) finché nessuno lo tocca esplicitamente.
+- **Test:** la logica di coda/backoff/kill-switch/guard è unitaria con un `FakeRedis` scritto ad hoc (solo liste/stringhe/zset, niente Lua); token bucket e semaforo hanno solo test di integrazione, perché la loro atomicità dipende da un Redis vero.

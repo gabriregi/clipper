@@ -221,10 +221,10 @@ Schema effettivo in `src/clipper/db/models.py` e `migrations/` (ADR 0004); `uv r
 **Affidabilità:**
 
 - Retry con exponential backoff + jitter sugli errori transitori (429, 5xx); dead-letter queue per i job che falliscono N volte, con alert.
-- Rate limiter token-bucket per API (quote YouTube, limiti TikTok e Instagram) e semaforo di concorrenza per i job pesanti (ASR, render, LLM), condivisi tra i worker via Redis.
+- Rate limiter token-bucket per API (quote YouTube, limiti TikTok e Instagram) e semaforo di concorrenza per i job pesanti (ASR, render, LLM), condivisi tra i worker via Redis. Configurazione in `config/queue.yaml`; implementazione in `src/clipper/queue/` (ADR 0009).
 - OAuth token refresh automatico; i refresh token cifrati nel DB, i segreti in `.env` fuori dal repository.
 - Idempotency key su ogni publish: prima di postare si controlla `posts` e non si ripubblica mai la stessa `(clip, platform, account)`.
-- **Kill switch:** un flag globale che mette in pausa tutti i publish, per quando qualcosa va storto alle 3 di notte. Di default il sistema parte con il kill switch attivo e `DRY_RUN=true`.
+- **Kill switch:** un flag globale che mette in pausa tutti i publish, per quando qualcosa va storto alle 3 di notte. Di default il sistema parte con il kill switch attivo e `DRY_RUN=true`. Il flag vive su Redis (`clipper queue kill-switch on|off|status`) ed è imposto da `GuardedPublisher`, che avvolge ogni `Publisher` (ADR 0009).
 
 ## 9. Analytics e feedback loop
 

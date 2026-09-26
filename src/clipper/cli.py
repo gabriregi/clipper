@@ -17,6 +17,8 @@ db_app = typer.Typer(help="Migrazioni del database.", no_args_is_help=True)
 app.add_typer(db_app, name="db")
 storage_app = typer.Typer(help="Object storage.", no_args_is_help=True)
 app.add_typer(storage_app, name="storage")
+queue_app = typer.Typer(help="Coda, retry e kill switch.", no_args_is_help=True)
+app.add_typer(queue_app, name="queue")
 
 
 @app.callback()
@@ -77,3 +79,37 @@ def storage_retention(
         typer.echo(key)
     verb = "cancellati" if apply else "da cancellare (dry run, usa --apply)"
     typer.echo(f"{len(expired)} oggetti {verb}")
+
+
+@queue_app.command("status")
+def queue_status(stage: Annotated[str, typer.Argument(help="Es. processing, publish.")]) -> None:
+    """Conteggi pendenti/retry/DLQ per uno stadio, e stato del kill switch."""
+    from clipper.queue import BackoffPolicy, JobQueue, KillSwitch, make_redis_client
+
+    settings = get_settings()
+    redis = make_redis_client(settings)
+    queue = JobQueue(redis, BackoffPolicy.from_config(settings.config_dir))  # type: ignore[arg-type]
+    kill_switch = KillSwitch(redis, settings.kill_switch)
+    typer.echo(f"stage={stage}")
+    typer.echo(f"  pending={queue.pending_count(stage)}")
+    typer.echo(f"  retry={queue.retry_count(stage)}")
+    typer.echo(f"  dlq={queue.dlq_count(stage)}")
+    typer.echo(f"kill_switch={'attivo' if kill_switch.is_active() else 'disattivo'}")
+
+
+@queue_app.command("kill-switch")
+def queue_kill_switch(
+    action: Annotated[str, typer.Argument(help="on, off oppure status.")],
+) -> None:
+    """Attiva/disattiva il kill switch globale: blocca ogni Publisher.publish (PLAN §8)."""
+    from clipper.queue import KillSwitch, make_redis_client
+
+    settings = get_settings()
+    kill_switch = KillSwitch(make_redis_client(settings), settings.kill_switch)
+    if action == "on":
+        kill_switch.activate()
+    elif action == "off":
+        kill_switch.deactivate()
+    elif action != "status":
+        raise typer.BadParameter("usa 'on', 'off' o 'status'")
+    typer.echo("attivo" if kill_switch.is_active() else "disattivo")

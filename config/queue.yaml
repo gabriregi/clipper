@@ -1,0 +1,25 @@
+# Coda, retry e limiti condivisi tra i worker (PLAN §8, ADR 0009).
+retry:
+  max_attempts: 5
+  base_delay_s: 2.0
+  max_delay_s: 300.0
+  # none | full | equal — vedi src/clipper/queue/backoff.py
+  jitter: equal
+
+semaphores:
+  # ASR, render e LLM condividono CPU/GPU (ADR 0008 sulla macchina Windows): un limite
+  # globale evita di saturarle. Il nome è quello usato dai worker per acquisire lo slot.
+  heavy_jobs: 2
+
+rate_limits:
+  # Quote native delle piattaforme (PLAN §7). refill_per_day distribuisce la quota
+  # nelle 24 h; capacity è il picco che si può usare in un colpo solo.
+  youtube_publish:
+    capacity: 100
+    refill_per_day: 100
+  tiktok_publish:
+    capacity: 15
+    refill_per_day: 15
+  instagram_publish:
+    capacity: 50
+    refill_per_day: 50
