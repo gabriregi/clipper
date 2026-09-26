@@ -108,8 +108,8 @@ Il processing trasforma un video lungo in N clip renderizzate con score, transcr
    - **Chi parla, versione CPU:** euristica gratuita = apertura della bocca dai landmark MediaPipe Face Mesh correlata con l'energia audio nella stessa finestra; vince il volto con la correlazione più alta.
    - **Upgrade:** active speaker detection (Light-ASD / TalkNet) quando avete una GPU.
    - **Performance:** detection a 5 fps e interpolazione della traiettoria sui frame intermedi.
-7. **Caption:** file ASS generato dai timestamp per parola, effetto karaoke (`\k`), keyword evidenziate, 2–4 parole per riga, stile letto da `brand.yaml`. Tenete il testo fuori dalle safe zone: il 20% inferiore e la colonna destra sono coperti dall'interfaccia di TikTok e Reels.
-8. **Render:** FFmpeg `filter_complex` (crop + scale + `subtitles=` con libass), `libx264` CRF 18–20 (o NVENC se avete una GPU NVIDIA), 30 fps, AAC 192k, `loudnorm` a circa −14 LUFS integrati.
+7. **Caption:** file ASS generato dai timestamp per parola, effetto karaoke (`\k`), keyword evidenziate, 2–4 parole per riga, stile letto da `brand.yaml`. Tenete il testo fuori dalle safe zone: il 20% inferiore e la colonna destra sono coperti dall'interfaccia di TikTok e Reels. Implementazione in `processing/captions.py`; le safe zone sono margini di stile ASS, non un controllo a posteriori (ADR 0011).
+8. **Render:** FFmpeg `filter_complex` (crop + scale + `subtitles=` con libass), `libx264` CRF 18–20 (o NVENC se avete una GPU NVIDIA), 30 fps, AAC 192k, `loudnorm` a circa −14 LUFS integrati. Implementazione in `processing/render.py` (`clipper process <file>`, ADR 0011); l'encoder NVENC si sceglie da solo se `ffmpeg -encoders` lo elenca, non ancora verificato su GPU vera.
 9. **Livello trasformativo (consigliato):** intro di contesto, commento o testo sovraimpresso. Aumenta il valore aggiunto (utile per il fair use) e riduce il rischio che la piattaforma classifichi la clip come contenuto duplicato.
 
 ## 5. Quality gate: eliminare l'intervento manuale

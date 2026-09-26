@@ -83,6 +83,9 @@ class ASRConfig:
     vad_filter: bool
     language: str | None
     local_files_only: bool
+    # Formato richiesto da Whisper per l'estrazione audio a monte (processing/audio.py).
+    audio_sample_rate: int = 16000
+    audio_channels: int = 1
     # Profilo CPU da usare se il modello non si carica sulla GPU.
     fallback: ASRConfig | None = None
 
@@ -99,6 +102,8 @@ class ASRConfig:
             "vad_filter": bool(data["vad_filter"]),
             "language": data.get("language"),
             "local_files_only": bool(data.get("local_files_only", False)),
+            "audio_sample_rate": int(data["audio"]["sample_rate"]),
+            "audio_channels": int(data["audio"]["channels"]),
         }
 
         def profile(name: str, fallback: ASRConfig | None = None) -> ASRConfig:

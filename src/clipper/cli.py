@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -40,6 +41,41 @@ def doctor(
         typer.echo(format_report(results, settings))
     if not all(r.ok for r in results):
         raise typer.Exit(code=1)
+
+
+@app.command()
+def process(
+    source: Annotated[Path, typer.Argument(help="File video sorgente locale.")],
+    out: Annotated[Path, typer.Option("--out", help="Cartella di output.")] = Path("output"),
+    max_clips: Annotated[int, typer.Option("--max-clips", help="Limite di clip da rendere.")] = 3,
+) -> None:
+    """Pipeline end-to-end su un file locale: audio, ASR, candidati, caption, render.
+
+    Senza reframe (crop centrale, WP-13) e senza scoring (WP-10): produce le prime
+    `--max-clips` finestre trovate da `generate_candidates`, nell'ordine in cui escono.
+    """
+    from clipper.processing.asr import ASRConfig
+    from clipper.processing.candidates import CandidateConfig
+    from clipper.processing.captions import BrandConfig
+    from clipper.processing.pipeline import process_video
+    from clipper.processing.render import RenderConfig
+
+    settings = get_settings()
+    outputs = process_video(
+        source,
+        out,
+        ffmpeg_bin=settings.ffmpeg_bin,
+        asr_config=ASRConfig.from_config(settings.config_dir),
+        candidate_config=CandidateConfig.from_config(settings.config_dir),
+        brand=BrandConfig.from_config(settings.config_dir),
+        render_config=RenderConfig.from_config(settings.config_dir),
+        max_clips=max_clips,
+    )
+    if not outputs:
+        typer.echo("nessun candidato entro i limiti di durata: nessuna clip prodotta")
+        raise typer.Exit(code=1)
+    for path in outputs:
+        typer.echo(str(path))
 
 
 @db_app.command("upgrade")

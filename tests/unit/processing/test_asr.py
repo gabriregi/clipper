@@ -76,6 +76,12 @@ def test_config_cpu_profile_without_gpu() -> None:
     assert config.fallback is None
 
 
+def test_config_reads_audio_extraction_format() -> None:
+    """PLAN §4b.1: Whisper vuole 16 kHz mono; il formato sta in config, non hardcoded."""
+    config = ASRConfig.from_config(ROOT / "config", has_cuda=False)
+    assert (config.audio_sample_rate, config.audio_channels) == (16000, 1)
+
+
 def test_gpu_load_failure_falls_back_to_cpu(monkeypatch: pytest.MonkeyPatch) -> None:
     loaded: list[str] = []
 

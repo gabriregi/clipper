@@ -1,0 +1,28 @@
+# Stile delle caption e branding (PLAN §4a "brand template", §4b.7).
+# I colori sono nel formato ASS &HAABBGGRR (alpha-blu-verde-rosso), non RGB: non convertiteli
+# a mano da un color picker web senza invertire i byte.
+canvas:
+  width: 1080
+  height: 1920
+
+font:
+  name: "Montserrat ExtraBold"
+  size: 72
+  color: "&H00FFFFFF" # bianco opaco
+  highlight_color: "&H0000D7FF" # ambra opaca, per le parole evidenziate
+  outline_color: "&H00000000" # nero opaco
+  outline_width: 4
+
+words_per_line:
+  min: 2
+  max: 4
+
+safe_zones:
+  # Frazione di altezza/larghezza coperta dall'interfaccia di TikTok/Reels (PLAN §4b.7):
+  # il 20% inferiore e la colonna destra non devono avere testo sopra.
+  bottom_fraction: 0.20
+  right_fraction: 0.12
+
+watermark:
+  enabled: false
+  text: ""

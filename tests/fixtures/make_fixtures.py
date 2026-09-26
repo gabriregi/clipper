@@ -21,11 +21,14 @@ from pathlib import Path
 GENERATED = Path(__file__).resolve().parent / "generated"
 
 # Niente numeri: Whisper li scrive in cifre e il WER misurerebbe la formattazione,
-# non il riconoscimento.
+# non il riconoscimento. Almeno 15s di parlato: serve a WP-09/WP-11 per generare un
+# candidato reale con la configurazione di default (min_duration_s).
 SPEECH_TEXT = (
     "Today we are giving away a huge cash prize to the last person who keeps "
     "their hand on this car. The rules are simple. If you let go, you are out. "
-    "Many people started this morning and only a few are still standing."
+    "Many people started this morning and only a few are still standing. "
+    "Nobody expected the challenge to last this long, but the crowd keeps cheering "
+    "for whoever is still holding on. Stick around because the ending is amazing."
 )
 SAMPLE_RATE = 16000
 
