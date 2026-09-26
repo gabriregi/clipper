@@ -146,7 +146,7 @@ L'umano oggi fa quality control: sceglie le clip, controlla tagli e caption, ver
 
 Titolo, caption e hashtag si generano con una sola chiamata LLM per clip, con output strutturato (JSON schema), così il risultato è validabile e non va ripulito a mano.
 
-**Provider LLM gratuito:** Ollama in locale con un modello instruct da 7–14B (famiglie Qwen o Llama), usando il parametro `format` con JSON schema per ottenere output strutturato. Default: `qwen2.5:14b-instruct` in `config/llm.yaml`, con `num_predict` limitato; la keyword `pattern` non viene inviata a Ollama e si valida lato Pydantic (ADR 0006). Il codice parla con un'interfaccia `LLMProvider`; opzionalmente si possono aggiungere provider con piano gratuito (es. Gemini, Groq), che però hanno limiti di rate e condizioni sull'uso dei dati da leggere prima.
+**Provider LLM gratuito:** Ollama in locale con un modello instruct da 7–14B (famiglie Qwen o Llama), usando il parametro `format` con JSON schema per ottenere output strutturato. Default: `qwen3.6:35b-a3b-coding` in `config/llm.yaml` (ADR 0008), con `think: false`, con `num_predict` limitato; la keyword `pattern` non viene inviata a Ollama e si valida lato Pydantic (ADR 0006). Il codice parla con un'interfaccia `LLMProvider`; opzionalmente si possono aggiungere provider con piano gratuito (es. Gemini, Groq), che però hanno limiti di rate e condizioni sull'uso dei dati da leggere prima.
 
 **Input** della chiamata: transcript della clip, titolo del video sorgente, regole della campagna, piattaforma target, 5–10 esempi dei vostri post migliori (few-shot). **Output:**
 
@@ -193,7 +193,7 @@ Un singolo server con Docker Compose basta fino a qualche centinaio di clip al g
 | Componente | Scelta consigliata (gratuita) | Perché |
 |---|---|---|
 | Compute | **Oracle Cloud Always Free** (istanza ARM Ampere, fino a 4 OCPU e 24 GB RAM) oppure il vostro PC di casa + Docker Compose. **Scelta attuale: PC Windows con 32 GB, servizi in Docker Desktop, Ollama e Python nativi** (ADR 0003, `docs/SETUP-windows.md`) | costo zero; 24 GB di RAM reggono un LLM 7B quantizzato; verificate i limiti attuali del free tier |
-| GPU (opzionale) | GPU di casa, worker dedicato che si collega alla stessa Redis | zero costi ricorrenti; la pipeline funziona anche senza |
+| GPU (opzionale) | GPU di casa, worker dedicato che si collega alla stessa Redis. **Scelta attuale: RTX 5070 da 18 GB** per ASR (`large-v3-turbo`) e Ollama, con fallback automatico su CPU (ADR 0008) | zero costi ricorrenti; la pipeline funziona anche senza |
 | Esposizione endpoint | Cloudflare Tunnel | HTTPS gratuito per WebSub e bot, senza IP pubblico |
 | Orchestrazione | Python + RQ (fase 1) → Prefect OSS (fase 3) | RQ è minimale; Prefect dà retry, scheduling e osservabilità in Python |
 | Queue | Redis + RQ (o Celery) | disaccoppia gli stadi e limita la concorrenza (es. 2 render in parallelo su CPU) |

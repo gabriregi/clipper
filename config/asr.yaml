@@ -1,9 +1,15 @@
-# ASR con faster-whisper (PLAN §4b.2, ADR 0007).
-# CPU (macchina Windows senza GPU NVIDIA): distil-large-v3 int8, solo inglese.
-# Con GPU NVIDIA: model large-v3, device cuda, compute_type float16.
-model: distil-large-v3
+# ASR con faster-whisper (PLAN §4b.2, ADR 0007, ADR 0008).
+# device: auto usa la GPU NVIDIA se CTranslate2 la vede (RTX 5070 sulla macchina Windows),
+# altrimenti la CPU. Se il modello non si carica su GPU si torna al profilo cpu.
 device: auto
-compute_type: int8
+profiles:
+  cuda:
+    # ~1,6 GB di VRAM in float16: lascia a Ollama il resto dei 18 GB della scheda.
+    model: large-v3-turbo
+    compute_type: float16
+  cpu:
+    model: distil-large-v3
+    compute_type: int8
 beam_size: 5
 vad_filter: true
 language: en

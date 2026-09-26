@@ -159,6 +159,43 @@ def check_ollama_model(settings: Settings) -> DoctorCheck:
     return DoctorCheck(name, False, f"{model} non installato: `ollama pull {model}`")
 
 
+def _asr_device(settings: Settings) -> str:
+    try:
+        return str(load_yaml_config("asr", settings.config_dir).get("device", "auto"))
+    except (OSError, ValueError):
+        return "auto"
+
+
+def check_gpu(settings: Settings) -> DoctorCheck:
+    """GPU NVIDIA per ASR (e Ollama). Senza GPU è un KO solo se l'ASR la richiede."""
+    name = "gpu"
+    device = _asr_device(settings)
+    required = device == "cuda"
+    if shutil.which("nvidia-smi") is None:
+        return DoctorCheck(name, not required, "nessuna GPU NVIDIA: ASR su CPU")
+    try:
+        out = _run(
+            ["nvidia-smi", "--query-gpu=name,memory.total,driver_version",
+             "--format=csv,noheader"],
+            settings.doctor_timeout_s,
+        )  # fmt: skip
+    except (subprocess.SubprocessError, OSError) as exc:
+        return DoctorCheck(name, not required, f"nvidia-smi fallito: {exc}")
+    gpu = _first_line(out.stdout)
+    if device == "cpu":
+        return DoctorCheck(name, True, f"{gpu} (ASR forzato su CPU)")
+    from clipper.processing.asr import cuda_available
+
+    if not cuda_available():
+        return DoctorCheck(
+            name,
+            False,
+            f"{gpu}, ma CTranslate2 non vede CUDA: installa l'extra `asr` e cuBLAS/cuDNN "
+            "(docs/SETUP-windows.md)",
+        )
+    return DoctorCheck(name, True, f"{gpu}, CUDA ok per l'ASR")
+
+
 DEFAULT_CHECKS: tuple[CheckFn, ...] = (
     check_ffmpeg,
     check_ffprobe,
@@ -167,6 +204,7 @@ DEFAULT_CHECKS: tuple[CheckFn, ...] = (
     check_minio,
     check_ollama,
     check_ollama_model,
+    check_gpu,
 )
 
 

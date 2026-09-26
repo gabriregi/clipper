@@ -8,7 +8,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from clipper.contracts import ASRProvider, Transcript
+from clipper.processing import asr
 from clipper.processing.asr import (
     ASRConfig,
     FasterWhisperProvider,
@@ -56,10 +59,47 @@ class FakeWhisper:
         return iter(self.segments), Info()
 
 
-def test_config_from_repo() -> None:
-    config = ASRConfig.from_config(ROOT / "config")
-    assert config.model == "distil-large-v3"
-    assert config.compute_type == "int8"
+def test_config_gpu_profile_with_cpu_fallback() -> None:
+    config = ASRConfig.from_config(ROOT / "config", has_cuda=True)
+    assert (config.model, config.device, config.compute_type) == (
+        "large-v3-turbo",
+        "cuda",
+        "float16",
+    )
+    assert config.fallback is not None
+    assert (config.fallback.model, config.fallback.device) == ("distil-large-v3", "cpu")
+
+
+def test_config_cpu_profile_without_gpu() -> None:
+    config = ASRConfig.from_config(ROOT / "config", has_cuda=False)
+    assert (config.model, config.device, config.compute_type) == ("distil-large-v3", "cpu", "int8")
+    assert config.fallback is None
+
+
+def test_gpu_load_failure_falls_back_to_cpu(monkeypatch: pytest.MonkeyPatch) -> None:
+    loaded: list[str] = []
+
+    def fake_load(config: ASRConfig) -> FakeWhisper:
+        loaded.append(config.device)
+        if config.device == "cuda":
+            raise RuntimeError("CUDA driver version is insufficient")
+        return FakeWhisper([Seg([W(" ok", 0.0, 0.1)])])
+
+    monkeypatch.setattr(asr, "_load_model", fake_load)
+    provider = FasterWhisperProvider(ASRConfig.from_config(ROOT / "config", has_cuda=True))
+    assert provider.transcribe(Path("v.wav"), None).text == "ok"
+    assert loaded == ["cuda", "cpu"]
+    assert provider.config.device == "cpu"
+
+
+def test_cpu_load_failure_is_raised(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_load(config: ASRConfig) -> FakeWhisper:
+        raise RuntimeError("modello non in cache")
+
+    monkeypatch.setattr(asr, "_load_model", fake_load)
+    provider = FasterWhisperProvider(ASRConfig.from_config(ROOT / "config", has_cuda=False))
+    with pytest.raises(RuntimeError, match="cache"):
+        provider.transcribe(Path("v.wav"), None)
 
 
 def test_words_are_stripped_and_monotonic() -> None:
@@ -125,3 +165,16 @@ def test_transcribe_to_storage_is_versioned_and_rerunnable(tmp_path: Path) -> No
     # Rieseguire lo stesso job produce byte identici: nessun conflitto sullo storage.
     provider2 = FasterWhisperProvider(CONFIG, model=FakeWhisper([Seg([W(" Hi", 0.0, 0.2)])]))
     transcribe_to_storage(provider2, storage, audio, video_id="vid1", version="v1")
+
+
+def test_nvidia_dll_dirs(tmp_path: Path) -> None:
+    for pkg in ("cublas", "cudnn"):
+        (tmp_path / "nvidia" / pkg / "bin").mkdir(parents=True)
+    (tmp_path / "nvidia" / "cudnn" / "include").mkdir()
+    dirs = asr.nvidia_dll_dirs([tmp_path, tmp_path / "missing"])
+    assert [d.parent.name for d in dirs] == ["cublas", "cudnn"]
+
+
+def test_dll_registration_is_noop_outside_windows(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(asr.sys, "platform", "linux")
+    assert asr.register_windows_cuda_dlls() == []

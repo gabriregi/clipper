@@ -1,10 +1,17 @@
-# Provider LLM (PLAN §6, ADR 0006). Sulla macchina Windows da 32 GB un 14B quantizzato Q4
-# occupa ~10 GB; se la RAM non basta usare un 7-8B (es. qwen2.5:7b-instruct).
+# Provider LLM (PLAN §6, ADR 0006, ADR 0008).
+# Macchina Windows: RTX 5070 da 18 GB di VRAM + 32 GB di RAM. Il modello è un MoE
+# (35B totali, ~3B attivi): Ollama mette in VRAM quanti più layer possibile e il resto
+# in RAM; controllate la ripartizione con `ollama ps` (colonna PROCESSOR).
 provider: ollama
-model: qwen2.5:14b-instruct
+model: qwen3.6:35b-a3b-coding
 # Retry con l'errore di validazione nel prompt (PLAN §6: "fino a 2 retry").
 max_retries: 2
 timeout_s: 600
+# I Qwen3 "ragionano" prima di rispondere: per output JSON strutturato si disattiva.
+# I modelli che non ragionano accettano comunque `false`.
+think: false
+# Quanto resta caricato dopo l'ultima richiesta: evita di ricaricare ~20 GB a ogni clip.
+keep_alive: 30m
 options:
   temperature: 0.2
   num_ctx: 8192

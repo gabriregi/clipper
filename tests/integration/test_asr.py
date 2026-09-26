@@ -24,7 +24,7 @@ MAX_WER = 0.15  # criterio di accettazione di WP-08
 def provider() -> FasterWhisperProvider:
     pytest.importorskip("faster_whisper")
     config = replace(
-        ASRConfig.from_config(Path(__file__).resolve().parents[2] / "config"),
+        ASRConfig.from_config(Path(__file__).resolve().parents[2] / "config", has_cuda=False),
         model=os.environ.get("ASR_TEST_MODEL", "base.en"),
         device="cpu",
         compute_type="int8",

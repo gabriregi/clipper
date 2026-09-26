@@ -8,17 +8,24 @@ Il `source_video_id` del transcript è lo stem del file audio (`<video_id>.wav`)
 from __future__ import annotations
 
 import json
+import os
+import site
+import sys
 import tempfile
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
+import structlog
+
 from clipper.contracts import ASRProvider, Storage, Transcript, Word
 from clipper.settings import load_yaml_config
 from clipper.storage.keys import ArtifactKind, artifact_key
 
 TRANSCRIPT_NAME = "transcript.json"
+
+log = structlog.get_logger(__name__)
 
 
 class _WordLike(Protocol):
@@ -37,6 +44,36 @@ class WhisperModelLike(Protocol):
     def transcribe(self, audio: str, **kwargs: Any) -> tuple[Iterable[Any], Any]: ...
 
 
+def nvidia_dll_dirs(site_dirs: Iterable[Path]) -> list[Path]:
+    """Cartelle `nvidia/*/bin` installate dall'extra `gpu` (cuBLAS, cuDNN)."""
+    return sorted(d for base in site_dirs for d in (base / "nvidia").glob("*/bin") if d.is_dir())
+
+
+def register_windows_cuda_dlls() -> list[Path]:
+    """Su Windows le DLL dei pacchetti pip NVIDIA non sono nel percorso di ricerca: le si
+    aggiunge prima di caricare CTranslate2. Altrove non fa nulla."""
+    if sys.platform != "win32":
+        return []
+    dirs = nvidia_dll_dirs(Path(p) for p in site.getsitepackages())
+    for d in dirs:
+        os.add_dll_directory(str(d))
+        os.environ["PATH"] = f"{d}{os.pathsep}{os.environ.get('PATH', '')}"
+    return dirs
+
+
+def cuda_available() -> bool:
+    """True se CTranslate2 vede almeno una GPU CUDA (driver e runtime presenti)."""
+    register_windows_cuda_dlls()
+    try:
+        import ctranslate2  # lazy: arriva con l'extra `asr`
+    except ImportError:
+        return False
+    try:
+        return int(ctranslate2.get_cuda_device_count()) > 0
+    except RuntimeError:
+        return False
+
+
 @dataclass(frozen=True, slots=True)
 class ASRConfig:
     model: str
@@ -46,19 +83,36 @@ class ASRConfig:
     vad_filter: bool
     language: str | None
     local_files_only: bool
+    # Profilo CPU da usare se il modello non si carica sulla GPU.
+    fallback: ASRConfig | None = None
 
     @classmethod
-    def from_config(cls, config_dir: Path | None = None) -> ASRConfig:
+    def from_config(
+        cls, config_dir: Path | None = None, *, has_cuda: bool | None = None
+    ) -> ASRConfig:
         data = load_yaml_config("asr", config_dir)
-        return cls(
-            model=str(data["model"]),
-            device=str(data["device"]),
-            compute_type=str(data["compute_type"]),
-            beam_size=int(data["beam_size"]),
-            vad_filter=bool(data["vad_filter"]),
-            language=data.get("language"),
-            local_files_only=bool(data.get("local_files_only", False)),
-        )
+        device = str(data["device"])
+        if device == "auto":
+            device = "cuda" if (cuda_available() if has_cuda is None else has_cuda) else "cpu"
+        common: dict[str, Any] = {
+            "beam_size": int(data["beam_size"]),
+            "vad_filter": bool(data["vad_filter"]),
+            "language": data.get("language"),
+            "local_files_only": bool(data.get("local_files_only", False)),
+        }
+
+        def profile(name: str, fallback: ASRConfig | None = None) -> ASRConfig:
+            p = data["profiles"][name]
+            return cls(
+                model=str(p["model"]),
+                device=name,
+                compute_type=str(p["compute_type"]),
+                fallback=fallback,
+                **common,
+            )
+
+        cpu = profile("cpu")
+        return profile("cuda", fallback=cpu) if device == "cuda" else cpu
 
 
 def words_from_segments(segments: Iterable[_SegmentLike]) -> list[Word]:
@@ -82,6 +136,20 @@ def words_from_segments(segments: Iterable[_SegmentLike]) -> list[Word]:
     return words
 
 
+def _load_model(config: ASRConfig) -> WhisperModelLike:
+    if config.device == "cuda":
+        register_windows_cuda_dlls()
+    from faster_whisper import WhisperModel  # lazy: dipendenza pesante
+
+    model: WhisperModelLike = WhisperModel(
+        config.model,
+        device=config.device,
+        compute_type=config.compute_type,
+        local_files_only=config.local_files_only,
+    )
+    return model
+
+
 class FasterWhisperProvider:
     def __init__(self, config: ASRConfig, model: WhisperModelLike | None = None) -> None:
         self.config = config
@@ -89,14 +157,19 @@ class FasterWhisperProvider:
 
     def _load(self) -> WhisperModelLike:
         if self._model is None:
-            from faster_whisper import WhisperModel  # lazy: dipendenza pesante
-
-            self._model = WhisperModel(
-                self.config.model,
-                device=self.config.device,
-                compute_type=self.config.compute_type,
-                local_files_only=self.config.local_files_only,
-            )
+            try:
+                self._model = _load_model(self.config)
+            except (RuntimeError, ValueError, OSError) as exc:
+                if self.config.fallback is None:
+                    raise
+                log.warning(
+                    "asr_gpu_unavailable",
+                    model=self.config.model,
+                    fallback=self.config.fallback.model,
+                    error=str(exc),
+                )
+                self.config = self.config.fallback
+                self._model = _load_model(self.config)
         return self._model
 
     def transcribe(self, audio_path: Path, language: str | None) -> Transcript:

@@ -14,27 +14,31 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 Chiudete e riaprite il terminale perché il `PATH` si aggiorni, poi verificate con `ffmpeg -filters | findstr subtitles`.
 
-## 2. Memoria di WSL2
+## 2. GPU e memoria (RTX 5070 da 18 GB di VRAM, 32 GB di RAM)
 
-Docker Desktop gira dentro WSL2, che di default prende fino a metà della RAM. Con Ollama nativo ai container bastano pochi GB: create `%UserProfile%\.wslconfig`:
+Driver NVIDIA recente (serie 570 o successiva, necessaria per le schede Blackwell): `nvidia-smi` deve mostrare la scheda.
+
+Docker Desktop gira dentro WSL2, che di default prende fino a metà della RAM. Ai container (Postgres, Redis, MinIO) bastano pochi GB: create `%UserProfile%\.wslconfig`:
 
 ```ini
 [wsl2]
-memory=8GB
+memory=6GB
 processors=4
 ```
 
-e applicatelo con `wsl --shutdown`. Budget indicativo sui 32 GB:
+e applicatelo con `wsl --shutdown`. Budget indicativo:
 
-| Componente | RAM |
-|---|---|
-| Windows + app | ~6 GB |
-| WSL2: Postgres, Redis, MinIO | ≤ 8 GB (tetto), ~2 GB usati |
-| Ollama, modello 14B quantizzato Q4 (es. `qwen2.5:14b`) | ~10 GB |
-| faster-whisper `distil-large-v3` int8 su CPU | ~2 GB |
-| Render FFmpeg (2 in parallelo) | ~2 GB |
+| Componente | VRAM (18 GB) | RAM (32 GB) |
+|---|---|---|
+| Windows + app | ~1 GB | ~6 GB |
+| WSL2: Postgres, Redis, MinIO | — | ≤ 6 GB (tetto), ~2 GB usati |
+| faster-whisper `large-v3-turbo` float16 | ~1,6 GB | ~1 GB |
+| Ollama `qwen3.6:35b-a3b-coding` (MoE, ~3B attivi) | il resto, ~15 GB | la parte che non entra in VRAM |
+| Render FFmpeg (2 in parallelo) | — | ~2 GB |
 
-Se la RAM non basta, passate a un modello 7–8B (~5 GB). Con una GPU NVIDIA, Ollama la usa da solo; per faster-whisper servono cuBLAS e cuDNN 9 per CUDA 12 (`uv pip install nvidia-cublas-cu12 nvidia-cudnn-cu12`) e in `config/asr.yaml` `model: large-v3`, `device: cuda`, `compute_type: float16`.
+Controllate con `ollama ps` quanta parte del modello sta in GPU (colonna PROCESSOR, es. `85%/15% GPU/CPU`). Essendo un MoE con ~3B parametri attivi, anche la parte in RAM resta veloce. Per ridurre la VRAM del contesto, nelle variabili d'ambiente di Windows: `OLLAMA_FLASH_ATTENTION=1` e `OLLAMA_KV_CACHE_TYPE=q8_0`, poi riavviate Ollama.
+
+ASR e LLM condividono la scheda: il worker ASR carica Whisper all'avvio (1,6 GB) e Ollama si adatta alla VRAM libera quando carica il modello. La coda (WP-04) limiterà i job GPU concorrenti.
 
 ## 3. Repository
 
@@ -42,12 +46,12 @@ Se la RAM non basta, passate a un modello 7–8B (~5 GB). Con una GPU NVIDIA, Ol
 git config --global core.autocrlf false   # il repo usa LF (.gitattributes)
 git clone <url> clipper; cd clipper
 copy .env.example .env                    # DRY_RUN e KILL_SWITCH restano true
-uv sync --all-extras
+uv sync --all-extras                      # include l'extra gpu: cuBLAS e cuDNN per CUDA 12
 docker compose up -d                      # Ollama NON parte: usa quello nativo
-ollama pull qwen2.5:14b-instruct          # modello di config/llm.yaml (~9 GB)
+ollama pull qwen3.6:35b-a3b-coding        # modello di config/llm.yaml (già scaricato)
 uv run clipper db upgrade
-uv run python -c "from faster_whisper import download_model; download_model('distil-large-v3')"
-uv run clipper doctor
+uv run python -c "from faster_whisper import download_model; download_model('large-v3-turbo'); download_model('distil-large-v3')"
+uv run clipper doctor                     # la riga gpu deve dire "CUDA ok per l'ASR"
 ```
 
 Se preferite Ollama in container (senza GPU): `docker compose --profile ollama up -d`, dopo aver chiuso Ollama nativo, che usa la stessa porta 11434.

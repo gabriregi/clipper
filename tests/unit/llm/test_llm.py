@@ -115,13 +115,30 @@ def test_ollama_transient_errors(mock: dict[str, Any]) -> None:
 def test_ollama_from_repo_config() -> None:
     settings = Settings(_env_file=None, ollama_url="http://h:1")  # type: ignore[call-arg]
     provider = OllamaProvider.from_config(settings, ROOT / "config")
-    assert provider.model == "qwen2.5:14b-instruct"
+    assert provider.model == "qwen3.6:35b-a3b-coding"
     assert provider.max_retries == 2
     assert provider.options["seed"] == 42
+    assert provider.think is False
+    assert provider.keep_alive == "30m"
+
+
+@respx.mock
+def test_ollama_sends_think_and_keep_alive_only_when_set() -> None:
+    route = respx.post(CHAT).mock(return_value=chat_reply('{"hook_strength": 1, "reason": "x"}'))
+    ollama().generate_json("s", "u", Score)
+    assert "think" not in json.loads(route.calls.last.request.content)
+
+    provider = OllamaProvider(
+        "http://ollama:11434", "m", max_retries=0, timeout_s=5, think=False, keep_alive="30m"
+    )
+    provider.generate_json("s", "u", Score)
+    body = json.loads(route.calls.last.request.content)
+    assert body["think"] is False
+    assert body["keep_alive"] == "30m"
 
 
 @pytest.mark.parametrize(
-    ("override", "expected"), [("gemma3:270m", "gemma3:270m"), ("", "qwen2.5:14b-instruct")]
+    ("override", "expected"), [("gemma3:270m", "gemma3:270m"), ("", "qwen3.6:35b-a3b-coding")]
 )
 def test_ollama_model_override(override: str, expected: str) -> None:
     settings = Settings(_env_file=None, ollama_model=override)  # type: ignore[call-arg]

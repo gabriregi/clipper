@@ -261,9 +261,55 @@ def test_ollama_model_installed(model: str, installed: list[str], ok: bool) -> N
 def test_ollama_model_from_repo_config() -> None:
     root = Path(__file__).resolve().parents[2]
     settings = Settings(_env_file=None, config_dir=root / "config")  # type: ignore[call-arg]
-    assert doctor.configured_llm_model(settings) == "qwen2.5:14b-instruct"
+    assert doctor.configured_llm_model(settings) == "qwen3.6:35b-a3b-coding"
 
 
 def test_ollama_model_missing_config(tmp_path: Path) -> None:
     settings = Settings(_env_file=None, config_dir=tmp_path)  # type: ignore[call-arg]
     assert not doctor.check_ollama_model(settings).ok
+
+
+GPU_LINE = "NVIDIA GeForce RTX 5070, 18432 MiB, 580.97"
+
+
+def fake_gpu(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, device: str, smi: bool, cuda: bool
+) -> Settings:
+    (tmp_path / "asr.yaml").write_text(f"device: {device}\n", encoding="utf-8")
+    monkeypatch.setattr(doctor.shutil, "which", lambda b: b if smi else None)
+
+    def run(args: Sequence[str], **_: Any) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(list(args), 0, stdout=GPU_LINE + "\n", stderr="")
+
+    monkeypatch.setattr(doctor.subprocess, "run", run)
+    from clipper.processing import asr
+
+    monkeypatch.setattr(asr, "cuda_available", lambda: cuda)
+    return Settings(_env_file=None, config_dir=tmp_path)  # type: ignore[call-arg]
+
+
+@pytest.mark.parametrize(
+    ("device", "smi", "cuda", "ok", "text"),
+    [
+        ("auto", True, True, True, "CUDA ok"),
+        ("auto", True, False, False, "cuDNN"),
+        ("auto", False, False, True, "ASR su CPU"),
+        ("cuda", False, False, False, "ASR su CPU"),
+        ("cpu", True, False, True, "forzato su CPU"),
+    ],
+)
+def test_gpu_check(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    device: str,
+    smi: bool,
+    cuda: bool,
+    ok: bool,
+    text: str,
+) -> None:
+    settings = fake_gpu(monkeypatch, tmp_path, device=device, smi=smi, cuda=cuda)
+    result = doctor.check_gpu(settings)
+    assert result.ok is ok
+    assert text in result.detail
+    if smi:
+        assert "RTX 5070" in result.detail

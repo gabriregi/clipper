@@ -38,12 +38,16 @@ class OllamaProvider(JSONProvider):
         max_retries: int,
         timeout_s: float,
         options: dict[str, Any] | None = None,
+        think: bool | None = None,
+        keep_alive: str | None = None,
         client: httpx.Client | None = None,
     ) -> None:
         super().__init__(max_retries)
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.options = dict(options or {})
+        self.think = think
+        self.keep_alive = keep_alive
         self.client = client or httpx.Client(timeout=timeout_s)
 
     @classmethod
@@ -55,10 +59,12 @@ class OllamaProvider(JSONProvider):
             max_retries=int(config["max_retries"]),
             timeout_s=float(config["timeout_s"]),
             options=config.get("options"),
+            think=config.get("think"),
+            keep_alive=config.get("keep_alive"),
         )
 
     def _complete(self, system: str, user: str, schema: type[BaseModel]) -> str:
-        payload = {
+        payload: dict[str, Any] = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": system},
@@ -68,6 +74,10 @@ class OllamaProvider(JSONProvider):
             "stream": False,
             "options": self.options,
         }
+        if self.think is not None:
+            payload["think"] = self.think
+        if self.keep_alive is not None:
+            payload["keep_alive"] = self.keep_alive
         try:
             response = self.client.post(f"{self.base_url}/api/chat", json=payload)
         except httpx.TransportError as exc:
