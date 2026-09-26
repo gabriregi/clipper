@@ -51,3 +51,10 @@ def test_api_service_built_from_dockerfile_and_depends_on_its_services() -> None
 
 def test_dockerfile_exists() -> None:
     assert (ROOT / "Dockerfile").exists()
+
+
+def test_bot_service_is_optional_and_builds_from_dockerfile() -> None:
+    bot = load_compose()["services"]["bot"]
+    assert bot["build"] == "."
+    assert bot["profiles"] == ["bot"]
+    assert set(bot["depends_on"]) == {"postgres", "redis"}

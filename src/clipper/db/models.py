@@ -133,6 +133,8 @@ class ClipRow(StatefulMixin, TimestampMixin, Base):
     sub_scores: Mapped[dict[str, Any]] = mapped_column(default=dict, server_default="{}")
     check_results: Mapped[list[Any]] = mapped_column(default=list, server_default="[]")
     storage_path: Mapped[str | None] = mapped_column(Text)
+    # Quando la card di review è stata inviata (WP-12): serve a calcolare il timeout.
+    review_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Review(Base):
@@ -146,6 +148,8 @@ class Review(Base):
     decision: Mapped[str] = mapped_column(String(16))
     machine_score: Mapped[float | None] = mapped_column(Float)
     reviewer: Mapped[str | None] = mapped_column(Text)
+    # Testo libero (WP-12): il titolo corretto per "Modifica titolo", un motivo di scarto.
+    note: Mapped[str | None] = mapped_column(Text)
     ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

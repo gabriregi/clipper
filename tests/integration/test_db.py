@@ -135,3 +135,60 @@ def test_websub_subscription_bookkeeping_and_renewal_query(session: Session) -> 
     almost_expired = NOW + timedelta(seconds=345600 - 43200 + 1)
     due_later = repo.sources_due_for_websub_renewal(session, almost_expired, renew_margin_s=43200)
     assert {s.source_id for s in due_later} == {"UC1", "UC2"}
+
+
+def test_review_requested_at_and_timeout_query(session: Session) -> None:
+    from clipper.contracts import Candidate, ScoredClip, SubScores
+
+    repo.upsert_source(session, "UC1")
+    repo.upsert_source_video(session, SourceVideo(video_id="v", source_id="UC1", ingested_at=NOW))
+    repo.insert_clip(
+        session,
+        ScoredClip(
+            clip_id="c1",
+            source_video_id="v",
+            candidate=Candidate(start_ms=0, end_ms=20_000, text="x"),
+            score=80,
+            sub_scores=SubScores(),
+            state=ClipState.SCORED,
+        ),
+    )
+    repo.transition_clip(session, "c1", ClipState.IN_REVIEW)
+    repo.set_review_requested_at(session, "c1", NOW)
+    session.commit()
+
+    assert (
+        repo.clips_due_for_review_timeout(session, timeout_s=3600, now=NOW + timedelta(minutes=30))
+        == []
+    )
+    due = repo.clips_due_for_review_timeout(session, timeout_s=3600, now=NOW + timedelta(hours=2))
+    assert [c.clip_id for c in due] == ["c1"]
+
+
+def test_record_review_with_note(session: Session) -> None:
+    from clipper.contracts import Candidate, ScoredClip, SubScores
+    from clipper.db.models import ReviewDecision
+
+    repo.upsert_source(session, "UC1")
+    repo.upsert_source_video(session, SourceVideo(video_id="v", source_id="UC1", ingested_at=NOW))
+    repo.insert_clip(
+        session,
+        ScoredClip(
+            clip_id="c1",
+            source_video_id="v",
+            candidate=Candidate(start_ms=0, end_ms=20_000, text="x"),
+            score=80,
+            sub_scores=SubScores(),
+        ),
+    )
+    session.commit()
+    review = repo.record_review(
+        session,
+        "c1",
+        ReviewDecision.EDIT_TITLE,
+        machine_score=80,
+        reviewer="gio",
+        note="Nuovo titolo",
+    )
+    session.commit()
+    assert review.note == "Nuovo titolo"

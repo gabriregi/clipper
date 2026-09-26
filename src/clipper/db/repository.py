@@ -228,16 +228,41 @@ def record_review(
     *,
     machine_score: float | None,
     reviewer: str | None,
+    note: str | None = None,
 ) -> Review:
     review = Review(
         clip_id=clip_id,
         decision=decision.value,
         machine_score=machine_score,
         reviewer=reviewer,
+        note=note,
     )
     session.add(review)
     session.flush()
     return review
+
+
+def set_review_requested_at(session: Session, clip_id: str, requested_at: datetime) -> None:
+    row = session.get(ClipRow, clip_id, with_for_update=True)
+    if row is None:
+        raise NotFoundError(f"clip {clip_id} inesistente")
+    row.review_requested_at = requested_at
+    session.flush()
+
+
+def clips_due_for_review_timeout(
+    session: Session, timeout_s: float, now: datetime
+) -> list[ClipRow]:
+    """Clip in `IN_REVIEW` la cui card è stata inviata da più di `timeout_s` (PLAN §5)."""
+    rows = session.scalars(select(ClipRow).where(ClipRow.state == ClipState.IN_REVIEW.value))
+    due: list[ClipRow] = []
+    for row in rows:
+        requested_at = ensure_aware(row.review_requested_at)
+        if requested_at is None:
+            continue  # non dovrebbe succedere: entrare in IN_REVIEW la imposta sempre
+        if (now - requested_at).total_seconds() >= timeout_s:
+            due.append(row)
+    return due
 
 
 # --- posts ---------------------------------------------------------------------

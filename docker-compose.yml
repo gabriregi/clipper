@@ -100,6 +100,23 @@ services:
       redis:
         condition: service_healthy
 
+  # Bot Telegram di review (PLAN §5, §8, WP-12). Richiede TELEGRAM_BOT_TOKEN in .env; senza
+  # token valido va in crash loop, quindi parte solo con `--profile bot`. Non ancora
+  # costruito/verificato in questa sessione (Docker non disponibile qui).
+  bot:
+    build: .
+    profiles: ["bot"]
+    command: ["uv", "run", "clipper", "review", "run"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-clipper}:${POSTGRES_PASSWORD:-clipper}@postgres:5432/${POSTGRES_DB:-clipper}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   postgres-data:
   redis-data:

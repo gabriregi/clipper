@@ -24,6 +24,8 @@ ingestion_app = typer.Typer(help="WebSub e ingestion.", no_args_is_help=True)
 app.add_typer(ingestion_app, name="ingestion")
 acquisition_app = typer.Typer(help="Drop folder e download del raw footage.", no_args_is_help=True)
 app.add_typer(acquisition_app, name="acquisition")
+review_app = typer.Typer(help="Bot Telegram di review.", no_args_is_help=True)
+app.add_typer(review_app, name="review")
 
 
 @app.callback()
@@ -285,3 +287,44 @@ def acquisition_download_url(
     with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
         key = acquire_file(session, storage, source_id, video_id, local_path)
     typer.echo(key)
+
+
+@review_app.command("run")
+def review_run() -> None:
+    """Avvia il bot Telegram in polling (PLAN §8). Ferma con Ctrl+C."""
+    from clipper.review_bot.app import run
+
+    run()
+
+
+@review_app.command("check-timeouts")
+def review_check_timeouts() -> None:
+    """Applica l'azione di default alle clip il cui timeout di review è scaduto (PLAN §5).
+
+    Da schedulare periodicamente; il bot in `review run` lo fa anche da solo (job_queue).
+    """
+    import asyncio
+
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.review_bot.client import PTBAdapter
+    from clipper.review_bot.handlers import ReviewConfig, apply_timeout_defaults
+
+    settings = get_settings()
+    config = ReviewConfig.from_config(settings.config_dir)
+
+    async def _run() -> list[str]:
+        import telegram
+
+        bot = telegram.Bot(token=settings.telegram_bot_token)
+        client = PTBAdapter(bot)
+        session_factory = make_session_factory(make_engine(settings.database_url))
+        async with bot:
+            with session_factory() as session, session.begin():
+                return await apply_timeout_defaults(
+                    client, session, settings.telegram_review_chat_id, config
+                )
+
+    applied = asyncio.run(_run())
+    typer.echo(
+        f"{len(applied)} clip con timeout applicato" if applied else "nessun timeout scaduto"
+    )

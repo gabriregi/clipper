@@ -1,0 +1,4 @@
+# Bot Telegram di review (PLAN §5, §8, ADR 0014).
+# Timeout dopo cui si applica l'azione di default (PLAN §5: "dopo un timeout (es. 6 h)").
+timeout_s: 21600
+default_decision: approve # approve | reject

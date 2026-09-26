@@ -137,7 +137,7 @@ L'umano oggi fa quality control: sceglie le clip, controlla tagli e caption, ver
 | Score | Azione |
 |---|---|
 | ≥ soglia alta (es. 90) e tutti i check passati | auto-approve → scheduling |
-| tra le soglie (es. 75–90) | review via bot Telegram con bottoni Approva / Scarta / Modifica titolo; dopo un timeout (es. 6 h) si applica l'azione di default |
+| tra le soglie (es. 75–90) | review via bot Telegram con bottoni Approva / Scarta / Modifica titolo; dopo un timeout (es. 6 h) si applica l'azione di default | Implementazione in `src/clipper/review_bot/` (`clipper review run`, `clipper review check-timeouts`), ADR 0014.
 | < soglia bassa o un check fallito | auto-reject, loggato con il motivo |
 
 **Come si arriva a zero interventi:** ogni decisione umana viene loggata con lo score della macchina. Quando la precision dell'auto-approve (clip approvate dalla macchina che voi avreste approvato) supera il 95% su almeno 200 decisioni, abbassate la soglia alta. Ripetete finché la fascia di review è vuota: a quel punto il gate umano diventa solo un audit a campione settimanale.
@@ -314,7 +314,7 @@ Questa sezione trasforma il piano in lavoro eseguibile da uno o più agenti in p
 
 - Python 3.12, gestione dipendenze con `uv`, `pyproject.toml` unico.
 - Qualità: `ruff` (lint + format), `mypy --strict` su `src/`, `pytest` + `pytest-asyncio`.
-- Servizi locali via `docker-compose.yml`: `postgres:16`, `redis:7`, `minio`, `ollama`, più i servizi applicativi `api`, `worker`, `bot` (aggiunti dai WP che li implementano: WP-06, WP-04, WP-12; vedi ADR 0001).
+- Servizi locali via `docker-compose.yml`: `postgres:16`, `redis:7`, `minio`, `ollama`, più i servizi applicativi `api` (WP-06) e `bot` (WP-12), dietro il profilo `bot` (vedi ADR 0001). Un `worker` generico che consumi la coda end-to-end non esiste ancora: ogni stadio è per ora una libreria/CLI a sé, non un demone.
 - Librerie principali: `fastapi`, `pydantic` v2, `sqlalchemy` 2 + `alembic`, `rq`, `boto3`, `structlog`, `httpx`, `faster-whisper`, `scenedetect`, `opencv-python-headless`, `mediapipe`, `supervision`, `pyloudnorm`, `jiwer`, `imagehash`, `sentence-transformers`, `spacy`, `python-telegram-bot`, `google-api-python-client`, `lightgbm` (solo F4). FFmpeg di sistema con libass.
 - Ogni dipendenza pesante (mediapipe, sentence-transformers, spacy, lightgbm) sta in un extra opzionale di `pyproject.toml` (`[project.optional-dependencies]`), così i test dei moduli leggeri girano senza scaricarla. L'extra lo aggiunge il WP che introduce la dipendenza.
 

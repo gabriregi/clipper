@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     youtube_api_key: str = ""
     public_base_url: str = "http://localhost:8000"
 
+    # Bot Telegram di review (WP-12): token del bot e chat dove postare le card.
+    telegram_bot_token: str = ""
+    telegram_review_chat_id: int = 0
+
     # Strumenti di sistema
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"
