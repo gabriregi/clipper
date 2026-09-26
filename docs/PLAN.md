@@ -72,8 +72,8 @@ Il trigger migliore è **WebSub** (PubSubHubbub): YouTube invia un POST Atom al 
 **Acquisition del file sorgente**, in ordine di preferenza:
 
 - **Raw footage fornito dal programma di clipping** (Vyro, campagne Whop): qualità migliore e nessun problema di diritti. È anche la via gratuita e principale di questa versione.
-- **Drop folder (nuovo, sostituisce l'ingestion via URL di OpusClip):** una cartella sorvegliata (locale o bucket) dove finisce il raw footage scaricato dal brief della campagna; un watcher crea il job `ACQUIRED` appena il file è completo (dimensione stabile per N secondi + checksum).
-- **Download diretto con `yt-dlp`:** tecnicamente semplice, ma i ToS di YouTube vietano il download fuori dalle funzioni previste. Nel codice è un adapter **disattivato di default**, abilitabile solo per sorgenti con `rights_confirmed=true` nella tabella `sources` (sezione 10).
+- **Drop folder (nuovo, sostituisce l'ingestion via URL di OpusClip):** una cartella sorvegliata (locale o bucket) dove finisce il raw footage scaricato dal brief della campagna; un watcher crea il job `ACQUIRED` appena il file è completo (dimensione stabile per N secondi + checksum). Un file è completo quando resta invariato per `stable_seconds` (mtime, non un confronto di dimensione tra due poll); dichiarata per sorgente in `sources.footage_source` come `dropfolder:<percorso>`.
+- **Download diretto con `yt-dlp`:** tecnicamente semplice, ma i ToS di YouTube vietano il download fuori dalle funzioni previste. Nel codice è un adapter **disattivato di default**, abilitabile solo per sorgenti con `rights_confirmed=true` nella tabella `sources` (sezione 10). Implementazione in `src/clipper/acquisition/` (`clipper acquisition scan|download-url`, extra opzionale `ytdlp` non installato di default, ADR 0013).
 
 Implementazione in `src/clipper/ingestion/` e `src/clipper/api/` (endpoint `/webhooks/youtube`, comandi `clipper ingestion subscribe|renew|poll-rss`, ADR 0012). Canali sorgente da tenere in una tabella `sources` (channel_id, priorità, campagna associata, regole di filtro, fonte del raw footage), così aggiungere un creator è un insert, non una modifica al codice.
 

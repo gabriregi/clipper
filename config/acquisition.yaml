@@ -1,0 +1,5 @@
+# Acquisition del file sorgente (PLAN §3, ADR 0013).
+drop_folder:
+  # Un file è "completo" quando non viene toccato da almeno questi secondi.
+  stable_seconds: 30
+  patterns: ["*.mp4", "*.mov", "*.mkv"]

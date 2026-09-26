@@ -22,6 +22,8 @@ queue_app = typer.Typer(help="Coda, retry e kill switch.", no_args_is_help=True)
 app.add_typer(queue_app, name="queue")
 ingestion_app = typer.Typer(help="WebSub e ingestion.", no_args_is_help=True)
 app.add_typer(ingestion_app, name="ingestion")
+acquisition_app = typer.Typer(help="Drop folder e download del raw footage.", no_args_is_help=True)
+app.add_typer(acquisition_app, name="acquisition")
 
 
 @app.callback()
@@ -226,3 +228,60 @@ def ingestion_poll_rss(
     with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
         new_count = ingest_entries(session, queue, entries)
     typer.echo(f"{len(entries)} video nel feed, {new_count} nuovi")
+
+
+@acquisition_app.command("scan")
+def acquisition_scan(
+    source_id: Annotated[
+        str | None,
+        typer.Argument(help="Solo questa sorgente; se omesso, tutte quelle con drop folder."),
+    ] = None,
+) -> None:
+    """Acquisisce i file stabili nelle drop folder configurate (`sources.footage_source`)."""
+    from clipper.acquisition import DropFolderConfig, drop_folder_path, scan_and_acquire_drop_folder
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.db.models import Source
+    from clipper.storage.s3 import S3Storage
+
+    settings = get_settings()
+    config = DropFolderConfig.from_config(settings.config_dir)
+    storage = S3Storage.from_settings(settings)
+    with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
+        query = session.query(Source)
+        if source_id is not None:
+            query = query.filter(Source.source_id == source_id)
+        total = 0
+        for source in query:
+            directory = drop_folder_path(source.footage_source)
+            if directory is None:
+                continue
+            keys = scan_and_acquire_drop_folder(
+                session, storage, source.source_id, directory, config
+            )
+            for key in keys:
+                typer.echo(key)
+            total += len(keys)
+    typer.echo(f"{total} file acquisiti")
+
+
+@acquisition_app.command("download-url")
+def acquisition_download_url(
+    source_id: Annotated[str, typer.Argument()],
+    video_id: Annotated[str, typer.Argument()],
+    url: Annotated[str, typer.Argument(help="URL diretto fornito dalla campagna.")],
+) -> None:
+    """Scarica il raw footage da un URL della campagna (non yt-dlp) e lo porta ad ACQUIRED."""
+    import httpx
+
+    from clipper.acquisition import acquire_file, download_raw_footage
+    from clipper.db.engine import make_engine, make_session_factory
+    from clipper.storage.s3 import S3Storage
+
+    settings = get_settings()
+    storage = S3Storage.from_settings(settings)
+    dest = Path(video_id.replace(":", "_")) / Path(url).name
+    with httpx.Client(timeout=None, follow_redirects=True) as client:
+        local_path = download_raw_footage(client, url, dest)
+    with make_session_factory(make_engine(settings.database_url))() as session, session.begin():
+        key = acquire_file(session, storage, source_id, video_id, local_path)
+    typer.echo(key)

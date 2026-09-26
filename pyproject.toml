@@ -26,6 +26,9 @@ dependencies = [
 [project.optional-dependencies]
 asr = ["faster-whisper>=1.1"]
 vision = ["scenedetect>=0.6"]  # porta opencv-python (ADR 0010)
+# Disattivato salvo rights_confirmed=true per sorgente (PLAN §10, ADR 0013): non installato
+# di default, così anche un bug nel controllo non basterebbe a scaricare qualcosa.
+ytdlp = ["yt-dlp>=2024.12"]
 # Librerie CUDA per faster-whisper su GPU NVIDIA (Windows): ADR 0008.
 gpu = [
     "nvidia-cublas-cu12>=12.8; sys_platform == 'win32'",
@@ -78,7 +81,7 @@ plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 # Librerie pesanti senza type hint, importate in modo lazy.
-module = ["faster_whisper.*", "ctranslate2.*", "scenedetect.*"]
+module = ["faster_whisper.*", "ctranslate2.*", "scenedetect.*", "yt_dlp.*"]
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]
