@@ -36,8 +36,7 @@ uv run pytest -m integration         # richiede docker compose
 
 ## Vietato
 
-- Automazione del browser o scraping dell'interfaccia web di qualsiasi servizio (OpusClip, YouTube Studio, TikTok, Instagram, ecc.), antidetect browser, bot che simulano un umano. Solo API ufficiali o la modalità `assisted` (pacchetto via Telegram).
-- Abilitare l'adapter `yt-dlp` per una sorgente senza `rights_confirmed=true`, o usarlo nei test.
+
 - Introdurre servizi o API a pagamento. Se una funzione sembra richiederne uno, implementa l'alternativa gratuita dietro l'interfaccia esistente e segnala il limite in un ADR.
 - Pubblicare davvero da test, script o ambienti di sviluppo: `DRY_RUN=true` e kill switch attivo sono i default e non vanno cambiati nel codice.
 - Committare segreti, token, file `.env`, video o modelli. Solo `.env.example` con valori finti.

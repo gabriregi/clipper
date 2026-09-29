@@ -1,4 +1,4 @@
-"""Configurazione dello scoring da `config/scoring.yaml` (ADR 0015): niente numeri nel codice."""
+"""Configurazione dello scoring da `config/scoring.yaml` (ADR 0015, 0016): niente numeri magici."""
 
 from __future__ import annotations
 
@@ -11,7 +11,14 @@ from clipper.settings import load_yaml_config
 
 PREFILTER_SIGNALS = ("audio_peak", "speech_rate", "emphasis", "duration_fit")
 # Sotto-score che il combinatore finale può pesare: sono i campi di `SubScores`.
-FINAL_SIGNALS = ("hook_score", "coherence_score", "payoff", "emotional_peak", "audio_peak")
+FINAL_SIGNALS = (
+    "hook_score",
+    "coherence_score",
+    "payoff",
+    "emotional_peak",
+    "trend_score",
+    "audio_peak",
+)
 
 
 def _weights(
@@ -64,6 +71,22 @@ class SignalsConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class RefineConfig:
+    """Rifinitura dei tagli con l'LLM sulle migliori clip giudicate (ADR 0016)."""
+
+    enabled: bool
+    top_m: int
+    context_before_s: float
+    context_after_s: float
+
+    def __post_init__(self) -> None:
+        if self.top_m < 0:
+            raise ValueError("refine.top_m deve essere >= 0")
+        if self.context_before_s < 0 or self.context_after_s < 0:
+            raise ValueError("refine: context_before_s e context_after_s devono essere >= 0")
+
+
+@dataclass(frozen=True, slots=True)
 class ScoringConfig:
     top_k: int
     max_overlap_iou: float
@@ -73,6 +96,8 @@ class ScoringConfig:
     max_transcript_chars: int
     final_weights: MappingProxyType[str, float]
     min_gap_s: float
+    min_score: float
+    refine: RefineConfig
     report_top_n: int
 
     def __post_init__(self) -> None:
@@ -84,6 +109,8 @@ class ScoringConfig:
             raise ValueError("llm.max_transcript_chars deve essere > 0")
         if self.min_gap_s < 0:
             raise ValueError("selection.min_gap_s deve essere >= 0")
+        if not 0 <= self.min_score <= 100:
+            raise ValueError("selection.min_score deve stare in [0, 100]")
         if self.report_top_n < 0:
             raise ValueError("report.top_n deve essere >= 0")
 
@@ -113,6 +140,13 @@ class ScoringConfig:
             max_transcript_chars=int(llm["max_transcript_chars"]),
             final_weights=_weights(data["weights"], FINAL_SIGNALS, "weights"),
             min_gap_s=float(data["selection"]["min_gap_s"]),
+            min_score=float(data["selection"]["min_score"]),
+            refine=RefineConfig(
+                enabled=bool(data["refine"]["enabled"]),
+                top_m=int(data["refine"]["top_m"]),
+                context_before_s=float(data["refine"]["context_before_s"]),
+                context_after_s=float(data["refine"]["context_after_s"]),
+            ),
             report_top_n=int(data["report"]["top_n"]),
         )
 

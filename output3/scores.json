@@ -1,0 +1,773 @@
+{
+  "llm_used": true,
+  "candidates": 380,
+  "selected": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 223.78,
+      "end_s": 248.3,
+      "duration_s": 24.52,
+      "score": 71.63,
+      "judged_by_llm": true,
+      "prefilter_score": 73.31,
+      "sub_scores": {
+        "hook_score": 75.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 85.0,
+        "payoff": 80.0,
+        "audio_peak": 53.83071394246951
+      },
+      "signals": {
+        "audio_peak": 53.83071394246951,
+        "speech_rate": 47.363537034904944,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il payoff è forte grazie alla battuta finale ('Yuck!'), ma la coerenza è limitata perché l'inizio ('Now with...') suggerisce un contesto precedente necessario per capire il 'we' e la metodologia.",
+      "text": "Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And w…"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 189.34,
+      "end_s": 210.0,
+      "duration_s": 20.66,
+      "score": 52.16,
+      "judged_by_llm": true,
+      "prefilter_score": 72.97,
+      "sub_scores": {
+        "hook_score": 75.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 46.61317343267335
+      },
+      "signals": {
+        "audio_peak": 46.61317343267335,
+        "speech_rate": 61.49557285993637,
+        "emphasis": 96.8054211035818,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook è concettualmente interessante ma la clip si interrompe bruscamente prima di fornire l'esempio o la conclusione, risultando frustrante per un formato breve.",
+      "text": "What if instead of fighting our brains or trying to force ourselves to pay attention, we instead tapped into this natural reward -based learning process, but added a twist? What if instead we just got really curious about what was happening…"
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 302.7,
+      "end_s": 323.38,
+      "duration_s": 20.68,
+      "score": 51.01,
+      "judged_by_llm": true,
+      "prefilter_score": 63.42,
+      "sub_scores": {
+        "hook_score": 40.0,
+        "coherence_score": 75.0,
+        "emotional_peak": 60.0,
+        "payoff": 30.0,
+        "audio_peak": 52.63774596238191
+      },
+      "signals": {
+        "audio_peak": 52.63774596238191,
+        "speech_rate": 100.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in modo troppo accademico ('We call this...') perdendo l'attenzione iniziale, e finisce in modo aperto senza una chiusura o un payoff definitivo.",
+      "text": "We call this cognitive control. We're using cognition to control our behavior. Unfortunately, this is also the first part of our brain that goes offline when we get stressed out, which isn't that helpful. Now, we can all relate to this in o…"
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 223.78,
+      "end_s": 248.3,
+      "duration_s": 24.52,
+      "score": 71.63,
+      "judged_by_llm": true,
+      "prefilter_score": 73.31,
+      "sub_scores": {
+        "hook_score": 75.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 85.0,
+        "payoff": 80.0,
+        "audio_peak": 53.83071394246951
+      },
+      "signals": {
+        "audio_peak": 53.83071394246951,
+        "speech_rate": 47.363537034904944,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il payoff è forte grazie alla battuta finale ('Yuck!'), ma la coerenza è limitata perché l'inizio ('Now with...') suggerisce un contesto precedente necessario per capire il 'we' e la metodologia.",
+      "text": "Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And w…"
+    },
+    {
+      "rank": 2,
+      "output": null,
+      "start_s": 200.26,
+      "end_s": 239.2,
+      "duration_s": 38.94,
+      "score": 59.81,
+      "judged_by_llm": true,
+      "prefilter_score": 72.25,
+      "sub_scores": {
+        "hook_score": 75.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 85.0,
+        "payoff": 20.0,
+        "audio_peak": 55.55223144470457
+      },
+      "signals": {
+        "audio_peak": 55.55223144470457,
+        "speech_rate": 61.97590338374379,
+        "emphasis": 77.04160246533128,
+        "duration_fit": 100.0
+      },
+      "reason": "Il paradosso 'diciamo loro di fumare' crea un forte hook e tensione, ma il segmento si interrompe bruscamente prima di rivelare il risultato, rendendolo insoddisfacente come clip autonoma.",
+      "text": "What if instead we just got really curious about what was happening in our momentary experience? I'll give you an example. In my lab, we studied whether mindfulness training could help people quit smoking. Now, just like trying to force mys…"
+    },
+    {
+      "rank": 3,
+      "output": null,
+      "start_s": 233.16,
+      "end_s": 254.66,
+      "duration_s": 21.5,
+      "score": 54.72,
+      "judged_by_llm": true,
+      "prefilter_score": 70.22,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 75.0,
+        "payoff": 50.0,
+        "audio_peak": 49.71705534445526
+      },
+      "signals": {
+        "audio_peak": 49.71705534445526,
+        "speech_rate": 46.084910042424056,
+        "emphasis": 93.02325581395348,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook è debole e narrativo, ma il segmento funziona grazie alla reazione viscerale ('Yuck!') che crea un momento di connessione emotiva immediata e comprensibile anche senza contesto pregresso.",
+      "text": "Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And what did they notice? Well, here's an example from one of our smokers. She said, mindful smoking smells like stinky cheese and tastes like chemi…"
+    },
+    {
+      "rank": 4,
+      "output": "clip_01.mp4",
+      "start_s": 189.34,
+      "end_s": 210.0,
+      "duration_s": 20.66,
+      "score": 52.16,
+      "judged_by_llm": true,
+      "prefilter_score": 72.97,
+      "sub_scores": {
+        "hook_score": 75.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 46.61317343267335
+      },
+      "signals": {
+        "audio_peak": 46.61317343267335,
+        "speech_rate": 61.49557285993637,
+        "emphasis": 96.8054211035818,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook è concettualmente interessante ma la clip si interrompe bruscamente prima di fornire l'esempio o la conclusione, risultando frustrante per un formato breve.",
+      "text": "What if instead of fighting our brains or trying to force ourselves to pay attention, we instead tapped into this natural reward -based learning process, but added a twist? What if instead we just got really curious about what was happening…"
+    },
+    {
+      "rank": 5,
+      "output": "clip_02.mp4",
+      "start_s": 302.7,
+      "end_s": 323.38,
+      "duration_s": 20.68,
+      "score": 51.01,
+      "judged_by_llm": true,
+      "prefilter_score": 63.42,
+      "sub_scores": {
+        "hook_score": 40.0,
+        "coherence_score": 75.0,
+        "emotional_peak": 60.0,
+        "payoff": 30.0,
+        "audio_peak": 52.63774596238191
+      },
+      "signals": {
+        "audio_peak": 52.63774596238191,
+        "speech_rate": 100.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in modo troppo accademico ('We call this...') perdendo l'attenzione iniziale, e finisce in modo aperto senza una chiusura o un payoff definitivo.",
+      "text": "We call this cognitive control. We're using cognition to control our behavior. Unfortunately, this is also the first part of our brain that goes offline when we get stressed out, which isn't that helpful. Now, we can all relate to this in o…"
+    },
+    {
+      "rank": 6,
+      "output": null,
+      "start_s": 394.92,
+      "end_s": 421.94,
+      "duration_s": 27.02,
+      "score": 48.97,
+      "judged_by_llm": true,
+      "prefilter_score": 63.37,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 30.0,
+        "payoff": 55.0,
+        "audio_peak": 49.700382350056756
+      },
+      "signals": {
+        "audio_peak": 49.700382350056756,
+        "speech_rate": 30.8656703472598,
+        "emphasis": 74.01924500370102,
+        "duration_fit": 100.0
+      },
+      "reason": "Il contenuto è informativo ma privo di un gancio visivo o narrativo immediato che giustifichi la forma verticale rapida, risultando in un flusso didattico piuttosto che in un clip virale.",
+      "text": "What does curiosity feel like? It feels good. And what happens when we get curious? We start to notice that cravings are simply made up of body sensations. Oh, there's tightness, there's tension, there's restlessness, and that these body se…"
+    },
+    {
+      "rank": 7,
+      "output": null,
+      "start_s": 96.52,
+      "end_s": 118.36,
+      "duration_s": 21.84,
+      "score": 47.97,
+      "judged_by_llm": true,
+      "prefilter_score": 63.97,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 30.0,
+        "payoff": 50.0,
+        "audio_peak": 49.72093321381437
+      },
+      "signals": {
+        "audio_peak": 49.72093321381437,
+        "speech_rate": 16.26985752817973,
+        "emphasis": 91.57509157509156,
+        "duration_fit": 100.0
+      },
+      "reason": "L'inizio è un cliché visivo che non cattura l'attenzione, mentre il finale offre un consiglio ironico ma privo di una vera chiusura narrativa o rivelazione forte.",
+      "text": "See food, eat food, feel good, repeat. Trigger, behavior, reward. Simple, right? Well, after a while, our creative brains say, you know what? You can use this for more than just remembering where food is. You know, next time you feel bad, w…"
+    },
+    {
+      "rank": 8,
+      "output": null,
+      "start_s": 103.42,
+      "end_s": 127.32,
+      "duration_s": 23.9,
+      "score": 42.83,
+      "judged_by_llm": true,
+      "prefilter_score": 72.16,
+      "sub_scores": {
+        "hook_score": 40.0,
+        "coherence_score": 35.0,
+        "emotional_peak": 45.0,
+        "payoff": 50.0,
+        "audio_peak": 53.32482648436145
+      },
+      "signals": {
+        "audio_peak": 53.32482648436145,
+        "speech_rate": 58.82120909916493,
+        "emphasis": 83.68200836820087,
+        "duration_fit": 100.0
+      },
+      "reason": "L'inizio 'Simple, right?' è debole e il contesto manca di chiarezza immediata senza il video precedente, rendendo la clip confusa e poco coinvolgente.",
+      "text": "Simple, right? Well, after a while, our creative brains say, you know what? You can use this for more than just remembering where food is. You know, next time you feel bad, why don't you try eating something good so you'll feel better. We t…"
+    },
+    {
+      "rank": 9,
+      "output": null,
+      "start_s": 40.02,
+      "end_s": 74.92,
+      "duration_s": 34.9,
+      "score": 41.92,
+      "judged_by_llm": true,
+      "prefilter_score": 63.72,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 49.184222935948505
+      },
+      "signals": {
+        "audio_peak": 49.184222935948505,
+        "speech_rate": 50.208737919641024,
+        "emphasis": 57.306590257879655,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia con una domanda generica e termina in modo abrupto proprio mentre introduce un concetto complesso, senza fornire alcuna conclusione o rivelazione soddisfacente.",
+      "text": "So why is it so hard to pay attention? Well, studies show that even when we're really trying to pay attention to something, like maybe this talk, at some point, about half of us will drift off into a daydream or have this urge to check our …"
+    },
+    {
+      "rank": 10,
+      "output": null,
+      "start_s": 35.04,
+      "end_s": 57.46,
+      "duration_s": 22.42,
+      "score": 41.42,
+      "judged_by_llm": true,
+      "prefilter_score": 69.07,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 44.17658166949764
+      },
+      "signals": {
+        "audio_peak": 44.17658166949764,
+        "speech_rate": 53.8272965810676,
+        "emphasis": 89.20606601248885,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in modo generico e si conclude con una domanda aperta senza fornire alcuna risposta o rivelazione, risultando insoddisfacente come clip autonoma.",
+      "text": "The instruction was simple enough, but I was missing something really important. So why is it so hard to pay attention? Well, studies show that even when we're really trying to pay attention to something, like maybe this talk, at some point…"
+    },
+    {
+      "rank": 11,
+      "output": null,
+      "start_s": 314.4,
+      "end_s": 342.66,
+      "duration_s": 28.26,
+      "score": 36.72,
+      "judged_by_llm": true,
+      "prefilter_score": 64.13,
+      "sub_scores": {
+        "hook_score": 20.0,
+        "coherence_score": 40.0,
+        "emotional_peak": 35.0,
+        "payoff": 50.0,
+        "audio_peak": 54.664600578950825
+      },
+      "signals": {
+        "audio_peak": 54.664600578950825,
+        "speech_rate": 100.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "L'inizio è troppo generico e accademico per catturare l'attenzione immediata, mentre il contenuto finale offre una spiegazione utile ma manca di un impatto emotivo o narrativo forte.",
+      "text": "Now, we can all relate to this in our own experience. We're much more likely to do things like yell at our spouse or kids when we're stressed out or tired, even though we know it's not going to be helpful. We just can't help ourselves. Now,…"
+    },
+    {
+      "rank": 12,
+      "output": null,
+      "start_s": 172.96,
+      "end_s": 205.7,
+      "duration_s": 32.74,
+      "score": 36.13,
+      "judged_by_llm": true,
+      "prefilter_score": 63.11,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 51.309896060599826
+      },
+      "signals": {
+        "audio_peak": 51.309896060599826,
+        "speech_rate": 39.67268240188007,
+        "emphasis": 61.08735491753211,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in modo generico e termina con un'esca ('I'll give you an example') che richiede il contenuto successivo per avere senso, risultando incompleto come clip autonoma.",
+      "text": "Now with these same brain processes, we've gone from learning to survive to literally killing ourselves with these habits. Obesity and smoking are among the leading preventable causes of morbidity and mortality in the world. So back to my b…"
+    },
+    {
+      "rank": 13,
+      "output": null,
+      "start_s": 381.66,
+      "end_s": 404.56,
+      "duration_s": 22.9,
+      "score": 35.4,
+      "judged_by_llm": true,
+      "prefilter_score": 66.46,
+      "sub_scores": {
+        "hook_score": 25.0,
+        "coherence_score": 40.0,
+        "emotional_peak": 30.0,
+        "payoff": 45.0,
+        "audio_peak": 43.992399717719586
+      },
+      "signals": {
+        "audio_peak": 43.992399717719586,
+        "speech_rate": 43.0015292564792,
+        "emphasis": 87.3362445414848,
+        "duration_fit": 100.0
+      },
+      "reason": "L'incipit è grammaticalmente frammentato e concettualmente debole, mentre la clip offre un'informazione utile ma manca di un gancio emotivo o narrativo forte per trattenere l'attenzione in formato breve.",
+      "text": "This willingness to turn toward our experience rather than trying to make unpleasant cravings go away as quickly as possible. And this willingness to turn toward our experience is supported by curiosity, which is naturally rewarding. What d…"
+    },
+    {
+      "rank": 14,
+      "output": null,
+      "start_s": 360.64,
+      "end_s": 400.54,
+      "duration_s": 39.9,
+      "score": 29.16,
+      "judged_by_llm": true,
+      "prefilter_score": 62.31,
+      "sub_scores": {
+        "hook_score": 20.0,
+        "coherence_score": 40.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 46.6403244446325
+      },
+      "signals": {
+        "audio_peak": 46.6403244446325,
+        "speech_rate": 54.81466649313007,
+        "emphasis": 50.12531328320798,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in modo troppo accademico e astratto senza aggancio visivo o emotivo immediato, e termina con una domanda retorica aperta che non fornisce una chiusura soddisfacente per una clip breve.",
+      "text": "This isn't to say that, poof, magically we quit smoking, but over time, as we learn to see more and more clearly the results of our actions, we let go of old habits and form new ones. The paradox here is that mindfulness is just about being…"
+    },
+    {
+      "rank": 15,
+      "output": null,
+      "start_s": 180.92,
+      "end_s": 222.74,
+      "duration_s": 41.82,
+      "score": 25.38,
+      "judged_by_llm": true,
+      "prefilter_score": 62.56,
+      "sub_scores": {
+        "hook_score": 20.0,
+        "coherence_score": 40.0,
+        "emotional_peak": 15.0,
+        "payoff": 10.0,
+        "audio_peak": 51.309896060599826
+      },
+      "signals": {
+        "audio_peak": 51.309896060599826,
+        "speech_rate": 50.16295186841573,
+        "emphasis": 47.82400765184119,
+        "duration_fit": 100.0
+      },
+      "reason": "L'incipit è puramente informativo e noioso (non ferma lo scroll), mentre la clip termina bruscamente senza fornire la risoluzione o il 'twist' promesso, risultando incoerente come contenuto autonomo.",
+      "text": "Obesity and smoking are among the leading preventable causes of morbidity and mortality in the world. So back to my breath. What if instead of fighting our brains or trying to force ourselves to pay attention, we instead tapped into this na…"
+    },
+    {
+      "rank": 16,
+      "output": null,
+      "start_s": 217.58,
+      "end_s": 239.2,
+      "duration_s": 21.62,
+      "score": 72.67,
+      "judged_by_llm": false,
+      "prefilter_score": 72.67,
+      "sub_scores": {
+        "audio_peak": 53.83071394246951
+      },
+      "signals": {
+        "audio_peak": 53.83071394246951,
+        "speech_rate": 51.660431789375096,
+        "emphasis": 92.50693802035163,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "And the majority of them had tried this before and failed on average six times. Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go…"
+    },
+    {
+      "rank": 17,
+      "output": null,
+      "start_s": 232.7,
+      "end_s": 254.66,
+      "duration_s": 21.96,
+      "score": 71.42,
+      "judged_by_llm": false,
+      "prefilter_score": 71.42,
+      "sub_scores": {
+        "audio_peak": 49.71705534445526
+      },
+      "signals": {
+        "audio_peak": 49.71705534445526,
+        "speech_rate": 45.075685364262256,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And what did they notice? Well, here's an example from one of our smokers. She said, mindful smoking smells like stinky cheese and tastes like…"
+    },
+    {
+      "rank": 18,
+      "output": null,
+      "start_s": 200.26,
+      "end_s": 242.18,
+      "duration_s": 41.92,
+      "score": 71.11,
+      "judged_by_llm": false,
+      "prefilter_score": 71.11,
+      "sub_scores": {
+        "audio_peak": 55.55223144470457
+      },
+      "signals": {
+        "audio_peak": 55.55223144470457,
+        "speech_rate": 61.79079293766061,
+        "emphasis": 71.56488549618318,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "What if instead we just got really curious about what was happening in our momentary experience? I'll give you an example. In my lab, we studied whether mindfulness training could help people quit smoking. Now, just like trying to force mys…"
+    },
+    {
+      "rank": 19,
+      "output": null,
+      "start_s": 223.78,
+      "end_s": 252.7,
+      "duration_s": 28.92,
+      "score": 71.1,
+      "judged_by_llm": false,
+      "prefilter_score": 71.1,
+      "sub_scores": {
+        "audio_peak": 51.18914933844767
+      },
+      "signals": {
+        "audio_peak": 51.18914933844767,
+        "speech_rate": 40.93080134739671,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And w…"
+    },
+    {
+      "rank": 20,
+      "output": null,
+      "start_s": 232.7,
+      "end_s": 252.7,
+      "duration_s": 20.0,
+      "score": 71.08,
+      "judged_by_llm": false,
+      "prefilter_score": 71.08,
+      "sub_scores": {
+        "audio_peak": 49.71705534445526
+      },
+      "signals": {
+        "audio_peak": 49.71705534445526,
+        "speech_rate": 43.382157123834865,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And what did they notice? Well, here's an example from one of our smokers. She said, mindful smoking smells like stinky cheese and tastes like…"
+    },
+    {
+      "rank": 21,
+      "output": null,
+      "start_s": 223.78,
+      "end_s": 247.5,
+      "duration_s": 23.72,
+      "score": 70.96,
+      "judged_by_llm": false,
+      "prefilter_score": 70.96,
+      "sub_scores": {
+        "audio_peak": 53.83071394246951
+      },
+      "signals": {
+        "audio_peak": 53.83071394246951,
+        "speech_rate": 51.29500183005011,
+        "emphasis": 84.31703204047217,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And w…"
+    },
+    {
+      "rank": 22,
+      "output": null,
+      "start_s": 223.78,
+      "end_s": 254.66,
+      "duration_s": 30.88,
+      "score": 70.8,
+      "judged_by_llm": false,
+      "prefilter_score": 70.8,
+      "sub_scores": {
+        "audio_peak": 51.18914933844767
+      },
+      "signals": {
+        "audio_peak": 51.18914933844767,
+        "speech_rate": 42.29072807931398,
+        "emphasis": 97.15025906735752,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And w…"
+    },
+    {
+      "rank": 23,
+      "output": null,
+      "start_s": 211.06,
+      "end_s": 239.2,
+      "duration_s": 28.14,
+      "score": 70.75,
+      "judged_by_llm": false,
+      "prefilter_score": 70.75,
+      "sub_scores": {
+        "audio_peak": 56.14407979204199
+      },
+      "signals": {
+        "audio_peak": 56.14407979204199,
+        "speech_rate": 59.406581322037425,
+        "emphasis": 71.07320540156365,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "Now, just like trying to force myself to pay attention to my breath, they could try to force themselves to quit smoking. And the majority of them had tried this before and failed on average six times. Now with mindfulness training, we dropp…"
+    },
+    {
+      "rank": 24,
+      "output": null,
+      "start_s": 217.58,
+      "end_s": 242.18,
+      "duration_s": 24.6,
+      "score": 70.62,
+      "judged_by_llm": false,
+      "prefilter_score": 70.62,
+      "sub_scores": {
+        "audio_peak": 53.83071394246951
+      },
+      "signals": {
+        "audio_peak": 53.83071394246951,
+        "speech_rate": 52.59458932805043,
+        "emphasis": 81.30081300813009,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "And the majority of them had tried this before and failed on average six times. Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go…"
+    },
+    {
+      "rank": 25,
+      "output": null,
+      "start_s": 229.28,
+      "end_s": 254.66,
+      "duration_s": 25.38,
+      "score": 70.47,
+      "judged_by_llm": false,
+      "prefilter_score": 70.47,
+      "sub_scores": {
+        "audio_peak": 49.71705534445526
+      },
+      "signals": {
+        "audio_peak": 49.71705534445526,
+        "speech_rate": 40.33703420393508,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And what did they notice? Well, here's an example from one of our smokers. She said, mindful smoking smel…"
+    },
+    {
+      "rank": 26,
+      "output": null,
+      "start_s": 189.34,
+      "end_s": 217.58,
+      "duration_s": 28.24,
+      "score": 70.33,
+      "judged_by_llm": false,
+      "prefilter_score": 70.33,
+      "sub_scores": {
+        "audio_peak": 55.55223144470457
+      },
+      "signals": {
+        "audio_peak": 55.55223144470457,
+        "speech_rate": 58.62964583576944,
+        "emphasis": 70.82152974504247,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "What if instead of fighting our brains or trying to force ourselves to pay attention, we instead tapped into this natural reward -based learning process, but added a twist? What if instead we just got really curious about what was happening…"
+    },
+    {
+      "rank": 27,
+      "output": null,
+      "start_s": 211.06,
+      "end_s": 248.3,
+      "duration_s": 37.24,
+      "score": 70.3,
+      "judged_by_llm": false,
+      "prefilter_score": 70.3,
+      "sub_scores": {
+        "audio_peak": 55.55223144470457
+      },
+      "signals": {
+        "audio_peak": 55.55223144470457,
+        "speech_rate": 48.703111211546,
+        "emphasis": 80.55853920515572,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "Now, just like trying to force myself to pay attention to my breath, they could try to force themselves to quit smoking. And the majority of them had tried this before and failed on average six times. Now with mindfulness training, we dropp…"
+    },
+    {
+      "rank": 28,
+      "output": null,
+      "start_s": 217.58,
+      "end_s": 248.3,
+      "duration_s": 30.72,
+      "score": 70.26,
+      "judged_by_llm": false,
+      "prefilter_score": 70.26,
+      "sub_scores": {
+        "audio_peak": 50.08432566786381
+      },
+      "signals": {
+        "audio_peak": 50.08432566786381,
+        "speech_rate": 40.97985671881936,
+        "emphasis": 97.65625,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "And the majority of them had tried this before and failed on average six times. Now with mindfulness training, we dropped a bit about forcing and instead focused on being curious. In fact, we even told them to smoke. What? Yeah, we said, go…"
+    },
+    {
+      "rank": 29,
+      "output": null,
+      "start_s": 229.28,
+      "end_s": 252.7,
+      "duration_s": 23.42,
+      "score": 70.1,
+      "judged_by_llm": false,
+      "prefilter_score": 70.1,
+      "sub_scores": {
+        "audio_peak": 49.71705534445526
+      },
+      "signals": {
+        "audio_peak": 49.71705534445526,
+        "speech_rate": 38.49423654882027,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "In fact, we even told them to smoke. What? Yeah, we said, go ahead and smoke. Just be really curious about what it's like when you do. And what did they notice? Well, here's an example from one of our smokers. She said, mindful smoking smel…"
+    },
+    {
+      "rank": 30,
+      "output": null,
+      "start_s": 187.0,
+      "end_s": 210.0,
+      "duration_s": 23.0,
+      "score": 69.66,
+      "judged_by_llm": false,
+      "prefilter_score": 69.66,
+      "sub_scores": {
+        "audio_peak": 46.61317343267335
+      },
+      "signals": {
+        "audio_peak": 46.61317343267335,
+        "speech_rate": 54.75134603137843,
+        "emphasis": 86.95652173913044,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "text": "So back to my breath. What if instead of fighting our brains or trying to force ourselves to pay attention, we instead tapped into this natural reward -based learning process, but added a twist? What if instead we just got really curious ab…"
+    }
+  ]
+}

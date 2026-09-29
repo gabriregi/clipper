@@ -16,7 +16,7 @@ Per provare il motore su un video locale bastano ffmpeg, i modelli Whisper e Oll
 uv run clipper process video.mp4 --out output --max-clips 3
 ```
 
-Le clip escono in ordine di score (`output/clip_00.mp4` è la migliore) e non si sovrappongono; `output/scores.json` spiega la scelta. Senza Ollama, o con `--no-llm`, si usa solo il pre-filtro (ADR 0015).
+Le clip escono in ordine di score (`output/clip_00.mp4` è la migliore), non si sovrappongono e con Ollama attivo hanno i tagli rifiniti dall'LLM e superano una soglia di qualità; `output/scores.json` spiega la scelta. Senza Ollama, o con `--no-llm`, si usa solo il pre-filtro (ADR 0015, 0016). Durate e pesi: `config/candidates.yaml` e `config/scoring.yaml`.
 
 `docker compose up -d` avvia anche `api`, che espone `/webhooks/youtube` (WebSub, PLAN §3) su `:8000`. Per riceverlo da YouTube serve un URL pubblico (Cloudflare Tunnel in produzione, `PUBLIC_BASE_URL` in `.env`), poi:
 

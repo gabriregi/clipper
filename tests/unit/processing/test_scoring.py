@@ -18,6 +18,7 @@ from pydantic import BaseModel
 from clipper.contracts import Candidate, Transcript, Word
 from clipper.llm import FakeProvider, LLMUnavailableError
 from clipper.processing import pipeline
+from clipper.processing.candidates import CandidateConfig
 from clipper.processing.scoring import (
     ClipJudgement,
     ScoringConfig,
@@ -33,6 +34,7 @@ from clipper.processing.scoring.signals import duration_fit, scale, weighted_mea
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ScoringConfig.from_config(ROOT / "config")
+CANDIDATES = CandidateConfig(min_duration_s=15, max_duration_s=60, scene_snap_tolerance_s=1.0)
 
 
 def words(text: str, *, start: float = 0.0, word_dur: float = 0.4, gap: float = 0.05) -> list[Word]:
@@ -55,12 +57,15 @@ def with_config(**changes: Any) -> ScoringConfig:
     return dataclasses.replace(CONFIG, **changes)
 
 
-def verdict(hook: int, coherence: int, peak: int, payoff: int, reason: str = "ok") -> ClipJudgement:
+def verdict(
+    hook: int, coherence: int, peak: int, payoff: int, reason: str = "ok", virality: int = 50
+) -> ClipJudgement:
     return ClipJudgement(
         hook_strength=hook,
         standalone_coherence=coherence,
         emotional_peak=peak,
         payoff=payoff,
+        virality=virality,
         reason=reason,
     )
 
@@ -87,6 +92,7 @@ def test_config_from_repo_is_valid() -> None:
         "coherence_score",
         "payoff",
         "emotional_peak",
+        "trend_score",
         "audio_peak",
     }
 
@@ -350,7 +356,7 @@ class DownProvider(FakeProvider):
 
 def test_pipeline_falls_back_to_prefilter_when_llm_is_down() -> None:
     tr, pool = many_candidates(5)
-    ranked, llm_used = pipeline._rank(pool, tr, CONFIG, (), DownProvider())
+    ranked, llm_used = pipeline._rank(pool, tr, CONFIG, CANDIDATES, (), DownProvider())
     assert llm_used is False
     assert len(ranked) == 5
     assert not any(r.judged for r in ranked)

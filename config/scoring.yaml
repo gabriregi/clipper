@@ -34,10 +34,11 @@ signals:
     # Parole che chiudono una frase con "!" o "?" al minuto: a questo valore lo score è 100.
     per_minute_full: 6.0
   duration:
-    # Durata ideale per Shorts/Reels/TikTok: 100 dentro l'intervallo; fuori scende
-    # linearmente fino a 0 a metà del minimo o al doppio del massimo.
-    preferred_min_s: 20.0
-    preferred_max_s: 45.0
+    # Durata ideale: 100 dentro l'intervallo; fuori scende linearmente fino a 0 a metà del
+    # minimo o al doppio del massimo. Oltre 60 s la clip rientra nel Creator Rewards di
+    # TikTok; oltre 90 s i Reels non si possono promuovere (ADR 0016).
+    preferred_min_s: 35.0
+    preferred_max_s: 75.0
 
 llm:
   enabled: true
@@ -45,16 +46,31 @@ llm:
   max_transcript_chars: 4000
 
 # Combinatore finale sui sotto-score disponibili (quelli None non contano).
+# trend_score è il voto di viralità complessivo dell'LLM.
 weights:
-  hook_score: 0.30
-  coherence_score: 0.25
+  trend_score: 0.30
+  hook_score: 0.25
   payoff: 0.20
-  emotional_peak: 0.15
-  audio_peak: 0.10
+  coherence_score: 0.15
+  emotional_peak: 0.05
+  audio_peak: 0.05
+
+refine:
+  # Per le migliori `top_m` clip giudicate l'LLM rivede i tagli: vede le frasi prima e dopo
+  # e sceglie inizio e fine (inizio che non richiede contesto, finale con il payoff).
+  # La clip rifinita viene rivalutata e sostituisce l'originale solo se ha uno score più
+  # alto. Costo: fino a 2 chiamate LLM per clip.
+  enabled: true
+  top_m: 6
+  context_before_s: 20.0
+  context_after_s: 40.0
 
 selection:
   # Distanza minima tra due clip scelte dallo stesso video (0 = basta che non si sovrappongano).
   min_gap_s: 0.0
+  # Con l'LLM attivo si rendono solo le clip con score >= min_score (meglio 1 clip forte che
+  # 3 mediocri); se nessuna ci arriva si rende comunque la migliore. Senza LLM non si applica.
+  min_score: 60.0
 
 report:
   # Quante posizioni del ranking completo finiscono in scores.json accanto alle clip.

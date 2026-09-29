@@ -89,14 +89,24 @@ def test_process_video_picks_non_overlapping_clips_and_writes_report(
     """WP-10: le clip rese non si sovrappongono e `scores.json` spiega la scelta."""
     import json
 
-    from clipper.llm import FakeProvider
-    from clipper.processing.scoring import ClipJudgement
+    from pydantic import BaseModel
 
-    fake = FakeProvider(
-        lambda s, u, schema: ClipJudgement(
-            hook_strength=70, standalone_coherence=70, emotional_peak=70, payoff=70, reason="ok"
+    from clipper.llm import FakeProvider
+    from clipper.processing.scoring import BoundaryChoice, ClipJudgement
+
+    def respond(system: str, user: str, schema: type[BaseModel]) -> BaseModel:
+        if schema is BoundaryChoice:  # rifinitura: una sola frase, troppo corta → scartata
+            return BoundaryChoice(start_sentence=1, end_sentence=1, reason="corta")
+        return ClipJudgement(
+            hook_strength=70,
+            standalone_coherence=70,
+            emotional_peak=70,
+            payoff=70,
+            virality=70,
+            reason="ok",
         )
-    )
+
+    fake = FakeProvider(respond)
     outputs = process_video(
         fixtures_dir / "speech.mp4",
         tmp_path,

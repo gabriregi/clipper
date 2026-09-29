@@ -1,7 +1,8 @@
 """Orchestrazione del singolo video: audio -> ASR -> candidati -> scoring -> caption -> render.
 
-Lo scoring (WP-10, ADR 0015) ordina i candidati e `select_non_overlapping` sceglie le
-`max_clips` migliori senza sovrapposizioni; `clip_00` è la migliore. Senza reframe (crop
+Lo scoring (WP-10, ADR 0015) ordina i candidati, l'LLM rifinisce i tagli delle migliori
+(ADR 0016) e `select_non_overlapping` sceglie fino a `max_clips` clip sopra la soglia di
+qualità, senza sovrapposizioni; `clip_00` è la migliore. Senza reframe (crop
 centrale, WP-13 lo sostituirà). È la pipeline dietro `clipper process <file>` (WP-11).
 """
 
@@ -24,6 +25,7 @@ from clipper.processing.scoring import (
     RankedClip,
     ScoringConfig,
     loudness_per_window,
+    refine_top,
     score_candidates,
     select_non_overlapping,
     write_report,
@@ -72,8 +74,16 @@ def process_video(
         return []
 
     loudness = loudness_per_window(audio_path, scoring_config.signals.audio)
-    ranked, llm_used = _rank(candidates, transcript, scoring_config, loudness, llm)
-    chosen = select_non_overlapping(ranked, max_clips, scoring_config.min_gap_s)
+    ranked, llm_used = _rank(
+        candidates, transcript, scoring_config, candidate_config, loudness, llm
+    )
+    chosen = select_non_overlapping(
+        ranked,
+        max_clips,
+        scoring_config.min_gap_s,
+        # La soglia ha senso solo sugli score combinati con il giudizio dell'LLM.
+        min_score=scoring_config.min_score if llm_used else None,
+    )
 
     outputs: list[Path] = []
     for i, item in enumerate(chosen):
@@ -105,16 +115,31 @@ def _rank(
     candidates: Sequence[Candidate],
     transcript: Transcript,
     config: ScoringConfig,
+    candidate_config: CandidateConfig,
     loudness: Sequence[float],
     llm: LLMProvider | None,
 ) -> tuple[list[RankedClip], bool]:
-    """Scoring con l'LLM se c'è; se Ollama non risponde, solo pre-filtro (con un warning)."""
-    use_llm = llm is not None and config.llm_enabled
-    if use_llm:
-        try:
-            return score_candidates(
-                candidates, transcript, config, loudness=loudness, llm=llm
-            ), True
-        except LLMUnavailableError as exc:
-            log.warning("scoring_llm_unavailable", stage="processing", error=str(exc)[:200])
-    return score_candidates(candidates, transcript, config, loudness=loudness), False
+    """Scoring e rifinitura con l'LLM se c'è; se Ollama non risponde, solo pre-filtro.
+
+    Se Ollama cade durante la rifinitura si tengono i giudizi già ottenuti.
+    """
+    if llm is None or not config.llm_enabled:
+        return score_candidates(candidates, transcript, config, loudness=loudness), False
+    try:
+        ranked = score_candidates(candidates, transcript, config, loudness=loudness, llm=llm)
+    except LLMUnavailableError as exc:
+        log.warning("scoring_llm_unavailable", stage="processing", error=str(exc)[:200])
+        return score_candidates(candidates, transcript, config, loudness=loudness), False
+    try:
+        ranked = refine_top(
+            ranked,
+            transcript,
+            config,
+            min_duration_s=candidate_config.min_duration_s,
+            max_duration_s=candidate_config.max_duration_s,
+            llm=llm,
+            loudness=loudness,
+        )
+    except LLMUnavailableError as exc:
+        log.warning("refine_llm_unavailable", stage="processing", error=str(exc)[:200])
+    return ranked, True

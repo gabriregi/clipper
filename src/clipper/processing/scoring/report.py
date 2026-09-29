@@ -30,6 +30,11 @@ def _entry(rank: int, item: RankedClip, output: Path | None) -> dict[str, Any]:
         "sub_scores": item.clip.sub_scores.model_dump(exclude_none=True),
         "signals": {k: v for k, v in item.signals.as_dict().items() if v is not None},
         "reason": item.reason,
+        "refined_from": (
+            [item.refined_from.start_ms / 1000, item.refined_from.end_ms / 1000]
+            if item.refined_from is not None
+            else None
+        ),
         "text": text,
     }
 

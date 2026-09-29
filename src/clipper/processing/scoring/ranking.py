@@ -16,7 +16,7 @@ import structlog
 from clipper.contracts import Candidate, LLMProvider, ScoredClip, SubScores, Transcript
 from clipper.llm.base import LLMOutputError
 from clipper.processing.scoring.config import ScoringConfig
-from clipper.processing.scoring.judge import judge_candidate
+from clipper.processing.scoring.judge import ClipJudgement, judge_candidate
 from clipper.processing.scoring.signals import PrefilterSignals, SignalContext, weighted_mean
 
 log = structlog.get_logger(__name__)
@@ -29,6 +29,8 @@ class RankedClip:
     prefilter_score: float
     judged: bool
     reason: str | None = None
+    # Il candidato originale, se i tagli sono stati rifiniti dall'LLM (ADR 0016).
+    refined_from: Candidate | None = None
 
     @property
     def candidate(self) -> Candidate:
@@ -61,9 +63,60 @@ def diverse_top_k(ordered: Sequence[Candidate], k: int, max_overlap_iou: float) 
     return chosen
 
 
-def _sort_key(item: RankedClip) -> tuple[bool, float, int, int]:
+def sort_key(item: RankedClip) -> tuple[bool, float, int, int]:
     # Ordine totale e deterministico: a parità di score vince il candidato che inizia prima.
     return (not item.judged, -item.clip.score, item.candidate.start_ms, item.candidate.end_ms)
+
+
+def make_ranked(
+    transcript: Transcript,
+    cand: Candidate,
+    ctx: SignalContext,
+    config: ScoringConfig,
+    verdict: ClipJudgement | None = None,
+    *,
+    refined_from: Candidate | None = None,
+) -> RankedClip:
+    """Segnali, score del pre-filtro e, se c'è un giudizio, score combinato di un candidato."""
+    signals = ctx.signals(cand)
+    prefilter = weighted_mean(signals.as_dict(), config.prefilter_weights)
+    if verdict is None:
+        sub = SubScores(audio_peak=signals.audio_peak)
+        score = prefilter
+    else:
+        sub = verdict.sub_scores(signals.audio_peak)
+        score = weighted_mean(sub.model_dump(), config.final_weights)
+    clip = ScoredClip(
+        clip_id=clip_id(transcript.source_video_id, cand),
+        source_video_id=transcript.source_video_id,
+        candidate=cand,
+        score=round(score, 2),
+        sub_scores=sub,
+    )
+    return RankedClip(
+        clip=clip,
+        signals=signals,
+        prefilter_score=round(prefilter, 2),
+        judged=verdict is not None,
+        reason=verdict.reason if verdict is not None else None,
+        refined_from=refined_from,
+    )
+
+
+def try_judge(
+    llm: LLMProvider, cand: Candidate, transcript: Transcript, config: ScoringConfig
+) -> ClipJudgement | None:
+    """Il giudizio dell'LLM, o None se l'output resta invalido dopo i retry."""
+    try:
+        return judge_candidate(llm, cand, config.max_transcript_chars)
+    except LLMOutputError as exc:
+        log.warning(
+            "scoring_judge_invalid",
+            stage="processing",
+            clip_id=clip_id(transcript.source_video_id, cand),
+            error=exc.last_error[:200],
+        )
+        return None
 
 
 def score_candidates(
@@ -81,87 +134,42 @@ def score_candidates(
     (`LLMOutputError`) lascia invece quel candidato senza giudizio.
     """
     ctx = SignalContext.build(transcript, loudness, config.signals)
-    signals = {c: ctx.signals(c) for c in candidates}
-    prefilter = {
-        c: weighted_mean(s.as_dict(), config.prefilter_weights) for c, s in signals.items()
-    }
-    ordered = sorted(candidates, key=lambda c: (-prefilter[c], c.start_ms, c.end_ms))
+    base = {c: make_ranked(transcript, c, ctx, config) for c in candidates}
+    ordered = sorted(candidates, key=lambda c: (-base[c].prefilter_score, c.start_ms, c.end_ms))
 
-    ranked: list[RankedClip] = []
-    judged: set[Candidate] = set()
+    ranked = dict(base)
     if llm is not None and config.llm_enabled and config.top_k > 0:
         for cand in diverse_top_k(ordered, config.top_k, config.max_overlap_iou):
-            try:
-                verdict = judge_candidate(llm, cand, config.max_transcript_chars)
-            except LLMOutputError as exc:
-                log.warning(
-                    "scoring_judge_invalid",
-                    stage="processing",
-                    clip_id=clip_id(transcript.source_video_id, cand),
-                    error=exc.last_error[:200],
-                )
-                continue
-            sub = verdict.sub_scores(signals[cand].audio_peak)
-            score = weighted_mean(sub.model_dump(), config.final_weights)
-            ranked.append(
-                _ranked(
-                    transcript, cand, signals[cand], prefilter[cand], sub, score, verdict.reason
-                )
-            )
-            judged.add(cand)
+            verdict = try_judge(llm, cand, transcript, config)
+            if verdict is not None:
+                ranked[cand] = make_ranked(transcript, cand, ctx, config, verdict)
 
-    for cand in ordered:
-        if cand not in judged:
-            sub = SubScores(audio_peak=signals[cand].audio_peak)
-            ranked.append(
-                _ranked(
-                    transcript, cand, signals[cand], prefilter[cand], sub, prefilter[cand], None
-                )
-            )
-
-    ranked.sort(key=_sort_key)
-    return ranked
-
-
-def _ranked(
-    transcript: Transcript,
-    cand: Candidate,
-    signals: PrefilterSignals,
-    prefilter_score: float,
-    sub_scores: SubScores,
-    score: float,
-    reason: str | None,
-) -> RankedClip:
-    clip = ScoredClip(
-        clip_id=clip_id(transcript.source_video_id, cand),
-        source_video_id=transcript.source_video_id,
-        candidate=cand,
-        score=round(score, 2),
-        sub_scores=sub_scores,
-    )
-    return RankedClip(
-        clip=clip,
-        signals=signals,
-        prefilter_score=round(prefilter_score, 2),
-        judged=reason is not None,
-        reason=reason,
-    )
+    return sorted(ranked.values(), key=sort_key)
 
 
 def select_non_overlapping(
-    ranked: Sequence[RankedClip], max_clips: int, min_gap_s: float = 0.0
+    ranked: Sequence[RankedClip],
+    max_clips: int,
+    min_gap_s: float = 0.0,
+    *,
+    min_score: float | None = None,
 ) -> list[RankedClip]:
     """Greedy nell'ordine di `ranked`: una clip entra solo se dista almeno `min_gap_s` dalle
-    già scelte (mai due clip sovrapposte dello stesso video)."""
+    già scelte (mai due clip sovrapposte dello stesso video) e, se `min_score` è dato, se ha
+    almeno quello score. Se nessuna supera la soglia si tiene comunque la prima."""
     gap_ms = round(min_gap_s * 1000)
     chosen: list[RankedClip] = []
     for item in ranked:
         if len(chosen) >= max_clips:
             break
+        if min_score is not None and item.clip.score < min_score:
+            continue
         c = item.candidate
         if all(
             c.start_ms >= o.candidate.end_ms + gap_ms or o.candidate.start_ms >= c.end_ms + gap_ms
             for o in chosen
         ):
             chosen.append(item)
+    if not chosen and ranked and max_clips > 0:
+        chosen.append(ranked[0])
     return chosen
