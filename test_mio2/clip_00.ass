@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,130,130,384,1
+Style: Title,Montserrat ExtraBold,80,&H00000000,&H00000000,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,3,18,0,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Andrew Garfield's\NSex Tape?
+Dialogue: 0,0:00:00.00,0:00:01.30,Default,,0,0,0,,{\k14}What {\k16}is {\k22}he? {\k40}What
+Dialogue: 0,0:00:01.30,0:00:02.66,Default,,0,0,0,,{\k14}is {\k30}Andrew {\k72}{\1c&H00D7FF&}Garfield's{\r} {\k20}phone
+Dialogue: 0,0:00:02.66,0:00:05.04,Default,,0,0,0,,{\k48}number? {\k40}Wait, {\k68}I {\k16}want
+Dialogue: 0,0:00:05.04,0:00:05.82,Default,,0,0,0,,{\k8}to {\k26}follow {\k22}that {\k22}bad
+Dialogue: 0,0:00:05.82,0:00:06.80,Default,,0,0,0,,{\k42}grammar. {\k20}If {\k4}I {\k16}put
+Dialogue: 0,0:00:06.80,0:00:07.68,Default,,0,0,0,,{\k10}an {\k40}{\1c&H00D7FF&}apostrophe{\r} {\k20}S {\k18}there,
+Dialogue: 0,0:00:07.80,0:00:08.82,Default,,0,0,0,,{\k16}what {\k14}is {\k24}Andrew {\k48}{\1c&H00D7FF&}Garfield's{\r}
+Dialogue: 0,0:00:08.82,0:00:11.84,Default,,0,0,0,,{\k12}phone {\k30}number? {\k40}Andrew {\k36}{\1c&H00D7FF&}Garfield{\r}
+Dialogue: 0,0:00:11.84,0:00:15.88,Default,,0,0,0,,{\k38}organ {\k58}movie! {\k36}It {\k30}sounds
+Dialogue: 0,0:00:15.88,0:00:16.90,Default,,0,0,0,,{\k30}like {\k18}the {\k30}title {\k24}of
+Dialogue: 0,0:00:16.90,0:00:18.24,Default,,0,0,0,,{\k16}like {\k20}my {\k68}sex {\k30}tape
+Dialogue: 0,0:00:18.24,0:00:20.04,Default,,0,0,0,,{\k34}or {\k54}{\1c&H00D7FF&}something.{\r} {\k36}It's {\k8}like
+Dialogue: 0,0:00:20.04,0:00:21.60,Default,,0,0,0,,{\k8}a {\k32}bad {\k74}{\1c&H00D7FF&}translation{\r} {\k42}of
+Dialogue: 0,0:00:21.60,0:00:22.38,Default,,0,0,0,,{\k20}like {\k18}what {\k14}my {\k26}sex
+Dialogue: 0,0:00:22.38,0:00:23.00,Default,,0,0,0,,{\k14}tape {\k14}would {\k12}be {\k22}called.
+Dialogue: 0,0:00:23.16,0:00:24.20,Default,,0,0,0,,{\k14}It's {\k10}been {\k54}{\1c&H00D7FF&}translated{\r} {\k26}from
+Dialogue: 0,0:00:24.20,0:00:25.32,Default,,0,0,0,,{\k18}like {\k24}another {\k42}{\1c&H00D7FF&}language,{\r} {\k22}and
+Dialogue: 0,0:00:25.32,0:00:26.12,Default,,0,0,0,,{\k18}it's {\k16}like {\k18}been {\k28}printed
+Dialogue: 0,0:00:26.12,0:00:26.80,Default,,0,0,0,,{\k14}on {\k12}a {\k14}t {\k28}-shirt.
+Dialogue: 0,0:00:27.02,0:00:27.98,Default,,0,0,0,,{\k20}Andrew {\k24}{\1c&H00D7FF&}Garfield{\r} {\k24}organ {\k28}movie.
+Dialogue: 0,0:00:28.08,0:00:28.56,Default,,0,0,0,,{\k1}I {\k6}think {\k12}you're {\k30}{\1c&H00D7FF&}referencing{\r}
+Dialogue: 0,0:00:28.56,0:00:29.28,Default,,0,0,0,,{\k24}Never {\k14}Let {\k10}Me {\k24}Go,
+Dialogue: 0,0:00:29.70,0:00:30.92,Default,,0,0,0,,{\k60}which {\k18}is {\k22}not {\k22}a
+Dialogue: 0,0:00:30.92,0:00:31.92,Default,,0,0,0,,{\k26}sex {\k28}tape, {\k18}and {\k24}far
+Dialogue: 0,0:00:31.92,0:00:32.66,Default,,0,0,0,,{\k26}from {\k20}it. {\k8}I'm {\k6}just
+Dialogue: 0,0:00:32.66,0:00:33.56,Default,,0,0,0,,{\k38}{\1c&H00D7FF&}switching{\r} {\k32}streams {\k20}here.

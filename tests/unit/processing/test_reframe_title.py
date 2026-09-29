@@ -165,11 +165,100 @@ def test_generate_ass_adds_title_style_and_event_only_with_a_title() -> None:
     assert "Style: Title," in with_title
     assert "Title,,0,0,0,," in with_title
     assert "Style: Title," not in without
-    title_style = next(line for line in with_title.splitlines() if line.startswith("Style: Title"))
-    fields = title_style.split(",")
-    assert fields[15] == "3"  # BorderStyle 3: riquadro opaco
+    fields = _style_fields(with_title, "Title")
     assert fields[18] == "8"  # Alignment 8: in alto al centro
     assert int(fields[21]) == round(BRAND.title.margin_top_fraction * BRAND.canvas_height)  # type: ignore[union-attr]
+
+
+def _style_fields(ass: str, name: str) -> list[str]:
+    line = next(x for x in ass.splitlines() if x.startswith(f"Style: {name},"))
+    return line.removeprefix("Style: ").split(",")
+
+
+def test_title_outline_style_is_the_native_look() -> None:
+    """ADR 0018: testo bianco, contorno nero e ombra, senza riquadro."""
+    assert BRAND.title is not None
+    assert BRAND.title.style == "outline"
+    f = _style_fields(generate_ass(TRANSCRIPT, cand(0, 30), BRAND, title="Ciao"), "Title")
+    assert f[15] == "1"  # BorderStyle 1: contorno
+    assert f[3] == BRAND.title.color
+    assert f[5] == BRAND.title.outline_color
+    assert (int(f[16]), int(f[17])) == (BRAND.title.outline_width, BRAND.title.shadow)
+
+
+def test_title_box_style_is_still_available() -> None:
+    assert BRAND.title is not None
+    brand = dataclasses.replace(BRAND, title=dataclasses.replace(BRAND.title, style="box"))
+    f = _style_fields(generate_ass(TRANSCRIPT, cand(0, 30), brand, title="Ciao"), "Title")
+    assert f[15] == "3"  # BorderStyle 3: riquadro opaco
+    assert f[3] == BRAND.title.box_text_color
+    assert f[5] == BRAND.title.box_color  # libass colora il riquadro con OutlineColour
+    assert int(f[16]) == BRAND.title.box_padding
+
+
+def test_unknown_title_style_is_rejected() -> None:
+    assert BRAND.title is not None
+    with pytest.raises(ValueError, match=r"title\.style"):
+        dataclasses.replace(BRAND.title, style="neon")
+
+
+def test_repo_fonts_dir_contains_the_configured_font() -> None:
+    assert BRAND.fonts_dir is not None
+    fonts = ROOT / BRAND.fonts_dir
+    assert (fonts / "TikTokSans-ExtraBold.ttf").is_file()
+    assert BRAND.font_name == "TikTok Sans ExtraBold"
+    # Solo font nella cartella: libass prova ad aprire come font ogni file che trova.
+    assert {p.suffix for p in fonts.iterdir() if p.is_file()} == {".ttf"}
+
+
+def test_synthetic_bold_is_off_for_the_extrabold_font() -> None:
+    ass = generate_ass(TRANSCRIPT, cand(0, 30), BRAND, title="Ciao")
+    assert _style_fields(ass, "Default")[7] == "0"
+    assert _style_fields(ass, "Title")[7] == "0"
+
+
+def test_render_args_pass_the_fonts_dir(tmp_path: Path) -> None:
+    from clipper.processing.render import LoudnormConfig, RenderConfig
+
+    config = RenderConfig(
+        fps=30, crf=28, audio_bitrate_k=128, loudnorm=LoudnormConfig(-14, -1.5, 11), encoder="x"
+    )
+    common: dict[str, Any] = {
+        "start_s": 0,
+        "end_s": 1,
+        "ass_path": tmp_path / "c.ass",
+        "config": config,
+        "encoder": "libx264",
+    }
+    vf = build_render_args("ffmpeg", tmp_path / "i.mp4", tmp_path / "o.mp4", **common,
+                           fonts_dir=tmp_path / "fonts")  # fmt: skip
+    vf = vf[vf.index("-vf") + 1]
+    assert ":fontsdir=" in vf
+    assert str((tmp_path / "fonts").resolve()).replace(":", r"\:") in vf
+    plain = build_render_args("ffmpeg", tmp_path / "i.mp4", tmp_path / "o.mp4", **common)
+    assert "fontsdir" not in plain[plain.index("-vf") + 1]
+
+
+@needs_ffmpeg
+def test_libass_really_uses_the_repo_font(tmp_path: Path) -> None:
+    """Con la cartella del repo il testo esce diverso che con una cartella vuota: vuol dire che
+    libass ha preso TikTok Sans e non un font di sistema di ripiego."""
+    assert BRAND.fonts_dir is not None
+    ass = tmp_path / "t.ass"
+    ass.write_text(generate_ass(TRANSCRIPT, cand(0, 5), BRAND, title="Titolo di prova"), "utf-8")
+    empty = tmp_path / "empty"
+    empty.mkdir()
+
+    def frame(fonts: Path) -> bytes:
+        vf = f"subtitles={ass.as_posix()}:fontsdir={fonts.resolve().as_posix()}"
+        return subprocess.run(
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+             "color=c=gray:s=1080x1920:d=1", "-vf", vf, "-frames:v", "1",
+             "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+            check=True, capture_output=True,
+        ).stdout  # fmt: skip
+
+    assert frame(ROOT / BRAND.fonts_dir) != frame(empty)
 
 
 def test_title_can_be_disabled() -> None:

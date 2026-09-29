@@ -1,0 +1,860 @@
+{
+  "llm_used": true,
+  "candidates": 847,
+  "selected": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 298.72,
+      "end_s": 332.28,
+      "duration_s": 33.56,
+      "score": 84.2,
+      "judged_by_llm": true,
+      "prefilter_score": 70.17,
+      "sub_scores": {
+        "hook_score": 95.0,
+        "coherence_score": 85.0,
+        "trend_score": 88.0,
+        "emotional_peak": 80.0,
+        "payoff": 70.0,
+        "audio_peak": 65.92581686562043
+      },
+      "signals": {
+        "audio_peak": 65.92581686562043,
+        "speech_rate": 10.485434726678244,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Hook fortissimo basato su un fraintendimento volgare e assurdo che cattura immediatamente l'attenzione; difetto principale nella chiusura che si interrompe bruscamente senza una battuta finale o un twist definitivo.",
+      "title": "Andrew Garfield's Sex Tape?",
+      "refined_from": null,
+      "text": "What is he? What is Andrew Garfield's phone number? Wait, I want to follow that bad grammar. If I put an apostrophe S there, what is Andrew Garfield's phone number? Andrew Garfield organ movie! It sounds like the title of like my sex tape o…",
+      "crop_center_x": 0.6041406571865082
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 20.37,
+      "end_s": 46.15,
+      "duration_s": 25.78,
+      "score": 83.19,
+      "judged_by_llm": true,
+      "prefilter_score": 75.61,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 90.0,
+        "trend_score": 88.0,
+        "emotional_peak": 70.0,
+        "payoff": 80.0,
+        "audio_peak": 50.84537181777006
+      },
+      "signals": {
+        "audio_peak": 50.84537181777006,
+        "speech_rate": 64.08997857164826,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia autoironica e il twist finale su Spider-Man creano un'identità forte e memorabile; difetto principale: la parte iniziale è un po' lunga e ripetitiva prima di arrivare al punchline.",
+      "title": "Is Andrew Garfield a Nice Guy?",
+      "refined_from": null,
+      "text": "Is Andrew Garfield a nice guy? You decide, man. You decide. I don't know. You tell me. Am I a nice guy? Sometimes. Like if I'm walking down the street, I'm having a nice day, and you say yo, and I'm like yo, that's nice. But then sometimes …",
+      "crop_center_x": 0.6147910267114639
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 57.85,
+      "end_s": 91.97,
+      "duration_s": 34.12,
+      "score": 79.61,
+      "judged_by_llm": true,
+      "prefilter_score": 65.61,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 90.0,
+        "trend_score": 75.0,
+        "emotional_peak": 70.0,
+        "payoff": 80.0,
+        "audio_peak": 57.29142759448165
+      },
+      "signals": {
+        "audio_peak": 57.29142759448165,
+        "speech_rate": 2.8032184929066117,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia sul cast stellare del primo film crea un ottimo contrasto; difetto: la chiusura è informativa ma manca di un 'twist' o una domanda aperta che spinga al commento.",
+      "title": "The absurdity of Andrew Garfield's first movie",
+      "refined_from": null,
+      "text": "What do you see? What do you feel? What is Andrew Garfield's accent? This one. It's an English one. I was born in Los Angeles, but I was raised in England. South of England, specifically. Banstead, Surrey. SM71DY is my postcode, or was. Wha…",
+      "crop_center_x": 0.6492935180664063
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 298.72,
+      "end_s": 332.28,
+      "duration_s": 33.56,
+      "score": 84.2,
+      "judged_by_llm": true,
+      "prefilter_score": 70.17,
+      "sub_scores": {
+        "hook_score": 95.0,
+        "coherence_score": 85.0,
+        "trend_score": 88.0,
+        "emotional_peak": 80.0,
+        "payoff": 70.0,
+        "audio_peak": 65.92581686562043
+      },
+      "signals": {
+        "audio_peak": 65.92581686562043,
+        "speech_rate": 10.485434726678244,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Hook fortissimo basato su un fraintendimento volgare e assurdo che cattura immediatamente l'attenzione; difetto principale nella chiusura che si interrompe bruscamente senza una battuta finale o un twist definitivo.",
+      "title": "Andrew Garfield's Sex Tape?",
+      "refined_from": null,
+      "text": "What is he? What is Andrew Garfield's phone number? Wait, I want to follow that bad grammar. If I put an apostrophe S there, what is Andrew Garfield's phone number? Andrew Garfield organ movie! It sounds like the title of like my sex tape o…"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 20.37,
+      "end_s": 46.15,
+      "duration_s": 25.78,
+      "score": 83.19,
+      "judged_by_llm": true,
+      "prefilter_score": 75.61,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 90.0,
+        "trend_score": 88.0,
+        "emotional_peak": 70.0,
+        "payoff": 80.0,
+        "audio_peak": 50.84537181777006
+      },
+      "signals": {
+        "audio_peak": 50.84537181777006,
+        "speech_rate": 64.08997857164826,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia autoironica e il twist finale su Spider-Man creano un'identità forte e memorabile; difetto principale: la parte iniziale è un po' lunga e ripetitiva prima di arrivare al punchline.",
+      "title": "Is Andrew Garfield a Nice Guy?",
+      "refined_from": null,
+      "text": "Is Andrew Garfield a nice guy? You decide, man. You decide. I don't know. You tell me. Am I a nice guy? Sometimes. Like if I'm walking down the street, I'm having a nice day, and you say yo, and I'm like yo, that's nice. But then sometimes …"
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 57.85,
+      "end_s": 91.97,
+      "duration_s": 34.12,
+      "score": 79.61,
+      "judged_by_llm": true,
+      "prefilter_score": 65.61,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 90.0,
+        "trend_score": 75.0,
+        "emotional_peak": 70.0,
+        "payoff": 80.0,
+        "audio_peak": 57.29142759448165
+      },
+      "signals": {
+        "audio_peak": 57.29142759448165,
+        "speech_rate": 2.8032184929066117,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia sul cast stellare del primo film crea un ottimo contrasto; difetto: la chiusura è informativa ma manca di un 'twist' o una domanda aperta che spinga al commento.",
+      "title": "The absurdity of Andrew Garfield's first movie",
+      "refined_from": null,
+      "text": "What do you see? What do you feel? What is Andrew Garfield's accent? This one. It's an English one. I was born in Los Angeles, but I was raised in England. South of England, specifically. Banstead, Surrey. SM71DY is my postcode, or was. Wha…"
+    },
+    {
+      "rank": 4,
+      "output": null,
+      "start_s": 218.29,
+      "end_s": 251.19,
+      "duration_s": 32.9,
+      "score": 79.26,
+      "judged_by_llm": true,
+      "prefilter_score": 64.27,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 90.0,
+        "trend_score": 75.0,
+        "emotional_peak": 70.0,
+        "payoff": 80.0,
+        "audio_peak": 50.20926295392828
+      },
+      "signals": {
+        "audio_peak": 50.20926295392828,
+        "speech_rate": 47.67356694294547,
+        "emphasis": 60.79027355623099,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'immagine specifica e visiva del 'butt hanging out' e del kickflip crea un hook forte e memorabile; difetto principale: la chiusura è una battuta di chiusura conversazionale debole che non offre una rivelazione o un twist netto, rischiando di sembrare un semplice aneddoto senza tensione narrativa.",
+      "title": "Andrew Garfield's Skateboard Secret",
+      "refined_from": null,
+      "text": "Does Andrew Garfield know how to skate? Skateboard, yeah. I used to skateboard when I was a kid. That was my first real love, actually, when I was 13, 14, 15, listening to Rage Against the Machine, the Beastie Boys, with trousers far too bi…"
+    },
+    {
+      "rank": 5,
+      "output": null,
+      "start_s": 271.34,
+      "end_s": 299.24,
+      "duration_s": 27.9,
+      "score": 73.4,
+      "judged_by_llm": true,
+      "prefilter_score": 80.81,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 75.0,
+        "emotional_peak": 80.0,
+        "payoff": 60.0,
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 68.9631787535721,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'autoironia sull'esistenzialismo di Andrew Garfield è divertente e ritmata; difetto: la conclusione è un po' vaga e non chiude il cerchio con una rivelazione netta.",
+      "title": "Why Andrew Garfield? Don't ask me that",
+      "refined_from": null,
+      "text": "And I'm like, oh, Garfield like the cat. And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will …"
+    },
+    {
+      "rank": 6,
+      "output": null,
+      "start_s": 387.22,
+      "end_s": 414.26,
+      "duration_s": 27.04,
+      "score": 71.21,
+      "judged_by_llm": true,
+      "prefilter_score": 65.18,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 60.0,
+        "trend_score": 72.0,
+        "emotional_peak": 70.0,
+        "payoff": 65.0,
+        "audio_peak": 57.13147376755205
+      },
+      "signals": {
+        "audio_peak": 57.13147376755205,
+        "speech_rate": 63.9194503818787,
+        "emphasis": 36.98224852071011,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'hook promette un retroscena scandaloso e divertente su un bacio famoso. Difetto: la mancanza di contesto iniziale sui nomi e sull'evento specifico riduce la comprensione immediata per chi non segue la cronaca rosa.",
+      "title": "The Kiss That Wasn't Supposed To Happen",
+      "refined_from": null,
+      "text": "Those are the special moments that I hope I never take for granted. Andrew Garfield, Ryan Reynolds. Oh, I think this is a reference to the kiss, the Golden Globes kiss. It was a really fun moment. I said to him, if you win, kiss me instead …"
+    },
+    {
+      "rank": 7,
+      "output": null,
+      "start_s": 432.26,
+      "end_s": 465.16,
+      "duration_s": 32.9,
+      "score": 65.03,
+      "judged_by_llm": true,
+      "prefilter_score": 72.29,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 40.0,
+        "trend_score": 65.0,
+        "emotional_peak": 70.0,
+        "payoff": 60.0,
+        "audio_peak": 55.542899438629775
+      },
+      "signals": {
+        "audio_peak": 55.542899438629775,
+        "speech_rate": 39.23155202656539,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia e l'autoironia di Garfield creano un momento di intrattenimento genuino; difetto: la mancanza di un filo logico chiaro e i riferimenti esterni (John Garfield, Doctor Who) rendono il contenuto confuso per chi non conosce già l'attore o il contesto.",
+      "title": "Andrew Garfield: Mito o Fatto?",
+      "refined_from": null,
+      "text": "Propecia. No, I'm just kidding. How did Andrew Garfield became famous? I don't believe I am famous. How old was Andrew Garfield in Doctor Who? Young, a little whippersnapper. 22, 23. How long was Andrew Garfield president? It says John Garf…"
+    },
+    {
+      "rank": 8,
+      "output": null,
+      "start_s": 157.59,
+      "end_s": 184.81,
+      "duration_s": 27.22,
+      "score": 54.29,
+      "judged_by_llm": true,
+      "prefilter_score": 74.48,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 60.0,
+        "trend_score": 45.0,
+        "emotional_peak": 40.0,
+        "payoff": 30.0,
+        "audio_peak": 50.872388767934716
+      },
+      "signals": {
+        "audio_peak": 50.872388767934716,
+        "speech_rate": 58.35727487238911,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'hook iniziale crea curiosità sul rapporto tra due star dei Marvel; difetto principale: la clip si dissolve in aneddoti generici e finisce con una domanda retorica senza payoff, risultando frammentata.",
+      "title": "What Andrew Garfield thinks of Tom Holland",
+      "refined_from": null,
+      "text": "What does Andrew Garfield think of Tom Holland? I really like him. I think he's a wonderful person. I met him once at the BAFTAs one year. We had a lovely talk. He was very sweet. He's a Kingston boy with neighbors, pretty much. He's from S…"
+    },
+    {
+      "rank": 9,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 280.36,
+      "duration_s": 25.34,
+      "score": 37.39,
+      "judged_by_llm": true,
+      "prefilter_score": 77.25,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 40.0,
+        "trend_score": 25.0,
+        "emotional_peak": 50.0,
+        "payoff": 10.0,
+        "audio_peak": 62.83447041999102
+      },
+      "signals": {
+        "audio_peak": 62.83447041999102,
+        "speech_rate": 72.36529454919696,
+        "emphasis": 78.92659826361484,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'aneddoto sul nome 'Garfield' è simpatico e personale; difetto principale: il video si interrompe bruscamente senza conclusione, frustrando l'ascoltatore.",
+      "title": "Why is my name Garfield?",
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 10,
+      "output": null,
+      "start_s": 451.22,
+      "end_s": 479.32,
+      "duration_s": 28.1,
+      "score": 31.68,
+      "judged_by_llm": true,
+      "prefilter_score": 79.43,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 25.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 48.605176030447595
+      },
+      "signals": {
+        "audio_peak": 48.605176030447595,
+        "speech_rate": 87.10168216094219,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento è un tipico estratto di un'intervista Q&A frammentato, privo di un filo narrativo coerente o di un payoff soddisfacente, rendendolo noioso e incomprensibile per chi non ha visto il contesto originale.",
+      "title": "Andrew Garfield: i suoi veri talenti",
+      "refined_from": null,
+      "text": "What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryor Walter in the masterpiece that is Angels in America by Tony Kushner. Does Andrew Garfield do his own stunts when they allow me? Now that I'm a bit olde…"
+    },
+    {
+      "rank": 11,
+      "output": null,
+      "start_s": 179.47,
+      "end_s": 209.17,
+      "duration_s": 29.7,
+      "score": 21.89,
+      "judged_by_llm": true,
+      "prefilter_score": 71.36,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 40.0,
+        "trend_score": 10.0,
+        "emotional_peak": 20.0,
+        "payoff": 30.0,
+        "audio_peak": 42.76053142227525
+      },
+      "signals": {
+        "audio_peak": 42.76053142227525,
+        "speech_rate": 56.956940921698695,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook è una domanda banale che non genera curiosità reale, e il segmento si chiude con un'altra domanda invece di fornire una chiusura o un payoff, rendendolo un estratto incompleto e poco coinvolgente.",
+      "title": "Andrew Garfield canta davvero?",
+      "refined_from": null,
+      "text": "Does Andrew Garfield? Does Andrew Garfield sing in Tick, Tick, Boom? So Andrew Garfield does sing in Tick, Tick, Boom. Yes. Thank you. I worked very, very closely with an amazing vocal coach, Liz Kaplan, and all of Lin -Manuel Miranda's ama…"
+    },
+    {
+      "rank": 12,
+      "output": null,
+      "start_s": 404.66,
+      "end_s": 430.9,
+      "duration_s": 26.24,
+      "score": 17.73,
+      "judged_by_llm": true,
+      "prefilter_score": 72.71,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 40.0,
+        "payoff": 10.0,
+        "audio_peak": 49.64053592238351
+      },
+      "signals": {
+        "audio_peak": 49.64053592238351,
+        "speech_rate": 51.693819168368236,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia in media res senza contesto e si conclude con domande irrilevanti che frammentano il messaggio, impedendo qualsiasi chiusura narrativa o emozione forte.",
+      "title": "Was it a mistake?",
+      "refined_from": null,
+      "text": "And then he was like, what if, even if I don't win? I'm like, yeah, let's just kiss. So yeah, that was fun. It was nice to do it. I liked it. Yes, he did get lost in my eyes. I felt it. And then I realized that what we had done was a mistak…"
+    },
+    {
+      "rank": 13,
+      "output": null,
+      "start_s": 467.86,
+      "end_s": 493.2,
+      "duration_s": 25.34,
+      "score": 17.63,
+      "judged_by_llm": true,
+      "prefilter_score": 70.57,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 30.0,
+        "payoff": 10.0,
+        "audio_peak": 57.52262539233711
+      },
+      "signals": {
+        "audio_peak": 57.52262539233711,
+        "speech_rate": 87.71017249112533,
+        "emphasis": 39.46329913180746,
+        "duration_fit": 100.0
+      },
+      "reason": "L'inizio è un saluto generico senza gancio, il contenuto è frammentato e la fine è una chiara call-to-action promozionale che penalizza la viralità organica.",
+      "title": "Perché Andrew Garfield è così selettivo",
+      "refined_from": null,
+      "text": "I loved it. It was one of my favorite part of that. I used to be a gymnast when I was a kid and it was like part of what made me love the character so much. And yeah, it's so fun. It's so fun. How many Andrew Garfield movies are there? I ha…"
+    },
+    {
+      "rank": 14,
+      "output": null,
+      "start_s": 201.57,
+      "end_s": 232.71,
+      "duration_s": 31.14,
+      "score": 17.58,
+      "judged_by_llm": true,
+      "prefilter_score": 67.84,
+      "sub_scores": {
+        "hook_score": 10.0,
+        "coherence_score": 15.0,
+        "trend_score": 15.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 46.64059583334402
+      },
+      "signals": {
+        "audio_peak": 46.64059583334402,
+        "speech_rate": 36.221271563126756,
+        "emphasis": 96.33911368015411,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia con una frase di transizione priva di contesto ('So it was...') che non ferma lo scroll, e la mancanza di un hook visivo o testuale forte rende il contenuto incomprensibile per chi non ha visto il video originale.",
+      "title": "Andrew Garfield's Secret Hobby",
+      "refined_from": null,
+      "text": "So it was a privilege to be able to learn a skill that I've always wanted to attain and do it in service to John Larson. Does Andrew Garfield have social media? Not officially, no. I have a couple of creeper accounts just to follow news, yo…"
+    },
+    {
+      "rank": 15,
+      "output": null,
+      "start_s": 33.85,
+      "end_s": 67.61,
+      "duration_s": 33.76,
+      "score": 17.16,
+      "judged_by_llm": true,
+      "prefilter_score": 66.72,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 30.0,
+        "payoff": 10.0,
+        "audio_peak": 48.17135592574198
+      },
+      "signals": {
+        "audio_peak": 48.17135592574198,
+        "speech_rate": 24.28398438315551,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook è debole e confuso, mentre la mancanza di un contesto chiaro e la struttura frammentata rendono il segmento incomprensibile per chi non ha visto il video originale.",
+      "title": "Is Andrew Garfield alive?",
+      "refined_from": null,
+      "text": "Or like something just happened that made me sad. I just want to be a person, man. So yeah, yes and no. Is Andrew Garfield in Uptown Funk? I wish. Is Andrew Garfield playing Spider -Man again? Oh, you almost got me. No, no, no. I'm not. I'm…"
+    },
+    {
+      "rank": 16,
+      "output": null,
+      "start_s": 271.34,
+      "end_s": 298.52,
+      "duration_s": 27.18,
+      "score": 80.8,
+      "judged_by_llm": false,
+      "prefilter_score": 80.8,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 68.89725212565594,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And I'm like, oh, Garfield like the cat. And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will …"
+    },
+    {
+      "rank": 17,
+      "output": null,
+      "start_s": 273.24,
+      "end_s": 299.24,
+      "duration_s": 26.0,
+      "score": 80.74,
+      "judged_by_llm": false,
+      "prefilter_score": 80.74,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 68.60327007793963,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realiz…"
+    },
+    {
+      "rank": 18,
+      "output": null,
+      "start_s": 273.24,
+      "end_s": 298.52,
+      "duration_s": 25.28,
+      "score": 80.72,
+      "judged_by_llm": false,
+      "prefilter_score": 80.72,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 68.52213795795481,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realiz…"
+    },
+    {
+      "rank": 19,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 293.34,
+      "duration_s": 32.14,
+      "score": 80.48,
+      "judged_by_llm": false,
+      "prefilter_score": 80.48,
+      "sub_scores": {
+        "audio_peak": 54.39919340834805
+      },
+      "signals": {
+        "audio_peak": 54.39919340834805,
+        "speech_rate": 88.87921510791182,
+        "emphasis": 93.3416303671438,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 20,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 294.1,
+      "duration_s": 32.9,
+      "score": 79.58,
+      "judged_by_llm": false,
+      "prefilter_score": 79.58,
+      "sub_scores": {
+        "audio_peak": 54.39919340834805
+      },
+      "signals": {
+        "audio_peak": 54.39919340834805,
+        "speech_rate": 86.50683555829275,
+        "emphasis": 91.1854103343464,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 21,
+      "output": null,
+      "start_s": 451.22,
+      "end_s": 478.9,
+      "duration_s": 27.68,
+      "score": 79.38,
+      "judged_by_llm": false,
+      "prefilter_score": 79.38,
+      "sub_scores": {
+        "audio_peak": 48.605176030447595
+      },
+      "signals": {
+        "audio_peak": 48.605176030447595,
+        "speech_rate": 86.83744047770662,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryor Walter in the masterpiece that is Angels in America by Tony Kushner. Does Andrew Garfield do his own stunts when they allow me? Now that I'm a bit olde…"
+    },
+    {
+      "rank": 22,
+      "output": null,
+      "start_s": 273.24,
+      "end_s": 301.86,
+      "duration_s": 28.62,
+      "score": 79.34,
+      "judged_by_llm": false,
+      "prefilter_score": 79.34,
+      "sub_scores": {
+        "audio_peak": 64.22316369957034
+      },
+      "signals": {
+        "audio_peak": 64.22316369957034,
+        "speech_rate": 59.32130576258241,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realiz…"
+    },
+    {
+      "rank": 23,
+      "output": null,
+      "start_s": 451.22,
+      "end_s": 478.12,
+      "duration_s": 26.9,
+      "score": 79.16,
+      "judged_by_llm": false,
+      "prefilter_score": 79.16,
+      "sub_scores": {
+        "audio_peak": 48.605176030447595
+      },
+      "signals": {
+        "audio_peak": 48.605176030447595,
+        "speech_rate": 85.73481486333807,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryor Walter in the masterpiece that is Angels in America by Tony Kushner. Does Andrew Garfield do his own stunts when they allow me? Now that I'm a bit olde…"
+    },
+    {
+      "rank": 24,
+      "output": null,
+      "start_s": 271.34,
+      "end_s": 301.86,
+      "duration_s": 30.52,
+      "score": 79.06,
+      "judged_by_llm": false,
+      "prefilter_score": 79.06,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 60.22815976813036,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And I'm like, oh, Garfield like the cat. And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will …"
+    },
+    {
+      "rank": 25,
+      "output": null,
+      "start_s": 276.6,
+      "end_s": 301.86,
+      "duration_s": 25.26,
+      "score": 78.58,
+      "judged_by_llm": false,
+      "prefilter_score": 78.58,
+      "sub_scores": {
+        "audio_peak": 64.22316369957034
+      },
+      "signals": {
+        "audio_peak": 64.22316369957034,
+        "speech_rate": 55.508665822581804,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realize the meaning of life, but I won't be able to express it, and it will be a…"
+    },
+    {
+      "rank": 26,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 295.14,
+      "duration_s": 33.94,
+      "score": 78.49,
+      "judged_by_llm": false,
+      "prefilter_score": 78.49,
+      "sub_scores": {
+        "audio_peak": 54.39919340834805
+      },
+      "signals": {
+        "audio_peak": 54.39919340834805,
+        "speech_rate": 83.86329594334651,
+        "emphasis": 88.39127872716558,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 27,
+      "output": null,
+      "start_s": 278.3,
+      "end_s": 307.96,
+      "duration_s": 29.66,
+      "score": 78.47,
+      "judged_by_llm": false,
+      "prefilter_score": 78.47,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 57.24953288518058,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realize the meaning of life, but I won't be able to express it, and it will be a whole waste of time f…"
+    },
+    {
+      "rank": 28,
+      "output": null,
+      "start_s": 278.3,
+      "end_s": 304.96,
+      "duration_s": 26.66,
+      "score": 78.4,
+      "judged_by_llm": false,
+      "prefilter_score": 78.4,
+      "sub_scores": {
+        "audio_peak": 64.22316369957034
+      },
+      "signals": {
+        "audio_peak": 64.22316369957034,
+        "speech_rate": 54.60957199652361,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realize the meaning of life, but I won't be able to express it, and it will be a whole waste of time f…"
+    },
+    {
+      "rank": 29,
+      "output": null,
+      "start_s": 273.24,
+      "end_s": 307.96,
+      "duration_s": 34.72,
+      "score": 78.36,
+      "judged_by_llm": false,
+      "prefilter_score": 78.36,
+      "sub_scores": {
+        "audio_peak": 64.22316369957034
+      },
+      "signals": {
+        "audio_peak": 64.22316369957034,
+        "speech_rate": 54.38633041677679,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "And they're like, oh, like the cat, cute. And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realiz…"
+    },
+    {
+      "rank": 30,
+      "output": null,
+      "start_s": 444.1,
+      "end_s": 476.1,
+      "duration_s": 32.0,
+      "score": 78.32,
+      "judged_by_llm": false,
+      "prefilter_score": 78.32,
+      "sub_scores": {
+        "audio_peak": 50.72417042834646
+      },
+      "signals": {
+        "audio_peak": 50.72417042834646,
+        "speech_rate": 77.81683645374446,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It says John Garfield. John Garfield? No, who was the president? James Garfield. John Garfield was a great actor. James Garfield. I was never president. What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryo…"
+    }
+  ]
+}

@@ -5,13 +5,22 @@ canvas:
   width: 1080
   height: 1920
 
+# Cartella di font passata a libass (`fontsdir`): i font qui non vanno installati nel sistema.
+# Relativa alla cartella da cui si lancia clipper (la radice del repo). Vedi ADR 0018.
+fonts_dir: assets/fonts
+
 font:
-  name: "Montserrat ExtraBold"
+  # Nome di famiglia del file in fonts_dir (TikTok Sans, OFL: assets/fonts/licenses/README.md).
+  name: "TikTok Sans ExtraBold"
   size: 72
+  # Il file è già ExtraBold: il grassetto sintetico di libass lo impasterebbe.
+  bold: false
   color: "&H00FFFFFF" # bianco opaco
   highlight_color: "&H0000D7FF" # ambra opaca, per le parole evidenziate
   outline_color: "&H00000000" # nero opaco
-  outline_width: 4
+  outline_width: 5
+  # Ombra morbida sotto il contorno, come il testo nativo di TikTok/Reels (0 = nessuna).
+  shadow: 2
 
 words_per_line:
   min: 2
@@ -32,10 +41,17 @@ title:
   # (`hook_text` del giudizio); le clip senza giudizio non hanno titolo.
   enabled: true
   duration_s: 5.0
-  font_size: 80
-  color: "&H00000000" # testo nero
-  # Riquadro dietro il testo (BorderStyle 3): libass lo colora con il colore di contorno.
-  box_color: "&H00FFFFFF" # bianco
+  # outline = testo bianco con contorno nero (stile nativo di TikTok/Reels);
+  # box = testo su riquadro opaco (colori da box_text_color/box_color).
+  style: outline
+  font_size: 92
+  color: "&H00FFFFFF" # bianco
+  outline_color: "&H00000000" # nero
+  outline_width: 5
+  shadow: 2
+  # Solo per style: box. Il riquadro (BorderStyle 3) libass lo colora con il colore di contorno.
+  box_text_color: "&H00000000" # testo nero
+  box_color: "&H00FFFFFF" # riquadro bianco
   box_padding: 18
   # Distanza dal bordo superiore: il ~10% in alto è coperto dalle schede di TikTok/Reels.
   margin_top_fraction: 0.12

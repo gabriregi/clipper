@@ -28,18 +28,24 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, \
 Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,{font_name},{font_size},{font_color},{highlight_color},{outline_color},\
-&H00000000,-1,0,0,0,100,100,0,0,1,{outline_width},0,2,{margin_lr},{margin_lr},{margin_v},1
+{shadow_color},{bold},0,0,0,100,100,0,0,1,{outline_width},{shadow},2,{margin_lr},{margin_lr},\
+{margin_v},1
 {title_style}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-# Titolo in alto (Alignment 8) su riquadro opaco (BorderStyle 3): libass colora il riquadro
-# con OutlineColour e usa Outline come margine interno (ADR 0017).
+# Titolo in alto (Alignment 8). `outline`: testo con contorno e ombra (BorderStyle 1);
+# `box`: riquadro opaco (BorderStyle 3), che libass colora con OutlineColour usando Outline
+# come margine interno (ADR 0017, 0018).
 _TITLE_STYLE = (
-    "Style: Title,{font_name},{font_size},{color},{color},{box_color},&H00000000,"
-    "-1,0,0,0,100,100,0,0,3,{box_padding},0,8,{margin_lr},{margin_lr},{margin_top},1\n"
+    "Style: Title,{font_name},{font_size},{color},{color},{outline_color},{shadow_color},"
+    "{bold},0,0,0,100,100,0,0,{border_style},{outline},{shadow},8,"
+    "{margin_lr},{margin_lr},{margin_top},1\n"
 )
+# Ombra nera semitrasparente (alfa 0x64 ≈ 60% di opacità).
+_SHADOW_COLOR = "&H64000000"
+TITLE_STYLES = ("outline", "box")
 # Caratteri fuori dal piano base Unicode (emoji): il font delle caption di solito non li ha.
 _NON_BMP = re.compile(r"[^\u0000-\uFFFF]")
 
@@ -48,8 +54,13 @@ _NON_BMP = re.compile(r"[^\u0000-\uFFFF]")
 class TitleConfig:
     enabled: bool
     duration_s: float
+    style: str
     font_size: int
     color: str
+    outline_color: str
+    outline_width: int
+    shadow: int
+    box_text_color: str
     box_color: str
     box_padding: int
     margin_top_fraction: float
@@ -61,6 +72,8 @@ class TitleConfig:
     def __post_init__(self) -> None:
         if self.duration_s <= 0:
             raise ValueError("title.duration_s deve essere > 0")
+        if self.style not in TITLE_STYLES:
+            raise ValueError(f"title.style deve essere uno di {TITLE_STYLES}")
         if not 0 <= self.margin_top_fraction < 1:
             raise ValueError("title.margin_top_fraction deve stare in [0, 1)")
         if self.max_words < 1 or self.max_chars_per_line < 1:
@@ -71,8 +84,13 @@ class TitleConfig:
         return cls(
             enabled=bool(data["enabled"]),
             duration_s=float(data["duration_s"]),
+            style=str(data["style"]),
             font_size=int(data["font_size"]),
             color=str(data["color"]),
+            outline_color=str(data["outline_color"]),
+            outline_width=int(data["outline_width"]),
+            shadow=int(data["shadow"]),
+            box_text_color=str(data["box_text_color"]),
             box_color=str(data["box_color"]),
             box_padding=int(data["box_padding"]),
             margin_top_fraction=float(data["margin_top_fraction"]),
@@ -98,6 +116,10 @@ class BrandConfig:
     safe_bottom_fraction: float
     safe_right_fraction: float
     title: TitleConfig | None = None
+    # Cartella di font per libass (ADR 0018); None = solo i font di sistema.
+    fonts_dir: Path | None = None
+    bold: bool = True
+    shadow: int = 0
 
     def __post_init__(self) -> None:
         if self.words_per_line_min < 1 or self.words_per_line_min > self.words_per_line_max:
@@ -132,6 +154,9 @@ class BrandConfig:
             safe_bottom_fraction=float(data["safe_zones"]["bottom_fraction"]),
             safe_right_fraction=float(data["safe_zones"]["right_fraction"]),
             title=TitleConfig.from_dict(data["title"]) if "title" in data else None,
+            fonts_dir=Path(str(data["fonts_dir"])) if data.get("fonts_dir") else None,
+            bold=bool(data["font"].get("bold", True)),
+            shadow=int(data["font"].get("shadow", 0)),
         )
 
 
@@ -188,6 +213,11 @@ def _line_text(
     return " ".join(parts)
 
 
+def _ass_bool(value: bool) -> int:
+    """In ASS `-1` è vero e `0` falso."""
+    return -1 if value else 0
+
+
 def wrap_title(text: str, max_words: int, max_chars_per_line: int) -> list[str]:
     """Titolo ripulito (niente emoji, virgolette esterne, spazi doppi), tagliato a `max_words`
     parole e diviso in righe di al più `max_chars_per_line` caratteri (una parola più lunga
@@ -235,12 +265,17 @@ def generate_ass(
     title_cfg = brand.title if brand.title is not None and brand.title.enabled else None
     title_style = ""
     if title_cfg is not None and title:
+        boxed = title_cfg.style == "box"
         title_style = _TITLE_STYLE.format(
             font_name=brand.font_name,
             font_size=title_cfg.font_size,
-            color=title_cfg.color,
-            box_color=title_cfg.box_color,
-            box_padding=title_cfg.box_padding,
+            color=title_cfg.box_text_color if boxed else title_cfg.color,
+            outline_color=title_cfg.box_color if boxed else title_cfg.outline_color,
+            shadow_color=_SHADOW_COLOR,
+            bold=_ass_bool(brand.bold),
+            border_style=3 if boxed else 1,
+            outline=title_cfg.box_padding if boxed else title_cfg.outline_width,
+            shadow=0 if boxed else title_cfg.shadow,
             margin_lr=brand.margin_lr,
             margin_top=round(title_cfg.margin_top_fraction * brand.canvas_height),
         )
@@ -254,6 +289,9 @@ def generate_ass(
         highlight_color=brand.highlight_color,
         outline_color=brand.outline_color,
         outline_width=brand.outline_width,
+        shadow_color=_SHADOW_COLOR,
+        shadow=brand.shadow,
+        bold=_ass_bool(brand.bold),
         margin_lr=brand.margin_lr,
         margin_v=brand.margin_v,
     )

@@ -114,13 +114,19 @@ def build_render_args(
     config: RenderConfig,
     encoder: str,
     crop_center_x: float | None = None,
+    fonts_dir: Path | None = None,
 ) -> list[str]:
     """L'argv completo di FFmpeg per una clip: taglio, crop 9:16, caption, loudnorm, encode."""
     if end_s <= start_s:
         raise ValueError("end_s deve essere maggiore di start_s")
     filters = [crop_filter(crop_center_x), "scale=1080:1920"]
     if ass_path is not None:
-        filters.append(f"subtitles={_escape_filter_path(ass_path)}")
+        subtitles = f"subtitles={_escape_filter_path(ass_path)}"
+        if fonts_dir is not None:
+            # Font del repo senza installarli nel sistema (ADR 0018); percorso assoluto perché
+            # libass non lo risolve rispetto alla cartella corrente su tutte le piattaforme.
+            subtitles += f":fontsdir={_escape_filter_path(fonts_dir.resolve())}"
+        filters.append(subtitles)
     filters.append(config.loudnorm.as_filter())
     return [
         ffmpeg_bin,
@@ -163,6 +169,7 @@ def render_clip(
     ass_path: Path | None,
     config: RenderConfig,
     crop_center_x: float | None = None,
+    fonts_dir: Path | None = None,
 ) -> Path:
     encoder = detect_video_encoder(ffmpeg_bin, config.encoder)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -176,6 +183,7 @@ def render_clip(
         config=config,
         encoder=encoder,
         crop_center_x=crop_center_x,
+        fonts_dir=fonts_dir,
     )
     result = subprocess.run(args, capture_output=True, text=True, check=False)
     if result.returncode != 0:

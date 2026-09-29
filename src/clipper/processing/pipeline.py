@@ -142,6 +142,7 @@ def process_video(
             ass_path=ass_path,
             config=render_config,
             crop_center_x=center_x,
+            fonts_dir=brand.fonts_dir,
         )
         outputs.append(output_path)
         crops.append(center_x)
