@@ -10,6 +10,14 @@ uv run clipper doctor
 uv run clipper db upgrade
 ```
 
+Per provare il motore su un video locale bastano ffmpeg, i modelli Whisper e Ollama (niente Docker):
+
+```bash
+uv run clipper process video.mp4 --out output --max-clips 3
+```
+
+Le clip escono in ordine di score (`output/clip_00.mp4` è la migliore) e non si sovrappongono; `output/scores.json` spiega la scelta. Senza Ollama, o con `--no-llm`, si usa solo il pre-filtro (ADR 0015).
+
 `docker compose up -d` avvia anche `api`, che espone `/webhooks/youtube` (WebSub, PLAN §3) su `:8000`. Per riceverlo da YouTube serve un URL pubblico (Cloudflare Tunnel in produzione, `PUBLIC_BASE_URL` in `.env`), poi:
 
 ```bash

@@ -54,27 +54,37 @@ def process(
     source: Annotated[Path, typer.Argument(help="File video sorgente locale.")],
     out: Annotated[Path, typer.Option("--out", help="Cartella di output.")] = Path("output"),
     max_clips: Annotated[int, typer.Option("--max-clips", help="Limite di clip da rendere.")] = 3,
+    no_llm: Annotated[
+        bool, typer.Option("--no-llm", help="Solo pre-filtro, senza giudizio dell'LLM.")
+    ] = False,
 ) -> None:
-    """Pipeline end-to-end su un file locale: audio, ASR, candidati, caption, render.
+    """Pipeline end-to-end su un file locale: audio, ASR, candidati, scoring, caption, render.
 
-    Senza reframe (crop centrale, WP-13) e senza scoring (WP-10): produce le prime
-    `--max-clips` finestre trovate da `generate_candidates`, nell'ordine in cui escono.
+    Le clip escono in ordine di score (`clip_00` è la migliore), mai sovrapposte; il perché
+    della scelta è in `scores.json` nella cartella di output. Senza reframe (crop centrale,
+    WP-13).
     """
+    from clipper.contracts import LLMProvider
+    from clipper.llm import OllamaProvider
     from clipper.processing.asr import ASRConfig
     from clipper.processing.candidates import CandidateConfig
     from clipper.processing.captions import BrandConfig
     from clipper.processing.pipeline import process_video
     from clipper.processing.render import RenderConfig
+    from clipper.processing.scoring import ScoringConfig
 
     settings = get_settings()
+    llm: LLMProvider | None = None if no_llm else OllamaProvider.from_config(settings)
     outputs = process_video(
         source,
         out,
         ffmpeg_bin=settings.ffmpeg_bin,
         asr_config=ASRConfig.from_config(settings.config_dir),
         candidate_config=CandidateConfig.from_config(settings.config_dir),
+        scoring_config=ScoringConfig.from_config(settings.config_dir),
         brand=BrandConfig.from_config(settings.config_dir),
         render_config=RenderConfig.from_config(settings.config_dir),
+        llm=llm,
         max_clips=max_clips,
     )
     if not outputs:

@@ -13,6 +13,7 @@ from clipper.processing.candidates import CandidateConfig
 from clipper.processing.captions import BrandConfig
 from clipper.processing.pipeline import process_video
 from clipper.processing.render import LoudnormConfig, RenderConfig
+from clipper.processing.scoring import ScoringConfig
 
 ROOT = Path(__file__).resolve().parents[3]
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg non installato")
@@ -70,6 +71,7 @@ def test_process_video_renders_up_to_max_clips(fixtures_dir: Path, tmp_path: Pat
         ffmpeg_bin="ffmpeg",
         asr_config=asr_config(),
         candidate_config=CandidateConfig.from_config(ROOT / "config"),
+        scoring_config=ScoringConfig.from_config(ROOT / "config"),
         brand=BrandConfig.from_config(ROOT / "config"),
         render_config=render_config(),
         asr_provider=stub,
@@ -81,6 +83,43 @@ def test_process_video_renders_up_to_max_clips(fixtures_dir: Path, tmp_path: Pat
 
 
 @needs_ffmpeg
+def test_process_video_picks_non_overlapping_clips_and_writes_report(
+    fixtures_dir: Path, tmp_path: Path
+) -> None:
+    """WP-10: le clip rese non si sovrappongono e `scores.json` spiega la scelta."""
+    import json
+
+    from clipper.llm import FakeProvider
+    from clipper.processing.scoring import ClipJudgement
+
+    fake = FakeProvider(
+        lambda s, u, schema: ClipJudgement(
+            hook_strength=70, standalone_coherence=70, emotional_peak=70, payoff=70, reason="ok"
+        )
+    )
+    outputs = process_video(
+        fixtures_dir / "speech.mp4",
+        tmp_path,
+        ffmpeg_bin="ffmpeg",
+        asr_config=asr_config(),
+        candidate_config=CandidateConfig.from_config(ROOT / "config"),
+        scoring_config=ScoringConfig.from_config(ROOT / "config"),
+        brand=BrandConfig.from_config(ROOT / "config"),
+        render_config=render_config(),
+        asr_provider=StubASR(),
+        llm=fake,
+        max_clips=3,
+    )
+    report = json.loads((tmp_path / "scores.json").read_text("utf-8"))
+    assert report["llm_used"] is True
+    selected = report["selected"]
+    assert [s["output"] for s in selected] == [p.name for p in outputs]
+    for i, a in enumerate(selected):
+        for b in selected[i + 1 :]:
+            assert a["end_s"] <= b["start_s"] or b["end_s"] <= a["start_s"]
+
+
+@needs_ffmpeg
 def test_process_video_produces_matching_ass_files(fixtures_dir: Path, tmp_path: Path) -> None:
     outputs = process_video(
         fixtures_dir / "speech.mp4",
@@ -88,6 +127,7 @@ def test_process_video_produces_matching_ass_files(fixtures_dir: Path, tmp_path:
         ffmpeg_bin="ffmpeg",
         asr_config=asr_config(),
         candidate_config=CandidateConfig.from_config(ROOT / "config"),
+        scoring_config=ScoringConfig.from_config(ROOT / "config"),
         brand=BrandConfig.from_config(ROOT / "config"),
         render_config=render_config(),
         asr_provider=StubASR(),
@@ -106,6 +146,7 @@ def test_no_candidates_yields_no_outputs(fixtures_dir: Path, tmp_path: Path) -> 
         ffmpeg_bin="ffmpeg",
         asr_config=asr_config(),
         candidate_config=CandidateConfig.from_config(ROOT / "config"),
+        scoring_config=ScoringConfig.from_config(ROOT / "config"),
         brand=BrandConfig.from_config(ROOT / "config"),
         render_config=render_config(),
         asr_provider=StubASR(text="just a few words here"),

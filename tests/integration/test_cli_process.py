@@ -35,7 +35,8 @@ def test_process_produces_clips(fixtures_dir: Path, tmp_path: Path) -> None:
     pytest.importorskip("faster_whisper")
     out_dir = tmp_path / "out"
     result = CliRunner().invoke(
-        cli.app, ["process", str(fixtures_dir / "speech.mp4"), "--out", str(out_dir)]
+        cli.app,
+        ["process", str(fixtures_dir / "speech.mp4"), "--out", str(out_dir), "--no-llm"],
     )
     assert result.exit_code == 0, result.output
     produced = [Path(line) for line in result.output.strip().splitlines()]
@@ -44,3 +45,4 @@ def test_process_produces_clips(fixtures_dir: Path, tmp_path: Path) -> None:
         assert path.exists()
         assert path.suffix == ".mp4"
         assert path.stat().st_size > 0
+    assert (out_dir / "scores.json").exists()
