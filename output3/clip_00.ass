@@ -11,21 +11,23 @@ Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:01.16,Default,,0,0,0,,{\k36}Now {\k14}with {\k32}{\1c&H00D7FF&}mindfulness{\r} {\k34}{\1c&H00D7FF&}training,{\r}
-Dialogue: 0,0:00:01.30,0:00:01.90,Default,,0,0,0,,{\k6}we {\k28}dropped {\k18}a {\k8}bit
-Dialogue: 0,0:00:01.90,0:00:03.50,Default,,0,0,0,,{\k22}about {\k44}forcing {\k50}and {\k44}instead
-Dialogue: 0,0:00:03.50,0:00:04.76,Default,,0,0,0,,{\k38}focused {\k24}on {\k20}being {\k44}curious.
-Dialogue: 0,0:00:05.50,0:00:07.24,Default,,0,0,0,,{\k52}In {\k32}fact, {\k42}we {\k28}even
-Dialogue: 0,0:00:07.24,0:00:08.44,Default,,0,0,0,,{\k38}told {\k20}them {\k18}to {\k44}smoke.
-Dialogue: 0,0:00:08.92,0:00:09.80,Default,,0,0,0,,{\k30}What? {\k16}Yeah, {\k10}we {\k16}said,
-Dialogue: 0,0:00:09.92,0:00:10.56,Default,,0,0,0,,{\k6}go {\k12}ahead {\k14}and {\k32}smoke.
-Dialogue: 0,0:00:10.76,0:00:12.06,Default,,0,0,0,,{\k46}Just {\k18}be {\k26}really {\k40}curious
-Dialogue: 0,0:00:12.06,0:00:13.16,Default,,0,0,0,,{\k26}about {\k48}what {\k20}it's {\k16}like
-Dialogue: 0,0:00:13.16,0:00:14.74,Default,,0,0,0,,{\k16}when {\k12}you {\k22}do. {\k52}And
-Dialogue: 0,0:00:14.74,0:00:15.42,Default,,0,0,0,,{\k14}what {\k10}did {\k12}they {\k32}notice?
-Dialogue: 0,0:00:16.12,0:00:17.24,Default,,0,0,0,,{\k36}Well, {\k18}here's {\k10}an {\k38}example
-Dialogue: 0,0:00:17.24,0:00:17.84,Default,,0,0,0,,{\k24}from {\k14}one {\k10}of {\k12}our
-Dialogue: 0,0:00:17.84,0:00:19.88,Default,,0,0,0,,{\k56}smokers. {\k40}She {\k24}said, {\k24}mindful
-Dialogue: 0,0:00:19.88,0:00:22.06,Default,,0,0,0,,{\k58}smoking {\k86}smells {\k38}like {\k36}stinky
-Dialogue: 0,0:00:22.06,0:00:23.22,Default,,0,0,0,,{\k38}cheese {\k22}and {\k32}tastes {\k24}like
-Dialogue: 0,0:00:23.22,0:00:24.52,Default,,0,0,0,,{\k50}{\1c&H00D7FF&}chemicals.{\r} {\k46}Yuck!
+Dialogue: 0,0:00:00.00,0:00:00.88,Default,,0,0,0,,{\k30}What? {\k16}Yeah, {\k10}we {\k16}said,
+Dialogue: 0,0:00:01.00,0:00:01.64,Default,,0,0,0,,{\k6}go {\k12}ahead {\k14}and {\k32}smoke.
+Dialogue: 0,0:00:01.84,0:00:03.14,Default,,0,0,0,,{\k46}Just {\k18}be {\k26}really {\k40}curious
+Dialogue: 0,0:00:03.14,0:00:04.24,Default,,0,0,0,,{\k26}about {\k48}what {\k20}it's {\k16}like
+Dialogue: 0,0:00:04.24,0:00:05.82,Default,,0,0,0,,{\k16}when {\k12}you {\k22}do. {\k52}And
+Dialogue: 0,0:00:05.82,0:00:06.50,Default,,0,0,0,,{\k14}what {\k10}did {\k12}they {\k32}notice?
+Dialogue: 0,0:00:07.20,0:00:08.32,Default,,0,0,0,,{\k36}Well, {\k18}here's {\k10}an {\k38}example
+Dialogue: 0,0:00:08.32,0:00:08.92,Default,,0,0,0,,{\k24}from {\k14}one {\k10}of {\k12}our
+Dialogue: 0,0:00:08.92,0:00:10.96,Default,,0,0,0,,{\k56}smokers. {\k40}She {\k24}said, {\k24}mindful
+Dialogue: 0,0:00:10.96,0:00:13.14,Default,,0,0,0,,{\k58}smoking {\k86}smells {\k38}like {\k36}stinky
+Dialogue: 0,0:00:13.14,0:00:14.30,Default,,0,0,0,,{\k38}cheese {\k22}and {\k32}tastes {\k24}like
+Dialogue: 0,0:00:14.30,0:00:17.48,Default,,0,0,0,,{\k50}{\1c&H00D7FF&}chemicals.{\r} {\k46}Yuck! {\k68}Now, {\k22}she
+Dialogue: 0,0:00:17.48,0:00:19.20,Default,,0,0,0,,{\k32}knew {\k94}{\1c&H00D7FF&}cognitively{\r} {\k14}that {\k32}smoking
+Dialogue: 0,0:00:19.20,0:00:20.00,Default,,0,0,0,,{\k20}was {\k22}bad {\k20}for {\k18}her.
+Dialogue: 0,0:00:20.26,0:00:21.38,Default,,0,0,0,,{\k54}That's {\k12}why {\k16}she {\k30}joined
+Dialogue: 0,0:00:21.38,0:00:23.40,Default,,0,0,0,,{\k16}our {\k42}program. {\k72}What {\k20}she
+Dialogue: 0,0:00:23.40,0:00:25.14,Default,,0,0,0,,{\k64}{\1c&H00D7FF&}discovered{\r} {\k44}just {\k38}by {\k28}being
+Dialogue: 0,0:00:25.14,0:00:26.40,Default,,0,0,0,,{\k56}{\1c&H00D7FF&}curiously{\r} {\k22}aware {\k26}when {\k22}she
+Dialogue: 0,0:00:26.40,0:00:28.44,Default,,0,0,0,,{\k44}smoked {\k86}was {\k20}that {\k54}smoking
+Dialogue: 0,0:00:28.44,0:00:30.28,Default,,0,0,0,,{\k74}tastes {\k60}like {\k50}shit.

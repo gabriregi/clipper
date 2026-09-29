@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,130,130,384,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.98,Default,,0,0,0,,{\k14}But, {\k20}you {\k14}know, {\k30}having
+Dialogue: 0,0:00:00.98,0:00:01.60,Default,,0,0,0,,{\k14}that {\k14}as {\k8}a {\k26}{\1c&H00D7FF&}reference{\r}
+Dialogue: 0,0:00:01.60,0:00:02.44,Default,,0,0,0,,{\k20}is {\k14}good, {\k12}because {\k30}{\1c&H00D7FF&}sometimes{\r}
+Dialogue: 0,0:00:02.44,0:00:03.24,Default,,0,0,0,,{\k20}when {\k24}people {\k24}ask {\k12}what
+Dialogue: 0,0:00:03.24,0:00:03.88,Default,,0,0,0,,{\k14}my {\k22}name {\k14}is {\k14}for
+Dialogue: 0,0:00:03.88,0:00:04.86,Default,,0,0,0,,{\k14}a {\k50}{\1c&H00D7FF&}reservation{\r} {\k24}for {\k10}a
+Dialogue: 0,0:00:04.86,0:00:05.82,Default,,0,0,0,,{\k24}{\1c&H00D7FF&}restaurant{\r} {\k14}or {\k30}{\1c&H00D7FF&}something,{\r} {\k16}and
+Dialogue: 0,0:00:05.82,0:00:06.72,Default,,0,0,0,,{\k12}I {\k30}have {\k10}an {\k38}accent
+Dialogue: 0,0:00:06.72,0:00:07.90,Default,,0,0,0,,{\k60}that's {\k22}British, {\k8}and {\k12}when
+Dialogue: 0,0:00:07.90,0:00:08.90,Default,,0,0,0,,{\k10}I'm {\k8}in {\k40}America, {\k26}a
+Dialogue: 0,0:00:08.90,0:00:09.22,Default,,0,0,0,,{\k6}lot {\k10}of {\k4}the {\k12}time
+Dialogue: 0,0:00:09.22,0:00:09.94,Default,,0,0,0,,{\k18}people {\k12}are {\k14}like, {\k22}huh?
+Dialogue: 0,0:00:10.14,0:00:10.64,Default,,0,0,0,,{\k14}And {\k12}I'm {\k6}like, {\k8}oh,
+Dialogue: 0,0:00:10.74,0:00:11.90,Default,,0,0,0,,{\k66}{\1c&H00D7FF&}Garfield{\r} {\k16}like {\k10}the {\k24}cat.
+Dialogue: 0,0:00:12.04,0:00:12.42,Default,,0,0,0,,{\k4}And {\k16}they're {\k4}like, {\k8}oh,
+Dialogue: 0,0:00:12.52,0:00:13.22,Default,,0,0,0,,{\k12}like {\k10}the {\k20}cat, {\k16}cute.
+Dialogue: 0,0:00:13.34,0:00:13.88,Default,,0,0,0,,{\k8}And {\k12}I'm {\k8}like, {\k16}yeah,
+Dialogue: 0,0:00:14.00,0:00:15.72,Default,,0,0,0,,{\k12}it {\k12}is {\k24}cute. {\k32}Why,
+Dialogue: 0,0:00:16.00,0:00:17.60,Default,,0,0,0,,{\k22}Andrew {\k54}{\1c&H00D7FF&}Garfield?{\r} {\k32}Don't {\k18}ask
+Dialogue: 0,0:00:17.60,0:00:18.40,Default,,0,0,0,,{\k10}me {\k22}that, {\k24}because {\k14}I
+Dialogue: 0,0:00:18.40,0:00:19.70,Default,,0,0,0,,{\k14}will {\k28}talk {\k34}for {\k54}hours,
+Dialogue: 0,0:00:19.86,0:00:20.66,Default,,0,0,0,,{\k32}and {\k10}I {\k16}will {\k22}fall
+Dialogue: 0,0:00:20.66,0:00:22.00,Default,,0,0,0,,{\k22}into {\k14}an {\k56}{\1c&H00D7FF&}existential{\r} {\k42}funk,
+Dialogue: 0,0:00:22.06,0:00:22.72,Default,,0,0,0,,{\k24}and {\k8}I {\k12}will {\k22}find
+Dialogue: 0,0:00:22.72,0:00:23.50,Default,,0,0,0,,{\k16}my {\k16}way {\k24}through {\k22}it,
+Dialogue: 0,0:00:23.52,0:00:24.36,Default,,0,0,0,,{\k16}and {\k10}I {\k20}will {\k38}realize
+Dialogue: 0,0:00:24.36,0:00:25.14,Default,,0,0,0,,{\k22}the {\k18}meaning {\k18}of {\k20}life,
+Dialogue: 0,0:00:25.26,0:00:25.62,Default,,0,0,0,,{\k6}but {\k6}I {\k16}won't {\k8}be
+Dialogue: 0,0:00:25.62,0:00:26.44,Default,,0,0,0,,{\k10}able {\k12}to {\k30}express {\k30}it,
+Dialogue: 0,0:00:26.46,0:00:26.90,Default,,0,0,0,,{\k18}and {\k8}it {\k8}will {\k10}be
+Dialogue: 0,0:00:26.90,0:00:27.68,Default,,0,0,0,,{\k12}a {\k24}whole {\k28}waste {\k14}of
+Dialogue: 0,0:00:27.68,0:00:28.54,Default,,0,0,0,,{\k16}time {\k20}for {\k20}you, {\k26}but
+Dialogue: 0,0:00:28.54,0:00:29.44,Default,,0,0,0,,{\k16}not {\k14}for {\k24}me. {\k30}So
+Dialogue: 0,0:00:29.44,0:00:29.98,Default,,0,0,0,,{\k20}I {\k16}don't {\k10}want {\k8}to
+Dialogue: 0,0:00:29.98,0:00:30.76,Default,,0,0,0,,{\k26}subject {\k20}you {\k12}to {\k20}that.
+Dialogue: 0,0:00:30.86,0:00:32.14,Default,,0,0,0,,{\k38}Where {\k18}is {\k26}Andrew {\k46}{\1c&H00D7FF&}Garfield?{\r}
+Dialogue: 0,0:00:32.30,0:00:33.48,Default,,0,0,0,,{\k18}I'm {\k42}{\1c&H00D7FF&}searching.{\r} {\k30}I'm {\k26}always
+Dialogue: 0,0:00:33.48,0:00:34.56,Default,,0,0,0,,{\k46}{\1c&H00D7FF&}searching.{\r} {\k26}I'm {\k14}always {\k16}trying
+Dialogue: 0,0:00:34.56,0:00:35.30,Default,,0,0,0,,{\k12}to {\k22}figure {\k20}that {\k20}out.

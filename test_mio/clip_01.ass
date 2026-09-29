@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,130,130,384,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.02,Default,,0,0,0,,{\k24}It {\k24}says {\k22}John {\k32}{\1c&H00D7FF&}Garfield.{\r}
+Dialogue: 0,0:00:01.10,0:00:01.90,Default,,0,0,0,,{\k8}John {\k38}{\1c&H00D7FF&}Garfield?{\r} {\k6}No, {\k8}who
+Dialogue: 0,0:00:01.90,0:00:02.98,Default,,0,0,0,,{\k10}was {\k10}the {\k28}{\1c&H00D7FF&}president?{\r} {\k36}James
+Dialogue: 0,0:00:02.98,0:00:03.90,Default,,0,0,0,,{\k40}{\1c&H00D7FF&}Garfield.{\r} {\k8}John {\k26}{\1c&H00D7FF&}Garfield{\r} {\k10}was
+Dialogue: 0,0:00:03.90,0:00:04.90,Default,,0,0,0,,{\k6}a {\k14}great {\k34}actor. {\k18}James
+Dialogue: 0,0:00:04.90,0:00:05.96,Default,,0,0,0,,{\k42}{\1c&H00D7FF&}Garfield.{\r} {\k4}I {\k34}was {\k14}never
+Dialogue: 0,0:00:05.96,0:00:07.90,Default,,0,0,0,,{\k40}{\1c&H00D7FF&}president.{\r} {\k24}What {\k22}did {\k32}Andrew
+Dialogue: 0,0:00:07.90,0:00:09.04,Default,,0,0,0,,{\k54}{\1c&H00D7FF&}Garfield{\r} {\k26}win {\k14}a {\k20}Tony
+Dialogue: 0,0:00:09.04,0:00:10.20,Default,,0,0,0,,{\k34}for? {\k22}Angels {\k14}in {\k26}America.
+Dialogue: 0,0:00:10.36,0:00:11.14,Default,,0,0,0,,{\k1}I {\k16}played {\k34}the {\k28}{\1c&H00D7FF&}character{\r}
+Dialogue: 0,0:00:11.14,0:00:12.22,Default,,0,0,0,,{\k36}Pryor {\k28}Walter {\k24}in {\k20}the
+Dialogue: 0,0:00:12.22,0:00:13.40,Default,,0,0,0,,{\k62}{\1c&H00D7FF&}masterpiece{\r} {\k18}that {\k14}is {\k24}Angels
+Dialogue: 0,0:00:13.40,0:00:14.18,Default,,0,0,0,,{\k18}in {\k22}America {\k16}by {\k22}Tony
+Dialogue: 0,0:00:14.18,0:00:15.80,Default,,0,0,0,,{\k38}Kushner. {\k22}Does {\k30}Andrew {\k60}{\1c&H00D7FF&}Garfield{\r}
+Dialogue: 0,0:00:15.80,0:00:17.08,Default,,0,0,0,,{\k38}do {\k18}his {\k14}own {\k58}stunts
+Dialogue: 0,0:00:17.08,0:00:17.82,Default,,0,0,0,,{\k20}when {\k14}they {\k20}allow {\k20}me?
+Dialogue: 0,0:00:17.92,0:00:18.50,Default,,0,0,0,,{\k16}Now {\k14}that {\k16}I'm {\k12}a
+Dialogue: 0,0:00:18.50,0:00:19.06,Default,,0,0,0,,{\k8}bit {\k28}older {\k10}and {\k10}my
+Dialogue: 0,0:00:19.06,0:00:19.68,Default,,0,0,0,,{\k22}knees {\k16}are {\k10}a {\k14}bit
+Dialogue: 0,0:00:19.68,0:00:20.80,Default,,0,0,0,,{\k34}creaky, {\k24}it's {\k22}a {\k22}tricky
+Dialogue: 0,0:00:20.80,0:00:21.78,Default,,0,0,0,,{\k26}thing. {\k14}But {\k30}yeah, {\k8}I
+Dialogue: 0,0:00:21.78,0:00:23.00,Default,,0,0,0,,{\k20}love {\k12}it, {\k64}{\1c&H00D7FF&}especially{\r} {\k18}with
+Dialogue: 0,0:00:23.00,0:00:23.72,Default,,0,0,0,,{\k8}the {\k24}Spider {\k16}-Man {\k24}stuff.
+Dialogue: 0,0:00:23.76,0:00:24.28,Default,,0,0,0,,{\k12}I {\k20}loved {\k12}it. {\k1}It
+Dialogue: 0,0:00:24.28,0:00:24.78,Default,,0,0,0,,{\k8}was {\k22}one {\k4}of {\k16}my
+Dialogue: 0,0:00:24.78,0:00:25.64,Default,,0,0,0,,{\k26}{\1c&H00D7FF&}favorite{\r} {\k28}part {\k14}of {\k18}that.
+Dialogue: 0,0:00:25.74,0:00:26.06,Default,,0,0,0,,{\k12}I {\k8}used {\k6}to {\k6}be
+Dialogue: 0,0:00:26.06,0:00:26.60,Default,,0,0,0,,{\k8}a {\k30}gymnast {\k12}when {\k4}I
+Dialogue: 0,0:00:26.60,0:00:27.22,Default,,0,0,0,,{\k12}was {\k4}a {\k26}kid {\k20}and
+Dialogue: 0,0:00:27.22,0:00:28.40,Default,,0,0,0,,{\k60}it {\k18}was {\k14}like {\k26}part
+Dialogue: 0,0:00:28.40,0:00:29.20,Default,,0,0,0,,{\k16}of {\k18}what {\k36}made {\k10}me
+Dialogue: 0,0:00:29.20,0:00:30.06,Default,,0,0,0,,{\k18}love {\k12}the {\k30}{\1c&H00D7FF&}character{\r} {\k26}so
+Dialogue: 0,0:00:30.06,0:00:30.98,Default,,0,0,0,,{\k28}much. {\k8}And {\k20}yeah, {\k20}it's
+Dialogue: 0,0:00:30.98,0:00:31.80,Default,,0,0,0,,{\k16}so {\k28}fun. {\k6}It's {\k10}so
+Dialogue: 0,0:00:31.80,0:00:32.80,Default,,0,0,0,,{\k20}fun. {\k14}How {\k22}many {\k30}Andrew
+Dialogue: 0,0:00:32.80,0:00:34.02,Default,,0,0,0,,{\k46}{\1c&H00D7FF&}Garfield{\r} {\k36}movies {\k24}are {\k16}there?
+Dialogue: 0,0:00:34.08,0:00:34.80,Default,,0,0,0,,{\k8}I {\k14}have {\k18}no {\k32}idea.
+Dialogue: 0,0:00:34.90,0:00:35.60,Default,,0,0,0,,{\k10}Not {\k22}many. {\k10}I {\k18}haven't
+Dialogue: 0,0:00:35.60,0:00:36.68,Default,,0,0,0,,{\k12}made {\k14}many {\k34}movies {\k48}{\1c&H00D7FF&}comparatively{\r}
+Dialogue: 0,0:00:36.68,0:00:37.70,Default,,0,0,0,,{\k16}to {\k14}other {\k32}people {\k40}because
+Dialogue: 0,0:00:37.70,0:00:39.28,Default,,0,0,0,,{\k106}I'm {\k12}a {\k20}picky {\k20}son
+Dialogue: 0,0:00:39.28,0:00:40.00,Default,,0,0,0,,{\k10}of {\k8}a {\k18}gun. {\k24}I'm
+Dialogue: 0,0:00:40.00,0:00:40.74,Default,,0,0,0,,{\k12}either {\k30}called {\k20}to {\k12}a
+Dialogue: 0,0:00:40.74,0:00:41.44,Default,,0,0,0,,{\k18}film {\k16}or {\k14}I'm {\k22}not.
+Dialogue: 0,0:00:41.62,0:00:42.24,Default,,0,0,0,,{\k10}And {\k22}Tick {\k12}Tick {\k18}Boom
+Dialogue: 0,0:00:42.24,0:00:43.24,Default,,0,0,0,,{\k60}is {\k16}one {\k10}of {\k14}those
+Dialogue: 0,0:00:43.24,0:00:43.98,Default,,0,0,0,,{\k26}rare {\k26}ones {\k16}where {\k6}I
+Dialogue: 0,0:00:43.98,0:00:44.86,Default,,0,0,0,,{\k18}feel {\k22}very, {\k8}very {\k30}called
+Dialogue: 0,0:00:44.86,0:00:45.92,Default,,0,0,0,,{\k22}to {\k16}it. {\k16}Andrew {\k42}{\1c&H00D7FF&}Garfield,{\r}
+Dialogue: 0,0:00:46.02,0:00:47.28,Default,,0,0,0,,{\k14}Limo {\k16}on {\k50}Miranda. {\k14}Tick
+Dialogue: 0,0:00:47.28,0:00:49.10,Default,,0,0,0,,{\k16}Tick {\k70}Boom's {\k16}in {\k34}{\1c&H00D7FF&}theaters{\r} {\k46}now.

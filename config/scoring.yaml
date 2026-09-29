@@ -8,7 +8,7 @@ prefilter:
   # Il pool contiene molte finestre quasi identiche (stesso inizio, fine diversa): prima di
   # prendere i top-K si scartano quelle che si sovrappongono troppo a una già scelta, così
   # l'LLM vede momenti diversi del video e non 15 varianti dello stesso.
-  max_overlap_iou: 0.5
+  max_overlap_iou: 0.3
   weights:
     audio_peak: 0.35
     speech_rate: 0.20
@@ -68,8 +68,12 @@ refine:
 selection:
   # Distanza minima tra due clip scelte dallo stesso video (0 = basta che non si sovrappongano).
   min_gap_s: 0.0
-  # Con l'LLM attivo si rendono solo le clip con score >= min_score (meglio 1 clip forte che
-  # 3 mediocri); se nessuna ci arriva si rende comunque la migliore. Senza LLM non si applica.
+  # Con min_gap_s = 0 due clip possono condividere al più questi secondi (una coda di frase in
+  # comune non deve far scartare la seconda clip migliore del video).
+  max_overlap_s: 3.0
+  # Con l'LLM attivo si rendono solo clip giudicate dall'LLM con score >= min_score (meglio
+  # 1 clip forte che 3 mediocri); se nessuna ci arriva si rende comunque la migliore.
+  # Senza LLM non si applica.
   min_score: 60.0
 
 report:

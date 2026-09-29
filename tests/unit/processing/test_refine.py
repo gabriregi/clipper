@@ -58,6 +58,7 @@ def verdict(score: int, reason: str = "ok") -> ClipJudgement:
         payoff=score,
         virality=score,
         reason=reason,
+        hook_text=f"titolo {score}",
     )
 
 
@@ -91,6 +92,7 @@ def test_virality_becomes_trend_score_and_is_weighted() -> None:
             payoff=50,
             virality=100,
             reason="virale",
+            hook_text="virale",
         )
     )
     [item] = score_candidates([cand], tr, CONFIG, llm=fake)

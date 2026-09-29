@@ -104,6 +104,7 @@ def test_process_video_picks_non_overlapping_clips_and_writes_report(
             payoff=70,
             virality=70,
             reason="ok",
+            hook_text="Titolo di prova",
         )
 
     fake = FakeProvider(respond)

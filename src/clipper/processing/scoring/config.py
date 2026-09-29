@@ -96,6 +96,7 @@ class ScoringConfig:
     max_transcript_chars: int
     final_weights: MappingProxyType[str, float]
     min_gap_s: float
+    max_overlap_s: float
     min_score: float
     refine: RefineConfig
     report_top_n: int
@@ -109,6 +110,8 @@ class ScoringConfig:
             raise ValueError("llm.max_transcript_chars deve essere > 0")
         if self.min_gap_s < 0:
             raise ValueError("selection.min_gap_s deve essere >= 0")
+        if self.max_overlap_s < 0:
+            raise ValueError("selection.max_overlap_s deve essere >= 0")
         if not 0 <= self.min_score <= 100:
             raise ValueError("selection.min_score deve stare in [0, 100]")
         if self.report_top_n < 0:
@@ -140,6 +143,7 @@ class ScoringConfig:
             max_transcript_chars=int(llm["max_transcript_chars"]),
             final_weights=_weights(data["weights"], FINAL_SIGNALS, "weights"),
             min_gap_s=float(data["selection"]["min_gap_s"]),
+            max_overlap_s=float(data["selection"]["max_overlap_s"]),
             min_score=float(data["selection"]["min_score"]),
             refine=RefineConfig(
                 enabled=bool(data["refine"]["enabled"]),

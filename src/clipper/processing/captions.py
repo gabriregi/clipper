@@ -7,9 +7,11 @@ ASS con i tempi assoluti del video originale sarebbe sfasato sulla clip.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from clipper.contracts import Candidate, Transcript, Word
 from clipper.settings import load_yaml_config
@@ -27,10 +29,58 @@ Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle,
 Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,{font_name},{font_size},{font_color},{highlight_color},{outline_color},\
 &H00000000,-1,0,0,0,100,100,0,0,1,{outline_width},0,2,{margin_lr},{margin_lr},{margin_v},1
-
+{title_style}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+
+# Titolo in alto (Alignment 8) su riquadro opaco (BorderStyle 3): libass colora il riquadro
+# con OutlineColour e usa Outline come margine interno (ADR 0017).
+_TITLE_STYLE = (
+    "Style: Title,{font_name},{font_size},{color},{color},{box_color},&H00000000,"
+    "-1,0,0,0,100,100,0,0,3,{box_padding},0,8,{margin_lr},{margin_lr},{margin_top},1\n"
+)
+# Caratteri fuori dal piano base Unicode (emoji): il font delle caption di solito non li ha.
+_NON_BMP = re.compile(r"[^\u0000-\uFFFF]")
+
+
+@dataclass(frozen=True, slots=True)
+class TitleConfig:
+    enabled: bool
+    duration_s: float
+    font_size: int
+    color: str
+    box_color: str
+    box_padding: int
+    margin_top_fraction: float
+    max_words: int
+    max_chars_per_line: int
+    fade_in_ms: int
+    fade_out_ms: int
+
+    def __post_init__(self) -> None:
+        if self.duration_s <= 0:
+            raise ValueError("title.duration_s deve essere > 0")
+        if not 0 <= self.margin_top_fraction < 1:
+            raise ValueError("title.margin_top_fraction deve stare in [0, 1)")
+        if self.max_words < 1 or self.max_chars_per_line < 1:
+            raise ValueError("title: max_words e max_chars_per_line devono essere >= 1")
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> TitleConfig:
+        return cls(
+            enabled=bool(data["enabled"]),
+            duration_s=float(data["duration_s"]),
+            font_size=int(data["font_size"]),
+            color=str(data["color"]),
+            box_color=str(data["box_color"]),
+            box_padding=int(data["box_padding"]),
+            margin_top_fraction=float(data["margin_top_fraction"]),
+            max_words=int(data["max_words"]),
+            max_chars_per_line=int(data["max_chars_per_line"]),
+            fade_in_ms=int(data["fade_in_ms"]),
+            fade_out_ms=int(data["fade_out_ms"]),
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +97,7 @@ class BrandConfig:
     words_per_line_max: int
     safe_bottom_fraction: float
     safe_right_fraction: float
+    title: TitleConfig | None = None
 
     def __post_init__(self) -> None:
         if self.words_per_line_min < 1 or self.words_per_line_min > self.words_per_line_max:
@@ -80,6 +131,7 @@ class BrandConfig:
             words_per_line_max=int(data["words_per_line"]["max"]),
             safe_bottom_fraction=float(data["safe_zones"]["bottom_fraction"]),
             safe_right_fraction=float(data["safe_zones"]["right_fraction"]),
+            title=TitleConfig.from_dict(data["title"]) if "title" in data else None,
         )
 
 
@@ -136,13 +188,42 @@ def _line_text(
     return " ".join(parts)
 
 
+def wrap_title(text: str, max_words: int, max_chars_per_line: int) -> list[str]:
+    """Titolo ripulito (niente emoji, virgolette esterne, spazi doppi), tagliato a `max_words`
+    parole e diviso in righe di al più `max_chars_per_line` caratteri (una parola più lunga
+    sta da sola sulla sua riga). Serve perché il file usa `WrapStyle: 2` (a capo manuali)."""
+    clean = _NON_BMP.sub("", text).strip().strip("\"'«»“”").strip()
+    words = clean.split()[:max_words]
+    lines: list[str] = []
+    for word in words:
+        if lines and len(lines[-1]) + 1 + len(word) <= max_chars_per_line:
+            lines[-1] = f"{lines[-1]} {word}"
+        else:
+            lines.append(word)
+    return lines
+
+
+def title_event(title: str, config: TitleConfig, clip_duration_s: float) -> str | None:
+    """La riga `Dialogue` del titolo, o None se il titolo è vuoto dopo la pulizia."""
+    lines = wrap_title(title, config.max_words, config.max_chars_per_line)
+    if not lines:
+        return None
+    end_s = min(config.duration_s, clip_duration_s)
+    text = "\\N".join(_escape(line) for line in lines)
+    fade = f"{{\\fad({config.fade_in_ms},{config.fade_out_ms})}}"
+    return f"Dialogue: 1,{format_ass_time(0)},{format_ass_time(end_s)},Title,,0,0,0,,{fade}{text}"
+
+
 def generate_ass(
     transcript: Transcript,
     candidate: Candidate,
     brand: BrandConfig,
     is_keyword: Callable[[str], bool] = default_is_keyword,
+    title: str | None = None,
 ) -> str:
-    """Il file ASS per una singola clip, con i tempi ribasati sull'inizio del candidato."""
+    """Il file ASS per una singola clip, con i tempi ribasati sull'inizio del candidato.
+
+    Con `title` e `brand.title` abilitato aggiunge il titolo in alto nei primi secondi."""
     start_s, end_s = candidate.start_ms / 1000, candidate.end_ms / 1000
     # tolleranza di mezzo millisecondo: start_ms/end_ms vengono da un arrotondamento del
     # timestamp originale in secondi (WP-09), un confronto esatto potrebbe escludere la
@@ -151,7 +232,20 @@ def generate_ass(
     words = [w for w in transcript.words if w.start >= start_s - eps and w.end <= end_s + eps]
     lines = chunk_words(words, brand.words_per_line_min, brand.words_per_line_max)
 
+    title_cfg = brand.title if brand.title is not None and brand.title.enabled else None
+    title_style = ""
+    if title_cfg is not None and title:
+        title_style = _TITLE_STYLE.format(
+            font_name=brand.font_name,
+            font_size=title_cfg.font_size,
+            color=title_cfg.color,
+            box_color=title_cfg.box_color,
+            box_padding=title_cfg.box_padding,
+            margin_lr=brand.margin_lr,
+            margin_top=round(title_cfg.margin_top_fraction * brand.canvas_height),
+        )
     header = _ASS_HEADER.format(
+        title_style=title_style,
         width=brand.canvas_width,
         height=brand.canvas_height,
         font_name=brand.font_name,
@@ -164,6 +258,10 @@ def generate_ass(
         margin_v=brand.margin_v,
     )
     events = []
+    if title_style and title_cfg is not None and title:
+        event = title_event(title, title_cfg, (candidate.end_ms - candidate.start_ms) / 1000)
+        if event is not None:
+            events.append(event)
     for line in lines:
         if not line:
             continue
@@ -190,7 +288,9 @@ def write_ass(
     brand: BrandConfig,
     path: Path,
     is_keyword: Callable[[str], bool] = default_is_keyword,
+    title: str | None = None,
 ) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(generate_ass(transcript, candidate, brand, is_keyword), encoding="utf-8")
+    text = generate_ass(transcript, candidate, brand, is_keyword, title=title)
+    path.write_text(text, encoding="utf-8")
     return path

@@ -57,6 +57,21 @@ def process(
     no_llm: Annotated[
         bool, typer.Option("--no-llm", help="Solo pre-filtro, senza giudizio dell'LLM.")
     ] = False,
+    no_reframe: Annotated[
+        bool, typer.Option("--no-reframe", help="Crop centrale, senza cercare il volto.")
+    ] = False,
+    min_duration: Annotated[
+        float | None,
+        typer.Option(
+            "--min-duration", help="Durata minima delle clip in s (sovrascrive la config)."
+        ),
+    ] = None,
+    max_duration: Annotated[
+        float | None,
+        typer.Option(
+            "--max-duration", help="Durata massima delle clip in s (sovrascrive la config)."
+        ),
+    ] = None,
 ) -> None:
     """Pipeline end-to-end su un file locale: audio, ASR, candidati, scoring, caption, render.
 
@@ -69,22 +84,33 @@ def process(
     from clipper.processing.asr import ASRConfig
     from clipper.processing.candidates import CandidateConfig
     from clipper.processing.captions import BrandConfig
-    from clipper.processing.pipeline import process_video
+    from clipper.processing.pipeline import process_video, with_duration
+    from clipper.processing.reframe import ReframeConfig
     from clipper.processing.render import RenderConfig
     from clipper.processing.scoring import ScoringConfig
 
     settings = get_settings()
     llm: LLMProvider | None = None if no_llm else OllamaProvider.from_config(settings)
+    try:
+        candidate_config, scoring_config = with_duration(
+            CandidateConfig.from_config(settings.config_dir),
+            ScoringConfig.from_config(settings.config_dir),
+            min_duration,
+            max_duration,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     outputs = process_video(
         source,
         out,
         ffmpeg_bin=settings.ffmpeg_bin,
         asr_config=ASRConfig.from_config(settings.config_dir),
-        candidate_config=CandidateConfig.from_config(settings.config_dir),
-        scoring_config=ScoringConfig.from_config(settings.config_dir),
+        candidate_config=candidate_config,
+        scoring_config=scoring_config,
         brand=BrandConfig.from_config(settings.config_dir),
         render_config=RenderConfig.from_config(settings.config_dir),
         llm=llm,
+        reframe_config=None if no_reframe else ReframeConfig.from_config(settings.config_dir),
         max_clips=max_clips,
     )
     if not outputs:

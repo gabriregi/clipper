@@ -31,6 +31,8 @@ class RankedClip:
     reason: str | None = None
     # Il candidato originale, se i tagli sono stati rifiniti dall'LLM (ADR 0016).
     refined_from: Candidate | None = None
+    # Titolo in sovrimpressione proposto dall'LLM (ADR 0017).
+    title: str | None = None
 
     @property
     def candidate(self) -> Candidate:
@@ -100,6 +102,7 @@ def make_ranked(
         judged=verdict is not None,
         reason=verdict.reason if verdict is not None else None,
         refined_from=refined_from,
+        title=(verdict.hook_text.strip() or None) if verdict is not None else None,
     )
 
 
@@ -147,28 +150,40 @@ def score_candidates(
     return sorted(ranked.values(), key=sort_key)
 
 
+def _separation_ms(a: Candidate, b: Candidate) -> int:
+    """Distanza tra due intervalli: positiva se separati, negativa se sovrapposti."""
+    return max(a.start_ms, b.start_ms) - min(a.end_ms, b.end_ms)
+
+
 def select_non_overlapping(
     ranked: Sequence[RankedClip],
     max_clips: int,
     min_gap_s: float = 0.0,
     *,
+    max_overlap_s: float = 0.0,
     min_score: float | None = None,
+    judged_only: bool = False,
 ) -> list[RankedClip]:
-    """Greedy nell'ordine di `ranked`: una clip entra solo se dista almeno `min_gap_s` dalle
-    già scelte (mai due clip sovrapposte dello stesso video) e, se `min_score` è dato, se ha
-    almeno quello score. Se nessuna supera la soglia si tiene comunque la prima."""
-    gap_ms = round(min_gap_s * 1000)
+    """Greedy nell'ordine di `ranked`: una clip entra solo se rispetta la distanza dalle già
+    scelte e i filtri di qualità.
+
+    - `min_gap_s > 0`: almeno quella distanza da ogni clip scelta; altrimenti sono ammessi
+      al più `max_overlap_s` secondi in comune (mai la stessa scena due volte).
+    - `judged_only`: solo clip giudicate dall'LLM; lo score del solo pre-filtro non è
+      confrontabile con `min_score` (ADR 0017).
+    - `min_score`: score minimo.
+    Se nessuna clip passa i filtri si tiene comunque la prima di `ranked`.
+    """
+    required_ms = round(min_gap_s * 1000) if min_gap_s > 0 else -round(max_overlap_s * 1000)
     chosen: list[RankedClip] = []
     for item in ranked:
         if len(chosen) >= max_clips:
             break
+        if judged_only and not item.judged:
+            continue
         if min_score is not None and item.clip.score < min_score:
             continue
-        c = item.candidate
-        if all(
-            c.start_ms >= o.candidate.end_ms + gap_ms or o.candidate.start_ms >= c.end_ms + gap_ms
-            for o in chosen
-        ):
+        if all(_separation_ms(item.candidate, o.candidate) >= required_ms for o in chosen):
             chosen.append(item)
     if not chosen and ranked and max_clips > 0:
         chosen.append(ranked[0])

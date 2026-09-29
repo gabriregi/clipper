@@ -67,6 +67,7 @@ def verdict(
         payoff=payoff,
         virality=virality,
         reason=reason,
+        hook_text="titolo",
     )
 
 

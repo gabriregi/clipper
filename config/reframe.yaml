@@ -1,0 +1,20 @@
+# Reframe 9:16 sul volto (PLAN §4b.6, WP-13 versione statica, ADR 0017).
+# Per ogni clip si campionano alcuni frame, si trova il volto più grande in ciascuno e il
+# crop verticale si centra sulla mediana della sua posizione orizzontale. Nessun volto
+# (o troppo pochi frame con un volto) → crop centrale come prima.
+enabled: true
+
+# Rilevatore di volti YuNet di OpenCV (licenza MIT, ~230 KB): scaricato al primo uso in
+# `model_path` e poi riusato. Se il download non riesce si usa il crop centrale.
+model_url: https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+model_path: ~/.cache/clipper/models/face_detection_yunet_2023mar.onnx
+download_timeout_s: 60
+
+# Frame analizzati al secondo di clip (una clip da 30 s = 60 frame).
+sample_fps: 2.0
+# Larghezza a cui si ridimensiona il frame per la detection (più piccolo = più veloce).
+detect_width: 640
+# Confidenza minima di un volto (0–1).
+score_threshold: 0.7
+# Frazione minima di frame campionati con un volto per usare il reframe.
+min_detection_ratio: 0.3

@@ -1,8 +1,9 @@
-"""Render finale con FFmpeg: crop centrale 9:16, caption, loudnorm (PLAN §4b.6, §4b.8).
+"""Render finale con FFmpeg: crop 9:16, caption, loudnorm (PLAN §4b.6, §4b.8).
 
-Niente reframe qui (WP-13 lo sostituirà con il tracking del volto): il crop è centrale e
-usa le espressioni di FFmpeg (`min(iw,ih*9/16)` ecc.), così non serve interrogare le
-dimensioni del sorgente da Python prima di costruire il filtro.
+Il crop è centrale oppure, se il reframe (`processing/reframe.py`, ADR 0017) ha trovato un
+volto, centrato sulla sua posizione orizzontale. Usa le espressioni di FFmpeg
+(`min(iw,ih*9/16)` ecc.), così non serve interrogare le dimensioni del sorgente da Python
+prima di costruire il filtro.
 """
 
 from __future__ import annotations
@@ -21,6 +22,20 @@ _CROP_9_16 = (
     "w='min(iw,ih*9/16)':h='min(ih,iw*16/9)':"
     "x='(iw-min(iw,ih*9/16))/2':y='(ih-min(ih,iw*16/9))/2'"
 )
+
+
+def crop_filter(center_x: float | None = None) -> str:
+    """Crop 9:16; con `center_x` (frazione 0–1 della larghezza, dal reframe) la finestra si
+    centra lì, senza uscire dal frame. Le virgolette proteggono le virgole di `min`/`max`."""
+    if center_x is None:
+        return _CROP_9_16
+    if not 0 <= center_x <= 1:
+        raise ValueError("center_x deve stare in [0, 1]")
+    return (
+        "crop="
+        "w='min(iw,ih*9/16)':h='min(ih,iw*16/9)':"
+        f"x='max(0,min(iw-ow,{center_x:.4f}*iw-ow/2))':y='(ih-min(ih,iw*16/9))/2'"
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,11 +113,12 @@ def build_render_args(
     ass_path: Path | None,
     config: RenderConfig,
     encoder: str,
+    crop_center_x: float | None = None,
 ) -> list[str]:
     """L'argv completo di FFmpeg per una clip: taglio, crop 9:16, caption, loudnorm, encode."""
     if end_s <= start_s:
         raise ValueError("end_s deve essere maggiore di start_s")
-    filters = [_CROP_9_16, "scale=1080:1920"]
+    filters = [crop_filter(crop_center_x), "scale=1080:1920"]
     if ass_path is not None:
         filters.append(f"subtitles={_escape_filter_path(ass_path)}")
     filters.append(config.loudnorm.as_filter())
@@ -146,6 +162,7 @@ def render_clip(
     end_s: float,
     ass_path: Path | None,
     config: RenderConfig,
+    crop_center_x: float | None = None,
 ) -> Path:
     encoder = detect_video_encoder(ffmpeg_bin, config.encoder)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -158,6 +175,7 @@ def render_clip(
         ass_path=ass_path,
         config=config,
         encoder=encoder,
+        crop_center_x=crop_center_x,
     )
     result = subprocess.run(args, capture_output=True, text=True, check=False)
     if result.returncode != 0:

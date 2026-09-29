@@ -26,3 +26,20 @@ safe_zones:
 watermark:
   enabled: false
   text: ""
+
+title:
+  # Titolo in alto nei primi secondi della clip (ADR 0017). Il testo lo propone l'LLM
+  # (`hook_text` del giudizio); le clip senza giudizio non hanno titolo.
+  enabled: true
+  duration_s: 5.0
+  font_size: 80
+  color: "&H00000000" # testo nero
+  # Riquadro dietro il testo (BorderStyle 3): libass lo colora con il colore di contorno.
+  box_color: "&H00FFFFFF" # bianco
+  box_padding: 18
+  # Distanza dal bordo superiore: il ~10% in alto è coperto dalle schede di TikTok/Reels.
+  margin_top_fraction: 0.12
+  max_words: 8
+  max_chars_per_line: 18
+  fade_in_ms: 200
+  fade_out_ms: 300

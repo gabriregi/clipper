@@ -11,22 +11,32 @@ Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:01.18,Default,,0,0,0,,{\k44}We {\k18}call {\k18}this {\k38}{\1c&H00D7FF&}cognitive{\r}
-Dialogue: 0,0:00:01.18,0:00:02.72,Default,,0,0,0,,{\k42}control. {\k12}We're {\k24}using {\k66}{\1c&H00D7FF&}cognition{\r}
-Dialogue: 0,0:00:02.72,0:00:04.22,Default,,0,0,0,,{\k56}to {\k36}control {\k18}our {\k40}{\1c&H00D7FF&}behavior.{\r}
-Dialogue: 0,0:00:05.44,0:00:06.74,Default,,0,0,0,,{\k44}{\1c&H00D7FF&}Unfortunately,{\r} {\k16}this {\k14}is {\k22}also
-Dialogue: 0,0:00:06.74,0:00:07.60,Default,,0,0,0,,{\k18}the {\k32}first {\k22}part {\k14}of
-Dialogue: 0,0:00:07.60,0:00:08.18,Default,,0,0,0,,{\k8}our {\k18}brain {\k14}that {\k18}goes
-Dialogue: 0,0:00:08.18,0:00:09.02,Default,,0,0,0,,{\k36}offline {\k24}when {\k10}we {\k14}get
-Dialogue: 0,0:00:09.02,0:00:10.48,Default,,0,0,0,,{\k30}{\1c&H00D7FF&}stressed{\r} {\k32}out, {\k30}which {\k22}isn't
-Dialogue: 0,0:00:10.48,0:00:12.02,Default,,0,0,0,,{\k14}that {\k40}helpful. {\k22}Now, {\k8}we
-Dialogue: 0,0:00:12.02,0:00:12.76,Default,,0,0,0,,{\k14}can {\k12}all {\k34}relate {\k14}to
-Dialogue: 0,0:00:12.76,0:00:13.38,Default,,0,0,0,,{\k18}this {\k14}in {\k12}our {\k18}own
-Dialogue: 0,0:00:13.38,0:00:14.84,Default,,0,0,0,,{\k54}{\1c&H00D7FF&}experience.{\r} {\k30}We're {\k20}much {\k18}more
-Dialogue: 0,0:00:14.84,0:00:15.80,Default,,0,0,0,,{\k38}likely {\k18}to {\k14}do {\k26}things
-Dialogue: 0,0:00:15.80,0:00:16.64,Default,,0,0,0,,{\k24}like {\k34}yell {\k14}at {\k12}our
-Dialogue: 0,0:00:16.64,0:00:17.60,Default,,0,0,0,,{\k28}spouse {\k16}or {\k30}kids {\k22}when
-Dialogue: 0,0:00:17.60,0:00:18.44,Default,,0,0,0,,{\k14}we're {\k34}{\1c&H00D7FF&}stressed{\r} {\k20}out {\k16}or
-Dialogue: 0,0:00:18.44,0:00:19.40,Default,,0,0,0,,{\k30}tired, {\k28}even {\k18}though {\k20}we
-Dialogue: 0,0:00:19.40,0:00:20.16,Default,,0,0,0,,{\k22}know {\k22}it's {\k12}not {\k20}going
-Dialogue: 0,0:00:20.16,0:00:20.68,Default,,0,0,0,,{\k8}to {\k10}be {\k34}helpful.
+Dialogue: 0,0:00:00.00,0:00:01.02,Default,,0,0,0,,{\k48}It {\k20}turns {\k18}out {\k16}that
+Dialogue: 0,0:00:01.02,0:00:02.02,Default,,0,0,0,,{\k26}we're {\k42}{\1c&H00D7FF&}fighting{\r} {\k22}one {\k10}of
+Dialogue: 0,0:00:02.02,0:00:03.76,Default,,0,0,0,,{\k10}the {\k24}most {\k92}{\1c&H00D7FF&}evolutionarily{\r} {\k48}{\1c&H00D7FF&}conserved{\r}
+Dialogue: 0,0:00:03.76,0:00:05.48,Default,,0,0,0,,{\k32}{\1c&H00D7FF&}learning{\r} {\k52}{\1c&H00D7FF&}processes{\r} {\k52}{\1c&H00D7FF&}currently{\r} {\k36}known
+Dialogue: 0,0:00:05.48,0:00:07.02,Default,,0,0,0,,{\k24}in {\k48}science, {\k30}one {\k20}that's
+Dialogue: 0,0:00:07.02,0:00:07.82,Default,,0,0,0,,{\k38}{\1c&H00D7FF&}conserved{\r} {\k16}back {\k18}to {\k8}the
+Dialogue: 0,0:00:07.82,0:00:09.20,Default,,0,0,0,,{\k18}most {\k50}basic {\k30}nervous {\k40}systems
+Dialogue: 0,0:00:09.20,0:00:11.32,Default,,0,0,0,,{\k24}known {\k16}to {\k22}man. {\k48}This
+Dialogue: 0,0:00:11.32,0:00:12.48,Default,,0,0,0,,{\k32}reward {\k22}-based {\k20}{\1c&H00D7FF&}learning{\r} {\k42}process
+Dialogue: 0,0:00:12.48,0:00:13.52,Default,,0,0,0,,{\k22}is {\k18}called {\k44}{\1c&H00D7FF&}positive{\r} {\k20}and
+Dialogue: 0,0:00:13.52,0:00:15.22,Default,,0,0,0,,{\k24}{\1c&H00D7FF&}negative{\r} {\k58}{\1c&H00D7FF&}reinforcement{\r} {\k46}and {\k42}{\1c&H00D7FF&}basically{\r}
+Dialogue: 0,0:00:15.22,0:00:17.66,Default,,0,0,0,,{\k34}goes {\k24}like {\k40}this. {\k48}We
+Dialogue: 0,0:00:17.66,0:00:18.30,Default,,0,0,0,,{\k18}see {\k18}some {\k16}food {\k12}that
+Dialogue: 0,0:00:18.30,0:00:19.52,Default,,0,0,0,,{\k20}looks {\k34}good, {\k30}our {\k20}brain
+Dialogue: 0,0:00:19.52,0:00:22.06,Default,,0,0,0,,{\k28}says, {\k42}{\1c&H00D7FF&}calories,{\r} {\k54}{\1c&H00D7FF&}survival.{\r} {\k44}We
+Dialogue: 0,0:00:22.06,0:00:22.80,Default,,0,0,0,,{\k16}eat {\k12}the {\k24}food, {\k8}we
+Dialogue: 0,0:00:22.80,0:00:23.82,Default,,0,0,0,,{\k38}taste {\k22}it, {\k8}it {\k26}tastes
+Dialogue: 0,0:00:23.82,0:00:25.40,Default,,0,0,0,,{\k36}good. {\k30}And {\k36}{\1c&H00D7FF&}especially{\r} {\k28}with
+Dialogue: 0,0:00:25.40,0:00:26.80,Default,,0,0,0,,{\k38}sugar, {\k24}our {\k26}bodies {\k18}send
+Dialogue: 0,0:00:26.80,0:00:27.40,Default,,0,0,0,,{\k10}a {\k24}signal {\k14}to {\k12}our
+Dialogue: 0,0:00:27.40,0:00:28.70,Default,,0,0,0,,{\k20}brain {\k16}that {\k32}says, {\k52}{\1c&H00D7FF&}remember{\r}
+Dialogue: 0,0:00:28.70,0:00:29.96,Default,,0,0,0,,{\k34}what {\k20}you're {\k26}eating {\k46}and
+Dialogue: 0,0:00:29.96,0:00:30.82,Default,,0,0,0,,{\k18}where {\k16}you {\k30}found {\k22}it.
+Dialogue: 0,0:00:32.06,0:00:33.36,Default,,0,0,0,,{\k72}We {\k20}lay {\k16}down {\k22}this
+Dialogue: 0,0:00:33.36,0:00:35.46,Default,,0,0,0,,{\k48}context {\k50}{\1c&H00D7FF&}-dependent{\r} {\k38}memory {\k74}and
+Dialogue: 0,0:00:35.46,0:00:36.22,Default,,0,0,0,,{\k18}learn {\k16}to {\k26}repeat {\k16}the
+Dialogue: 0,0:00:36.22,0:00:38.06,Default,,0,0,0,,{\k36}process {\k30}next {\k36}time. {\k26}See
+Dialogue: 0,0:00:38.06,0:00:40.06,Default,,0,0,0,,{\k44}food, {\k36}eat {\k38}food, {\k24}feel
+Dialogue: 0,0:00:40.06,0:00:41.16,Default,,0,0,0,,{\k40}good, {\k46}repeat.

@@ -30,6 +30,7 @@ def _entry(rank: int, item: RankedClip, output: Path | None) -> dict[str, Any]:
         "sub_scores": item.clip.sub_scores.model_dump(exclude_none=True),
         "signals": {k: v for k, v in item.signals.as_dict().items() if v is not None},
         "reason": item.reason,
+        "title": item.title,
         "refined_from": (
             [item.refined_from.start_ms / 1000, item.refined_from.end_ms / 1000]
             if item.refined_from is not None
@@ -46,13 +47,21 @@ def write_report(
     *,
     llm_used: bool,
     top_n: int,
+    crop_centers: Sequence[float | None] | None = None,
 ) -> Path:
-    """Le clip rese (con il file prodotto) e i primi `top_n` del ranking completo."""
+    """Le clip rese (con il file prodotto e il centro del crop) e i primi `top_n` del ranking.
+
+    `crop_center_x` è la posizione orizzontale (0–1) su cui è centrato il crop 9:16, o None
+    se non è stato trovato un volto (crop centrale, ADR 0017)."""
     outputs = {id(item): out for item, out in selected}
+    centers = list(crop_centers) if crop_centers is not None else [None] * len(selected)
     report = {
         "llm_used": llm_used,
         "candidates": len(ranked),
-        "selected": [_entry(i, item, out) for i, (item, out) in enumerate(selected, start=1)],
+        "selected": [
+            _entry(i, item, out) | {"crop_center_x": center}
+            for i, ((item, out), center) in enumerate(zip(selected, centers, strict=True), 1)
+        ],
         "ranking": [
             _entry(i, item, outputs.get(id(item))) for i, item in enumerate(ranked[:top_n], 1)
         ],

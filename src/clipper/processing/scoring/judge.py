@@ -36,7 +36,12 @@ che richiede il resto del video.
 
 Sii severo e usa tutta la scala: un segmento preso a caso vale 30-50, solo quelli che \
 condivideresti davvero superano 75. In `reason` scrivi in una frase il punto di forza \
-principale e il difetto principale."""
+principale e il difetto principale.
+
+In `hook_text` scrivi il titolo da mostrare in sovrimpressione nei primi secondi: al \
+massimo 8 parole, nella lingua del transcript, che apra una curiosità senza svelare il \
+finale. Niente hashtag, emoji o virgolette.
+Rispondi solo con l'oggetto JSON richiesto."""
 
 JUDGE_USER = """\
 Durata del segmento: {duration_s:.0f} s
@@ -55,6 +60,8 @@ class ClipJudgement(BaseModel):
     payoff: int = Field(ge=0, le=100)
     virality: int = Field(ge=0, le=100)
     reason: str
+    # Titolo in sovrimpressione nei primi secondi (ADR 0017).
+    hook_text: str
 
     def sub_scores(self, audio_peak: float | None) -> SubScores:
         return SubScores(

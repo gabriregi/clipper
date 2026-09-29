@@ -1,0 +1,858 @@
+{
+  "llm_used": true,
+  "candidates": 4648,
+  "selected": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 296.64,
+      "end_s": 343.88,
+      "duration_s": 47.24,
+      "score": 88.27,
+      "judged_by_llm": true,
+      "prefilter_score": 73.95,
+      "sub_scores": {
+        "hook_score": 95.0,
+        "coherence_score": 85.0,
+        "trend_score": 88.0,
+        "emotional_peak": 80.0,
+        "payoff": 90.0,
+        "audio_peak": 67.30059059692597
+      },
+      "signals": {
+        "audio_peak": 67.30059059692597,
+        "speech_rate": 26.964539496506703,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'hook è assurdo e viscerale ('What is Andrew Garfield?'), catturando immediatamente l'attenzione con umorismo nichilista; difetto principale: la transizione finale verso la promozione del film 'Never Let Me Go' rischia di rompere la magia comica e trasformare la clip in contenuto promozionale, riducendo la percezione di autenticità virale.",
+      "refined_from": null,
+      "text": "What is Andrew Garfield? What is he? What is Andrew Garfield's phone number? Wait, I want to follow that bad grammar. If I put an apostrophe S there, what is Andrew Garfield's phone number? Andrew Garfield organ movie! It sounds like the ti…"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 444.1,
+      "end_s": 493.2,
+      "duration_s": 49.1,
+      "score": 78.66,
+      "judged_by_llm": false,
+      "prefilter_score": 78.66,
+      "sub_scores": {
+        "audio_peak": 55.08183795977711
+      },
+      "signals": {
+        "audio_peak": 55.08183795977711,
+        "speech_rate": 71.92329777402962,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "It says John Garfield. John Garfield? No, who was the president? James Garfield. John Garfield was a great actor. James Garfield. I was never president. What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryo…"
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 261.2,
+      "end_s": 296.5,
+      "duration_s": 35.3,
+      "score": 78.13,
+      "judged_by_llm": false,
+      "prefilter_score": 78.13,
+      "sub_scores": {
+        "audio_peak": 54.39919340834805
+      },
+      "signals": {
+        "audio_peak": 54.39919340834805,
+        "speech_rate": 85.48327114350242,
+        "emphasis": 84.98583569405098,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 4,
+      "output": "clip_03.mp4",
+      "start_s": 22.37,
+      "end_s": 58.39,
+      "duration_s": 36.02,
+      "score": 74.22,
+      "judged_by_llm": false,
+      "prefilter_score": 74.22,
+      "sub_scores": {
+        "audio_peak": 53.295195544962816
+      },
+      "signals": {
+        "audio_peak": 53.295195544962816,
+        "speech_rate": 52.8175242828874,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "You decide, man. You decide. I don't know. You tell me. Am I a nice guy? Sometimes. Like if I'm walking down the street, I'm having a nice day, and you say yo, and I'm like yo, that's nice. But then sometimes I'm like, hey, I don't want to …"
+    },
+    {
+      "rank": 5,
+      "output": "clip_04.mp4",
+      "start_s": 391.54,
+      "end_s": 439.36,
+      "duration_s": 47.82,
+      "score": 72.98,
+      "judged_by_llm": false,
+      "prefilter_score": 72.98,
+      "sub_scores": {
+        "audio_peak": 55.8628844685963
+      },
+      "signals": {
+        "audio_peak": 55.8628844685963,
+        "speech_rate": 42.121114974104444,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "Oh, I think this is a reference to the kiss, the Golden Globes kiss. It was a really fun moment. I said to him, if you win, kiss me instead of Blake, your wife, because Blake was on the other side, and he was like, amazing. Let's do it. And…"
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 296.64,
+      "end_s": 343.88,
+      "duration_s": 47.24,
+      "score": 88.27,
+      "judged_by_llm": true,
+      "prefilter_score": 73.95,
+      "sub_scores": {
+        "hook_score": 95.0,
+        "coherence_score": 85.0,
+        "trend_score": 88.0,
+        "emotional_peak": 80.0,
+        "payoff": 90.0,
+        "audio_peak": 67.30059059692597
+      },
+      "signals": {
+        "audio_peak": 67.30059059692597,
+        "speech_rate": 26.964539496506703,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'hook è assurdo e viscerale ('What is Andrew Garfield?'), catturando immediatamente l'attenzione con umorismo nichilista; difetto principale: la transizione finale verso la promozione del film 'Never Let Me Go' rischia di rompere la magia comica e trasformare la clip in contenuto promozionale, riducendo la percezione di autenticità virale.",
+      "refined_from": null,
+      "text": "What is Andrew Garfield? What is he? What is Andrew Garfield's phone number? Wait, I want to follow that bad grammar. If I put an apostrophe S there, what is Andrew Garfield's phone number? Andrew Garfield organ movie! It sounds like the ti…"
+    },
+    {
+      "rank": 2,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 298.52,
+      "duration_s": 37.32,
+      "score": 87.05,
+      "judged_by_llm": true,
+      "prefilter_score": 82.65,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 95.0,
+        "trend_score": 88.0,
+        "emotional_peak": 80.0,
+        "payoff": 90.0,
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 78.14987416840191,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'autoironia sull'ansia esistenziale e il riferimento a Garfield creano un'identità forte e condivisibile; difetto principale: la clip è un monologo introspettivo che, pur essendo divertente, manca di un 'hook' visivo o di una provocazione immediata che fermi lo scroll nel primo secondo critico, rischiando di essere scartata da chi cerca stimoli più veloci.",
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 3,
+      "output": null,
+      "start_s": 274.54,
+      "end_s": 311.52,
+      "duration_s": 36.98,
+      "score": 65.64,
+      "judged_by_llm": true,
+      "prefilter_score": 75.79,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 40.0,
+        "trend_score": 65.0,
+        "emotional_peak": 70.0,
+        "payoff": 60.0,
+        "audio_peak": 67.82543292286482
+      },
+      "signals": {
+        "audio_peak": 67.82543292286482,
+        "speech_rate": 35.275812857527654,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia auto-ironica sull'ossessione per Andrew Garfield è divertente e cattura l'attenzione; difetto principale: la mancanza di contesto rende la clip incomprensibile per chi non conosce l'argomento, penalizzando la coerenza e la viralità di massa.",
+      "refined_from": null,
+      "text": "And I'm like, yeah, it is cute. Why, Andrew Garfield? Don't ask me that, because I will talk for hours, and I will fall into an existential funk, and I will find my way through it, and I will realize the meaning of life, but I won't be able…"
+    },
+    {
+      "rank": 4,
+      "output": null,
+      "start_s": 232.83,
+      "end_s": 307.96,
+      "duration_s": 75.13,
+      "score": 61.24,
+      "judged_by_llm": true,
+      "prefilter_score": 75.86,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 60.0,
+        "trend_score": 55.0,
+        "emotional_peak": 70.0,
+        "payoff": 40.0,
+        "audio_peak": 59.739250247745865
+      },
+      "signals": {
+        "audio_peak": 59.739250247745865,
+        "speech_rate": 49.97953034124119,
+        "emphasis": 100.0,
+        "duration_fit": 99.82666666666671
+      },
+      "reason": "Punto di forza: l'hook iniziale mescola aneddoti personali e una domanda assurda che cattura l'attenzione; difetto principale: la clip si dissolve in un monologo esistenziale senza una chiusura netta o un payoff chiaro, rischiando di perdere l'attenzione verso la fine.",
+      "refined_from": null,
+      "text": "My big claim to skateboarding fame, for anyone who knows about that famous skate spot in the South Bank of London, there's a set of seven steps, and I once kickflipped that set of seven when I was 15 years old. And then I broke my wrist dro…"
+    },
+    {
+      "rank": 5,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 336.88,
+      "duration_s": 75.68,
+      "score": 55.69,
+      "judged_by_llm": true,
+      "prefilter_score": 76.65,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 40.0,
+        "trend_score": 55.0,
+        "emotional_peak": 75.0,
+        "payoff": 50.0,
+        "audio_peak": 63.79514509376916
+      },
+      "signals": {
+        "audio_peak": 63.79514509376916,
+        "speech_rate": 47.7195250579765,
+        "emphasis": 100.0,
+        "duration_fit": 99.09333333333332
+      },
+      "reason": "Punto di forza: l'autoironia esistenziale e l'assurdità della frase 'Andrew Garfield organ movie' creano un momento di intrattenimento genuino e memorabile. Difetto principale: la clip inizia con un contesto debole ('having that as a reference') e si perde in tangenti confuse, senza una chiusura netta o un messaggio chiaro che giustifichi la visione fino alla fine per chi non conosce il contesto originale.",
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 6,
+      "output": null,
+      "start_s": 23.71,
+      "end_s": 58.39,
+      "duration_s": 34.68,
+      "score": 55.41,
+      "judged_by_llm": true,
+      "prefilter_score": 74.44,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 40.0,
+        "trend_score": 55.0,
+        "emotional_peak": 60.0,
+        "payoff": 30.0,
+        "audio_peak": 53.295195544962816
+      },
+      "signals": {
+        "audio_peak": 53.295195544962816,
+        "speech_rate": 56.23534746886571,
+        "emphasis": 100.0,
+        "duration_fit": 98.17142857142856
+      },
+      "reason": "Punto di forza: l'hook iniziale è un ottimo gancio psicologico che invita all'interazione; difetto principale: la mancanza di un payoff chiaro e la coerenza frammentata (salti tra temi non collegati) rendono il segmento confuso e poco soddisfacente se visto da soli.",
+      "refined_from": null,
+      "text": "You decide. I don't know. You tell me. Am I a nice guy? Sometimes. Like if I'm walking down the street, I'm having a nice day, and you say yo, and I'm like yo, that's nice. But then sometimes I'm like, hey, I don't want to say yo. I'm tired…"
+    },
+    {
+      "rank": 7,
+      "output": null,
+      "start_s": 23.71,
+      "end_s": 93.15,
+      "duration_s": 69.44,
+      "score": 36.03,
+      "judged_by_llm": true,
+      "prefilter_score": 69.93,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "trend_score": 25.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 55.680537702938835
+      },
+      "signals": {
+        "audio_peak": 55.680537702938835,
+        "speech_rate": 27.188064617633323,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia finale sulla sua prima pellicola è divertente; difetto principale: la clip è un 'mishmash' di domande casuali senza un filo conduttore narrativo o un hook forte che giustifichi la lunghezza, risultando frammentata e poco coerente per un formato verticale.",
+      "refined_from": null,
+      "text": "You decide. I don't know. You tell me. Am I a nice guy? Sometimes. Like if I'm walking down the street, I'm having a nice day, and you say yo, and I'm like yo, that's nice. But then sometimes I'm like, hey, I don't want to say yo. I'm tired…"
+    },
+    {
+      "rank": 8,
+      "output": null,
+      "start_s": 55.55,
+      "end_s": 127.05,
+      "duration_s": 71.5,
+      "score": 33.84,
+      "judged_by_llm": true,
+      "prefilter_score": 70.67,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 85.0,
+        "trend_score": 25.0,
+        "emotional_peak": 60.0,
+        "payoff": 20.0,
+        "audio_peak": 56.761540693402736
+      },
+      "signals": {
+        "audio_peak": 56.761540693402736,
+        "speech_rate": 31.117772095745643,
+        "emphasis": 97.9020979020979,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: la narrazione dell'ordine di chiamata nel primo film crea un'immagine potente e inaspettata; difetto principale: l'hook iniziale è debole e la clip si interrompe bruscamente senza chiudere la promessa emotiva o narrativa, lasciando lo spettatore a metà.",
+      "refined_from": null,
+      "text": "Is Andrew Garfield alive? What do you think? What do you see? What do you feel? What is Andrew Garfield's accent? This one. It's an English one. I was born in Los Angeles, but I was raised in England. South of England, specifically. Banstea…"
+    },
+    {
+      "rank": 9,
+      "output": null,
+      "start_s": 373.44,
+      "end_s": 448.54,
+      "duration_s": 75.1,
+      "score": 33.28,
+      "judged_by_llm": true,
+      "prefilter_score": 74.27,
+      "sub_scores": {
+        "hook_score": 20.0,
+        "coherence_score": 40.0,
+        "trend_score": 35.0,
+        "emotional_peak": 60.0,
+        "payoff": 30.0,
+        "audio_peak": 55.542899438629775
+      },
+      "signals": {
+        "audio_peak": 55.542899438629775,
+        "speech_rate": 49.32375041794486,
+        "emphasis": 100.0,
+        "duration_fit": 99.86666666666663
+      },
+      "reason": "Il punto di forza è l'aneddoto genuino e divertente sul bacio ai Golden Globes, ma il difetto principale è la struttura frammentata che salta da un ricordo emotivo a domande random e battute su John Garfield, rendendo il clip confuso e privo di una chiusura narrativa soddisfacente.",
+      "refined_from": null,
+      "text": "And it was like, I'm going to remember this moment. I'm talking about it now. I'm going to remember this moment forever, because you're someone who I so admire as an artist, and the fact that I grew up listening to your music, and now you'r…"
+    },
+    {
+      "rank": 10,
+      "output": null,
+      "start_s": 445.2,
+      "end_s": 493.2,
+      "duration_s": 48.0,
+      "score": 21.03,
+      "judged_by_llm": true,
+      "prefilter_score": 78.96,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 40.0,
+        "trend_score": 10.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 55.542899438629775
+      },
+      "signals": {
+        "audio_peak": 55.542899438629775,
+        "speech_rate": 72.60916850220265,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia autoironica sulla scelta dei ruoli ('picky son of a gun') crea un momento di connessione umana. Difetto principale: l'assenza di un hook iniziale forte e la struttura frammentata (domande casuali) impediscono di trattenere l'attenzione o di fornire una chiusura soddisfacente, risultando in un contenuto generico da talk show.",
+      "refined_from": null,
+      "text": "John Garfield? No, who was the president? James Garfield. John Garfield was a great actor. James Garfield. I was never president. What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryor Walter in the masterp…"
+    },
+    {
+      "rank": 11,
+      "output": null,
+      "start_s": 403.86,
+      "end_s": 439.36,
+      "duration_s": 35.5,
+      "score": 17.54,
+      "judged_by_llm": true,
+      "prefilter_score": 72.61,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 30.0,
+        "payoff": 10.0,
+        "audio_peak": 55.8628844685963
+      },
+      "signals": {
+        "audio_peak": 55.8628844685963,
+        "speech_rate": 40.28739839920581,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento è un flusso caotico di aneddoti personali e domande random su Andrew Garfield senza un filo conduttore, un hook forte o una chiusura soddisfacente, risultando incoerente e privo di tensione narrativa.",
+      "refined_from": null,
+      "text": "Let's do it. And then he was like, what if, even if I don't win? I'm like, yeah, let's just kiss. So yeah, that was fun. It was nice to do it. I liked it. Yes, he did get lost in my eyes. I felt it. And then I realized that what we had done…"
+    },
+    {
+      "rank": 12,
+      "output": null,
+      "start_s": 432.86,
+      "end_s": 474.44,
+      "duration_s": 41.58,
+      "score": 16.1,
+      "judged_by_llm": true,
+      "prefilter_score": 75.26,
+      "sub_scores": {
+        "hook_score": 10.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 30.0,
+        "payoff": 10.0,
+        "audio_peak": 51.9384896355407
+      },
+      "signals": {
+        "audio_peak": 51.9384896355407,
+        "speech_rate": 60.430389483252966,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia auto-ironica di Garfield sul suo ruolo in Doctor Who ha un potenziale virale immediato se isolato. Difetto principale: il segmento è un collage di domande e risposte sconnesse che non formano una narrazione coerente né chiudono nessuna curiosità, risultando confuso per chi non conosce il contesto originale.",
+      "refined_from": null,
+      "text": "No, I'm just kidding. How did Andrew Garfield became famous? I don't believe I am famous. How old was Andrew Garfield in Doctor Who? Young, a little whippersnapper. 22, 23. How long was Andrew Garfield president? It says John Garfield. John…"
+    },
+    {
+      "rank": 13,
+      "output": null,
+      "start_s": 244.49,
+      "end_s": 277.96,
+      "duration_s": 33.47,
+      "score": 15.58,
+      "judged_by_llm": true,
+      "prefilter_score": 70.71,
+      "sub_scores": {
+        "hook_score": 10.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 15.0,
+        "payoff": 10.0,
+        "audio_peak": 56.603535853720686
+      },
+      "signals": {
+        "audio_peak": 56.603535853720686,
+        "speech_rate": 50.77544622115422,
+        "emphasis": 89.63250672243807,
+        "duration_fit": 91.2571428571427
+      },
+      "reason": "Punto di forza: nessuno. Difetto principale: inizia in medias res con un dettaglio irrilevante e manca completamente di un contesto o una struttura narrativa che giustifichi la clip come contenuto autonomo, risultando in un flusso di coscienza confuso e privo di aggancio virale.",
+      "refined_from": null,
+      "text": "And then I broke my wrist dropping him for the first time on a vert ramp. Does Andrew Garfield like lasagna? I get the reference, and I don't appreciate it. No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna,…"
+    },
+    {
+      "rank": 14,
+      "output": null,
+      "start_s": 176.59,
+      "end_s": 222.55,
+      "duration_s": 45.96,
+      "score": 13.74,
+      "judged_by_llm": true,
+      "prefilter_score": 71.05,
+      "sub_scores": {
+        "hook_score": 10.0,
+        "coherence_score": 15.0,
+        "trend_score": 12.0,
+        "emotional_peak": 20.0,
+        "payoff": 10.0,
+        "audio_peak": 47.75630455687114
+      },
+      "signals": {
+        "audio_peak": 47.75630455687114,
+        "speech_rate": 46.67507275048588,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: la rivelazione che Andrew Garfield non ha social media per sensibilità è un dettaglio interessante ma isolato; difetto principale: la mancanza di un hook iniziale forte e la struttura frammentata di interviste casuali rendono il segmento privo di tensione narrativa e contesto, risultando noioso e confuso per chi non conosce l'attore o il film.",
+      "refined_from": null,
+      "text": "I think they've just done an incredible, incredible job with it. Does Andrew Garfield? Does Andrew Garfield sing in Tick, Tick, Boom? So Andrew Garfield does sing in Tick, Tick, Boom. Yes. Thank you. I worked very, very closely with an amaz…"
+    },
+    {
+      "rank": 15,
+      "output": null,
+      "start_s": 404.66,
+      "end_s": 489.34,
+      "duration_s": 84.68,
+      "score": 12.28,
+      "judged_by_llm": true,
+      "prefilter_score": 70.88,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 10.0,
+        "trend_score": 5.0,
+        "emotional_peak": 20.0,
+        "payoff": 10.0,
+        "audio_peak": 50.513164507362184
+      },
+      "signals": {
+        "audio_peak": 50.513164507362184,
+        "speech_rate": 57.129660457925134,
+        "emphasis": 100.0,
+        "duration_fit": 87.0933333333334
+      },
+      "reason": "Il segmento è una sequenza caotica di risposte a domande (FAQ style) senza un filo conduttore narrativo o un hook iniziale che giustifichi l'interesse, risultando incoerente e privo di un payoff emotivo o informativo per chi non conosce il contesto originale dell'intervista.",
+      "refined_from": null,
+      "text": "And then he was like, what if, even if I don't win? I'm like, yeah, let's just kiss. So yeah, that was fun. It was nice to do it. I liked it. Yes, he did get lost in my eyes. I felt it. And then I realized that what we had done was a mistak…"
+    },
+    {
+      "rank": 16,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 299.24,
+      "duration_s": 38.04,
+      "score": 82.62,
+      "judged_by_llm": false,
+      "prefilter_score": 82.62,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 78.02309880163224,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 17,
+      "output": null,
+      "start_s": 256.16,
+      "end_s": 299.24,
+      "duration_s": 43.08,
+      "score": 81.93,
+      "judged_by_llm": false,
+      "prefilter_score": 81.93,
+      "sub_scores": {
+        "audio_peak": 62.83447041999102
+      },
+      "signals": {
+        "audio_peak": 62.83447041999102,
+        "speech_rate": 74.67547314902308,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or somet…"
+    },
+    {
+      "rank": 18,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 299.24,
+      "duration_s": 44.22,
+      "score": 81.72,
+      "judged_by_llm": false,
+      "prefilter_score": 81.72,
+      "sub_scores": {
+        "audio_peak": 62.83447041999102
+      },
+      "signals": {
+        "audio_peak": 62.83447041999102,
+        "speech_rate": 73.65023102349681,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 19,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 301.86,
+      "duration_s": 40.66,
+      "score": 81.19,
+      "judged_by_llm": false,
+      "prefilter_score": 81.19,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 70.88267160139621,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 20,
+      "output": null,
+      "start_s": 256.16,
+      "end_s": 298.52,
+      "duration_s": 42.36,
+      "score": 80.82,
+      "judged_by_llm": false,
+      "prefilter_score": 80.82,
+      "sub_scores": {
+        "audio_peak": 62.83447041999102
+      },
+      "signals": {
+        "audio_peak": 62.83447041999102,
+        "speech_rate": 74.73026460837069,
+        "emphasis": 94.42870632672343,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or somet…"
+    },
+    {
+      "rank": 21,
+      "output": null,
+      "start_s": 256.16,
+      "end_s": 301.86,
+      "duration_s": 45.7,
+      "score": 80.72,
+      "judged_by_llm": false,
+      "prefilter_score": 80.72,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 68.51444490500201,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or somet…"
+    },
+    {
+      "rank": 22,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 301.86,
+      "duration_s": 46.84,
+      "score": 80.56,
+      "judged_by_llm": false,
+      "prefilter_score": 80.56,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 67.6964979666462,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 23,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 307.96,
+      "duration_s": 46.76,
+      "score": 80.46,
+      "judged_by_llm": false,
+      "prefilter_score": 80.46,
+      "sub_scores": {
+        "audio_peak": 63.77820782419117
+      },
+      "signals": {
+        "audio_peak": 63.77820782419117,
+        "speech_rate": 65.71015929123503,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 24,
+      "output": null,
+      "start_s": 261.2,
+      "end_s": 304.96,
+      "duration_s": 43.76,
+      "score": 80.26,
+      "judged_by_llm": false,
+      "prefilter_score": 80.26,
+      "sub_scores": {
+        "audio_peak": 63.77820782419117
+      },
+      "signals": {
+        "audio_peak": 63.77820782419117,
+        "speech_rate": 64.68183483800307,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or something, and I have an accent that's British, and when I'm in America, a lot of the time people are…"
+    },
+    {
+      "rank": 25,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 298.52,
+      "duration_s": 43.5,
+      "score": 80.12,
+      "judged_by_llm": false,
+      "prefilter_score": 80.12,
+      "sub_scores": {
+        "audio_peak": 62.83447041999102
+      },
+      "signals": {
+        "audio_peak": 62.83447041999102,
+        "speech_rate": 73.6866170439011,
+        "emphasis": 91.95402298850581,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 26,
+      "output": null,
+      "start_s": 256.16,
+      "end_s": 304.96,
+      "duration_s": 48.8,
+      "score": 79.94,
+      "judged_by_llm": false,
+      "prefilter_score": 79.94,
+      "sub_scores": {
+        "audio_peak": 63.77820782419117
+      },
+      "signals": {
+        "audio_peak": 63.77820782419117,
+        "speech_rate": 63.1044630605909,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or somet…"
+    },
+    {
+      "rank": 27,
+      "output": null,
+      "start_s": 256.16,
+      "end_s": 307.96,
+      "duration_s": 51.8,
+      "score": 79.84,
+      "judged_by_llm": false,
+      "prefilter_score": 79.84,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 64.12408790162112,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for a restaurant or somet…"
+    },
+    {
+      "rank": 28,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 307.96,
+      "duration_s": 52.94,
+      "score": 79.72,
+      "judged_by_llm": false,
+      "prefilter_score": 79.72,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 63.49492984327707,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 29,
+      "output": null,
+      "start_s": 255.02,
+      "end_s": 304.96,
+      "duration_s": 49.94,
+      "score": 79.51,
+      "judged_by_llm": false,
+      "prefilter_score": 79.51,
+      "sub_scores": {
+        "audio_peak": 62.90927503761314
+      },
+      "signals": {
+        "audio_peak": 62.90927503761314,
+        "speech_rate": 62.46078554176919,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "No, I love Garfield. I used to love reading Garfield comics, and I do love lasagna, but it's not related to the cat. But, you know, having that as a reference is good, because sometimes when people ask what my name is for a reservation for …"
+    },
+    {
+      "rank": 30,
+      "output": "clip_01.mp4",
+      "start_s": 444.1,
+      "end_s": 493.2,
+      "duration_s": 49.1,
+      "score": 78.66,
+      "judged_by_llm": false,
+      "prefilter_score": 78.66,
+      "sub_scores": {
+        "audio_peak": 55.08183795977711
+      },
+      "signals": {
+        "audio_peak": 55.08183795977711,
+        "speech_rate": 71.92329777402962,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "refined_from": null,
+      "text": "It says John Garfield. John Garfield? No, who was the president? James Garfield. John Garfield was a great actor. James Garfield. I was never president. What did Andrew Garfield win a Tony for? Angels in America. I played the character Pryo…"
+    }
+  ]
+}

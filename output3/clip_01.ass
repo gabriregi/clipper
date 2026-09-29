@@ -11,19 +11,39 @@ Style: Default,Montserrat ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:01.56,Default,,0,0,0,,{\k66}What {\k14}if {\k46}instead {\k30}of
-Dialogue: 0,0:00:01.56,0:00:02.94,Default,,0,0,0,,{\k68}{\1c&H00D7FF&}fighting{\r} {\k22}our {\k32}brains {\k16}or
-Dialogue: 0,0:00:02.94,0:00:04.16,Default,,0,0,0,,{\k18}trying {\k14}to {\k48}force {\k42}{\1c&H00D7FF&}ourselves{\r}
-Dialogue: 0,0:00:04.16,0:00:05.48,Default,,0,0,0,,{\k18}to {\k16}pay {\k38}{\1c&H00D7FF&}attention,{\r} {\k60}we
-Dialogue: 0,0:00:05.48,0:00:06.72,Default,,0,0,0,,{\k30}instead {\k50}tapped {\k22}into {\k22}this
-Dialogue: 0,0:00:06.72,0:00:07.78,Default,,0,0,0,,{\k32}natural {\k30}reward {\k20}-based {\k24}{\1c&H00D7FF&}learning{\r}
-Dialogue: 0,0:00:07.78,0:00:09.94,Default,,0,0,0,,{\k56}process, {\k48}but {\k24}added {\k20}a
-Dialogue: 0,0:00:09.94,0:00:11.84,Default,,0,0,0,,{\k42}twist? {\k48}What {\k14}if {\k30}instead
-Dialogue: 0,0:00:11.84,0:00:12.54,Default,,0,0,0,,{\k16}we {\k16}just {\k14}got {\k24}really
-Dialogue: 0,0:00:12.54,0:00:13.52,Default,,0,0,0,,{\k40}curious {\k24}about {\k18}what {\k16}was
-Dialogue: 0,0:00:13.52,0:00:14.66,Default,,0,0,0,,{\k32}{\1c&H00D7FF&}happening{\r} {\k24}in {\k10}our {\k48}{\1c&H00D7FF&}momentary{\r}
-Dialogue: 0,0:00:14.66,0:00:15.80,Default,,0,0,0,,{\k50}{\1c&H00D7FF&}experience?{\r} {\k20}I'll {\k10}give {\k10}you
-Dialogue: 0,0:00:15.80,0:00:17.66,Default,,0,0,0,,{\k14}an {\k42}example. {\k48}In {\k14}my
-Dialogue: 0,0:00:17.66,0:00:18.52,Default,,0,0,0,,{\k24}lab, {\k6}we {\k28}studied {\k22}whether
-Dialogue: 0,0:00:18.52,0:00:19.70,Default,,0,0,0,,{\k44}{\1c&H00D7FF&}mindfulness{\r} {\k36}{\1c&H00D7FF&}training{\r} {\k20}could {\k18}help
-Dialogue: 0,0:00:19.70,0:00:20.66,Default,,0,0,0,,{\k26}people {\k24}quit {\k46}smoking.
+Dialogue: 0,0:00:00.00,0:00:01.10,Default,,0,0,0,,{\k24}What {\k10}does {\k48}{\1c&H00D7FF&}curiosity{\r} {\k28}feel
+Dialogue: 0,0:00:01.10,0:00:02.48,Default,,0,0,0,,{\k26}like? {\k42}It {\k22}feels {\k28}good.
+Dialogue: 0,0:00:03.76,0:00:04.94,Default,,0,0,0,,{\k52}And {\k16}what {\k34}happens {\k16}when
+Dialogue: 0,0:00:04.94,0:00:06.62,Default,,0,0,0,,{\k12}we {\k14}get {\k42}curious? {\k52}We
+Dialogue: 0,0:00:06.62,0:00:07.52,Default,,0,0,0,,{\k22}start {\k18}to {\k32}notice {\k18}that
+Dialogue: 0,0:00:07.52,0:00:08.54,Default,,0,0,0,,{\k42}{\1c&H00D7FF&}cravings{\r} {\k10}are {\k28}simply {\k22}made
+Dialogue: 0,0:00:08.54,0:00:09.64,Default,,0,0,0,,{\k10}up {\k12}of {\k26}body {\k62}{\1c&H00D7FF&}sensations.{\r}
+Dialogue: 0,0:00:09.64,0:00:11.34,Default,,0,0,0,,{\k44}Oh, {\k22}there's {\k46}{\1c&H00D7FF&}tightness,{\r} {\k24}there's
+Dialogue: 0,0:00:11.34,0:00:14.02,Default,,0,0,0,,{\k44}tension, {\k32}there's {\k68}{\1c&H00D7FF&}restlessness,{\r} {\k50}and
+Dialogue: 0,0:00:14.02,0:00:15.04,Default,,0,0,0,,{\k14}that {\k20}these {\k28}body {\k40}{\1c&H00D7FF&}sensations{\r}
+Dialogue: 0,0:00:15.04,0:00:17.18,Default,,0,0,0,,{\k44}come {\k12}and {\k26}go. {\k64}These
+Dialogue: 0,0:00:17.18,0:00:18.36,Default,,0,0,0,,{\k16}are {\k40}bite {\k28}-sized {\k34}pieces
+Dialogue: 0,0:00:18.36,0:00:20.30,Default,,0,0,0,,{\k22}of {\k66}{\1c&H00D7FF&}experiences{\r} {\k92}that {\k14}we
+Dialogue: 0,0:00:20.30,0:00:21.38,Default,,0,0,0,,{\k18}can {\k44}manage {\k18}from {\k28}moment
+Dialogue: 0,0:00:21.38,0:00:22.52,Default,,0,0,0,,{\k14}to {\k34}moment {\k38}rather {\k28}than
+Dialogue: 0,0:00:22.52,0:00:23.92,Default,,0,0,0,,{\k28}getting {\k66}{\1c&H00D7FF&}clobbered{\r} {\k14}by {\k32}this
+Dialogue: 0,0:00:23.92,0:00:26.32,Default,,0,0,0,,{\k60}huge, {\k52}scary {\k48}craving {\k44}that
+Dialogue: 0,0:00:26.32,0:00:27.78,Default,,0,0,0,,{\k14}we {\k28}choke {\k28}on. {\k50}In
+Dialogue: 0,0:00:27.78,0:00:29.08,Default,,0,0,0,,{\k20}other {\k26}words, {\k46}when {\k12}we
+Dialogue: 0,0:00:29.08,0:00:30.70,Default,,0,0,0,,{\k16}get {\k42}curious, {\k30}we {\k44}step
+Dialogue: 0,0:00:30.70,0:00:31.62,Default,,0,0,0,,{\k24}out {\k16}of {\k14}our {\k38}old
+Dialogue: 0,0:00:31.62,0:00:33.74,Default,,0,0,0,,{\k98}fear {\k32}-based {\k42}{\1c&H00D7FF&}reactive{\r} {\k40}habit
+Dialogue: 0,0:00:33.74,0:00:35.56,Default,,0,0,0,,{\k48}{\1c&H00D7FF&}patterns{\r} {\k74}and {\k14}we {\k46}step
+Dialogue: 0,0:00:35.56,0:00:37.60,Default,,0,0,0,,{\k40}into {\k44}being. {\k58}We {\k34}become
+Dialogue: 0,0:00:37.60,0:00:40.16,Default,,0,0,0,,{\k44}this {\k66}inner {\k64}{\1c&H00D7FF&}scientist{\r} {\k82}where
+Dialogue: 0,0:00:40.16,0:00:41.42,Default,,0,0,0,,{\k20}we're {\k52}eagerly {\k30}{\1c&H00D7FF&}awaiting{\r} {\k24}that
+Dialogue: 0,0:00:41.42,0:00:43.46,Default,,0,0,0,,{\k30}next {\k26}data {\k34}point. {\k44}Now,
+Dialogue: 0,0:00:44.20,0:00:45.60,Default,,0,0,0,,{\k58}this {\k20}might {\k32}sound {\k30}too
+Dialogue: 0,0:00:45.60,0:00:47.06,Default,,0,0,0,,{\k48}{\1c&H00D7FF&}simplistic{\r} {\k24}to {\k26}affect {\k48}{\1c&H00D7FF&}behavior,{\r}
+Dialogue: 0,0:00:47.36,0:00:48.60,Default,,0,0,0,,{\k58}but {\k14}in {\k20}one {\k32}study,
+Dialogue: 0,0:00:48.72,0:00:49.38,Default,,0,0,0,,{\k2}we {\k20}found {\k14}that {\k30}{\1c&H00D7FF&}mindfulness{\r}
+Dialogue: 0,0:00:49.38,0:00:50.76,Default,,0,0,0,,{\k38}{\1c&H00D7FF&}training{\r} {\k30}was {\k46}twice {\k24}as
+Dialogue: 0,0:00:50.76,0:00:51.62,Default,,0,0,0,,{\k18}good {\k16}as {\k18}gold {\k34}{\1c&H00D7FF&}standard{\r}
+Dialogue: 0,0:00:51.62,0:00:52.70,Default,,0,0,0,,{\k40}therapy {\k16}at {\k22}helping {\k30}people
+Dialogue: 0,0:00:52.70,0:00:54.50,Default,,0,0,0,,{\k22}quit {\k42}smoking. {\k52}So {\k14}it
+Dialogue: 0,0:00:54.50,0:00:55.36,Default,,0,0,0,,{\k30}{\1c&H00D7FF&}actually{\r} {\k56}works.
