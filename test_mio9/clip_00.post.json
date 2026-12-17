@@ -1,0 +1,72 @@
+{
+  "clip": "clip_00.mp4",
+  "metadata": {
+    "hook_text": "Are Top 3D Prints Actually Useful?",
+    "titles": {
+      "youtube": "Testing Top 3D Prints: Useful or Waste of Plastic?",
+      "tiktok": "Are Top 3D Prints Actually Useful?",
+      "instagram": "Are Top 3D Prints Actually Useful?"
+    },
+    "captions": {
+      "youtube": "I tested the most downloaded home 3D prints on Maker World to see if they are actually useful or just a waste of plastic. Here is the verdict on their practicality versus hype.",
+      "tiktok": "Are the most downloaded 3D prints actually useful, or just waste of plastic? Let me know what you think in the comments.",
+      "instagram": "I tested the most downloaded home 3D prints on Maker World to see if they are actually useful or just a waste of plastic. The results might surprise you regarding their practicality."
+    },
+    "hashtags": {
+      "broad": [
+        "#3dprinting",
+        "#makerworld"
+      ],
+      "niche": [
+        "#3dprinttesting",
+        "#plasticwaste",
+        "#3dprinters"
+      ]
+    },
+    "claims": [
+      "The creator tested the most downloaded home 3D prints on Maker World.",
+      "The video evaluates whether these prints are useful or a waste of plastic.",
+      "The creator counts down from the least popular to the most downloaded print on Maker World."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Are top 3D prints useful?",
+      "Waste of plastic or useful?"
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "Testing Top 3D Prints: Useful or Waste of Plastic?",
+      "text": "I tested the most downloaded home 3D prints on Maker World to see if they are actually useful or just a waste of plastic. Here is the verdict on their practicality versus hype.\n\n#Shorts #3dprinttesting #plasticwaste #3dprinters #3dprinting",
+      "hashtags": [
+        "#Shorts",
+        "#3dprinttesting",
+        "#plasticwaste",
+        "#3dprinters",
+        "#3dprinting"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Are the most downloaded 3D prints actually useful, or just waste of plastic? Let me know what you think in the comments.\n\n#3dprinttesting #plasticwaste #3dprinters #3dprinting #makerworld",
+      "hashtags": [
+        "#3dprinttesting",
+        "#plasticwaste",
+        "#3dprinters",
+        "#3dprinting",
+        "#makerworld"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "I tested the most downloaded home 3D prints on Maker World to see if they are actually useful or just a waste of plastic. The results might surprise you regarding their practicality.\n\n#3dprinttesting #plasticwaste #3dprinters #3dprinting #makerworld",
+      "hashtags": [
+        "#3dprinttesting",
+        "#plasticwaste",
+        "#3dprinters",
+        "#3dprinting",
+        "#makerworld"
+      ]
+    }
+  }
+}

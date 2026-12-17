@@ -37,10 +37,12 @@ watermark:
   text: ""
 
 title:
-  # Titolo in alto nei primi secondi della clip (ADR 0017). Il testo lo propone l'LLM
+  # Titolo in alto nella clip (ADR 0017). Il testo lo propone l'LLM
   # (`hook_text` del giudizio); le clip senza giudizio non hanno titolo.
   enabled: true
-  duration_s: 5.0
+  # Secondi in cui resta a schermo; null = per tutta la clip (scelta del creator, 2026-09-30:
+  # chi arriva a metà clip deve capire subito di cosa si parla).
+  duration_s: null
   # outline = testo bianco con contorno nero (stile nativo di TikTok/Reels);
   # box = testo su riquadro opaco (colori da box_text_color/box_color).
   style: outline

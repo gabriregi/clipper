@@ -15,7 +15,14 @@ from pathlib import Path
 import structlog
 
 from clipper.contracts import ASRProvider, Candidate, LLMProvider, Transcript
-from clipper.llm.base import LLMUnavailableError
+from clipper.llm.base import LLMOutputError, LLMUnavailableError
+from clipper.metadata import (
+    MetadataConfig,
+    MetadataRejectedError,
+    compose,
+    generate_metadata,
+    write_post_files,
+)
 from clipper.processing.asr import ASRConfig, FasterWhisperProvider
 from clipper.processing.audio import extract_audio
 from clipper.processing.candidates import CandidateConfig, generate_candidates
@@ -37,6 +44,7 @@ from clipper.processing.scoring import (
     select_non_overlapping,
     write_report,
 )
+from clipper.processing.scoring.context import context_line, summarize_video
 
 AUDIO_FILENAME = "audio.wav"
 
@@ -78,6 +86,7 @@ def process_video(
     llm: LLMProvider | None = None,
     reframe_config: ReframeConfig | None = None,
     face_detector: FaceDetector | None = None,
+    metadata_config: MetadataConfig | None = None,
     max_clips: int = 3,
 ) -> list[Path]:
     """Produce fino a `max_clips` file MP4 in `out_dir`, dal migliore; restituisce i percorsi.
@@ -85,6 +94,8 @@ def process_video(
     Scrive anche `scores.json` con le clip scelte e il ranking. Se l'LLM non è
     raggiungibile si ripiega sul solo pre-filtro invece di fermarsi. Con `reframe_config`
     il crop si centra sul volto (ADR 0017); `face_detector` sostituisce YuNet nei test.
+    Con `metadata_config` e l'LLM attivo scrive accanto a ogni clip `<clip>.post.json` e
+    `<clip>.post.txt` con titolo, caption e hashtag per piattaforma (ADR 0019).
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     audio_path = extract_audio(
@@ -105,8 +116,9 @@ def process_video(
         return []
 
     loudness = loudness_per_window(audio_path, scoring_config.signals.audio)
+    video_context = _video_context(transcript, scoring_config, llm)
     ranked, llm_used = _rank(
-        candidates, transcript, scoring_config, candidate_config, loudness, llm
+        candidates, transcript, scoring_config, candidate_config, loudness, llm, video_context
     )
     chosen = select_non_overlapping(
         ranked,
@@ -115,6 +127,7 @@ def process_video(
         max_overlap_s=scoring_config.max_overlap_s,
         # Soglia e filtro hanno senso solo sugli score combinati con il giudizio dell'LLM.
         min_score=scoring_config.min_score if llm_used else None,
+        min_coherence=scoring_config.min_coherence if llm_used else None,
         judged_only=llm_used,
     )
 
@@ -147,6 +160,12 @@ def process_video(
         outputs.append(output_path)
         crops.append(center_x)
 
+    posts: list[Path | None] = [None] * len(chosen)
+    if llm is not None and llm_used and metadata_config is not None and metadata_config.enabled:
+        posts = _write_posts(
+            chosen, outputs, transcript, llm, metadata_config, out_dir, video_context
+        )
+
     write_report(
         out_dir / REPORT_NAME,
         ranked,
@@ -154,8 +173,48 @@ def process_video(
         llm_used=llm_used,
         top_n=scoring_config.report_top_n,
         crop_centers=crops,
+        post_files=posts,
+        video_context=video_context,
     )
     return outputs
+
+
+def _write_posts(
+    chosen: Sequence[RankedClip],
+    outputs: Sequence[Path],
+    transcript: Transcript,
+    llm: LLMProvider,
+    config: MetadataConfig,
+    out_dir: Path,
+    video_context: str = "",
+) -> list[Path | None]:
+    """Testi del post per ogni clip; una clip senza testi validi resta senza post."""
+    written: list[Path | None] = []
+    for item, output in zip(chosen, outputs, strict=True):
+        try:
+            meta = generate_metadata(
+                llm,
+                item.candidate.text,
+                item.title or "",
+                config,
+                transcript_language=transcript.language,
+                video_context=video_context,
+            )
+        except LLMUnavailableError as exc:
+            log.warning("metadata_llm_unavailable", stage="metadata", error=str(exc)[:200])
+            written.append(None)
+            break
+        except (LLMOutputError, MetadataRejectedError) as exc:
+            log.warning(
+                "metadata_rejected",
+                stage="metadata",
+                clip_id=item.clip.clip_id,
+                error=str(exc)[:200],
+            )
+            written.append(None)
+            continue
+        written.append(write_post_files(out_dir, output, meta, compose(meta, config)))
+    return written + [None] * (len(chosen) - len(written))
 
 
 def _face_center(
@@ -175,6 +234,23 @@ def _face_center(
         return None
 
 
+def _video_context(transcript: Transcript, config: ScoringConfig, llm: LLMProvider | None) -> str:
+    """Riassunto del video intero per giudice, rifinitura e post (ADR 0023); "" se non c'è.
+
+    Se l'LLM non risponde o sbaglia formato si va avanti senza: lo scoring ha già il suo
+    ripiego sul pre-filtro."""
+    if llm is None or not config.llm_enabled or not config.context.enabled:
+        return ""
+    try:
+        summary = summarize_video(llm, transcript, config.context)
+    except (LLMUnavailableError, LLMOutputError) as exc:
+        log.warning("video_context_failed", stage="processing", error=str(exc)[:200])
+        return ""
+    line = context_line(summary)
+    log.info("video_context", stage="processing", context=line[:300])
+    return line
+
+
 def _rank(
     candidates: Sequence[Candidate],
     transcript: Transcript,
@@ -182,6 +258,7 @@ def _rank(
     candidate_config: CandidateConfig,
     loudness: Sequence[float],
     llm: LLMProvider | None,
+    video_context: str = "",
 ) -> tuple[list[RankedClip], bool]:
     """Scoring e rifinitura con l'LLM se c'è; se Ollama non risponde, solo pre-filtro.
 
@@ -190,7 +267,9 @@ def _rank(
     if llm is None or not config.llm_enabled:
         return score_candidates(candidates, transcript, config, loudness=loudness), False
     try:
-        ranked = score_candidates(candidates, transcript, config, loudness=loudness, llm=llm)
+        ranked = score_candidates(
+            candidates, transcript, config, loudness=loudness, llm=llm, video_context=video_context
+        )
     except LLMUnavailableError as exc:
         log.warning("scoring_llm_unavailable", stage="processing", error=str(exc)[:200])
         return score_candidates(candidates, transcript, config, loudness=loudness), False
@@ -203,6 +282,7 @@ def _rank(
             max_duration_s=candidate_config.max_duration_s,
             llm=llm,
             loudness=loudness,
+            video_context=video_context,
         )
     except LLMUnavailableError as exc:
         log.warning("refine_llm_unavailable", stage="processing", error=str(exc)[:200])

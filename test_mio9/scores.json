@@ -1,0 +1,840 @@
+{
+  "llm_used": true,
+  "video_context": "A creator testing the most downloaded home 3D prints to see if they are actually useful or just waste of plastic. The creator counts down the most popular home 3D prints on Maker World, assembling and testing each item from a portable suitcase chair to a mini bag clip. He evaluates their functionality, print time, and filament usage, giving each a score based on practicality versus hype. The video concludes with a warning about plastic waste and the importance of considering utility over download counts before printing",
+  "candidates": 911,
+  "selected": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 0.0,
+      "end_s": 31.72,
+      "duration_s": 31.72,
+      "score": 69.65,
+      "judged_by_llm": true,
+      "prefilter_score": 60.28,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 80.0,
+        "trend_score": 75.0,
+        "emotional_peak": 70.0,
+        "payoff": 40.0,
+        "audio_peak": 47.95302506605419
+      },
+      "signals": {
+        "audio_peak": 47.95302506605419,
+        "speech_rate": 60.962178499792685,
+        "emphasis": 31.525851197982348,
+        "duration_fit": 100.0
+      },
+      "reason": "Strong hook with a relatable pain point and clear premise, but it lacks a concrete payoff or twist, ending on a promise rather than a result.",
+      "title": "Are Top 3D Prints Actually Useful?",
+      "refined_from": [
+        9.62,
+        40.02
+      ],
+      "text": "3D printers might be the most powerful tool you can have in your home, but the thing about a tool that can make pretty much anything is it can also make a whole lot of nothing. I don't know how many more 3D printed dragons I need to see at …",
+      "crop_center_x": 0.5150802344083786,
+      "post": "clip_00.post.json"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 587.16,
+      "end_s": 613.82,
+      "duration_s": 26.66,
+      "score": 64.07,
+      "judged_by_llm": true,
+      "prefilter_score": 57.4,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 40.0,
+        "audio_peak": 46.42358470939435
+      },
+      "signals": {
+        "audio_peak": 46.42358470939435,
+        "speech_rate": 43.25060291918557,
+        "emphasis": 37.50937734433597,
+        "duration_fit": 100.0
+      },
+      "reason": "Strong hook by challenging the popularity of a mundane object, but lacks a clear payoff and relies on the viewer to infer the broader context of testing 3D prints.",
+      "title": "The #1 Most Printed 3D Item Is Useless",
+      "refined_from": null,
+      "text": "I'm here to tell you that it doesn't because the number one most printed item in the home category is a mini bag clip. Yes, this little guy right here was the most popular home 3D print. Coming in at over 100 ,000 downloads, this took 14 mi…",
+      "crop_center_x": 0.5246803224086761,
+      "post": null
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 0.0,
+      "end_s": 31.72,
+      "duration_s": 31.72,
+      "score": 69.65,
+      "judged_by_llm": true,
+      "prefilter_score": 60.28,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 80.0,
+        "trend_score": 75.0,
+        "emotional_peak": 70.0,
+        "payoff": 40.0,
+        "audio_peak": 47.95302506605419
+      },
+      "signals": {
+        "audio_peak": 47.95302506605419,
+        "speech_rate": 60.962178499792685,
+        "emphasis": 31.525851197982348,
+        "duration_fit": 100.0
+      },
+      "reason": "Strong hook with a relatable pain point and clear premise, but it lacks a concrete payoff or twist, ending on a promise rather than a result.",
+      "title": "Are Top 3D Prints Actually Useful?",
+      "refined_from": [
+        9.62,
+        40.02
+      ],
+      "text": "3D printers might be the most powerful tool you can have in your home, but the thing about a tool that can make pretty much anything is it can also make a whole lot of nothing. I don't know how many more 3D printed dragons I need to see at …"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 587.16,
+      "end_s": 613.82,
+      "duration_s": 26.66,
+      "score": 64.07,
+      "judged_by_llm": true,
+      "prefilter_score": 57.4,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 40.0,
+        "audio_peak": 46.42358470939435
+      },
+      "signals": {
+        "audio_peak": 46.42358470939435,
+        "speech_rate": 43.25060291918557,
+        "emphasis": 37.50937734433597,
+        "duration_fit": 100.0
+      },
+      "reason": "Strong hook by challenging the popularity of a mundane object, but lacks a clear payoff and relies on the viewer to infer the broader context of testing 3D prints.",
+      "title": "The #1 Most Printed 3D Item Is Useless",
+      "refined_from": null,
+      "text": "I'm here to tell you that it doesn't because the number one most printed item in the home category is a mini bag clip. Yes, this little guy right here was the most popular home 3D print. Coming in at over 100 ,000 downloads, this took 14 mi…"
+    },
+    {
+      "rank": 3,
+      "output": null,
+      "start_s": 401.11,
+      "end_s": 429.17,
+      "duration_s": 28.06,
+      "score": 48.48,
+      "judged_by_llm": true,
+      "prefilter_score": 56.45,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 40.0,
+        "trend_score": 55.0,
+        "emotional_peak": 70.0,
+        "payoff": 30.0,
+        "audio_peak": 44.5468358224477
+      },
+      "signals": {
+        "audio_peak": 44.5468358224477,
+        "speech_rate": 79.28823422483941,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: The 'microplastic' joke is a strong, shareable hook. Weakness: The segment starts mid-review of a previous item and ends on a cliffhanger without delivering the punchline or product reveal, making it feel incomplete and confusing without context.",
+      "title": "Stop eating microplastics with your fruit",
+      "refined_from": null,
+      "text": "I don't know if I'm supposed to be pulling the towel off or what. I also should have for sure mounted this more securely, but... But honestly, this does what it says it was going to do. I think the design is actually really pretty. I'm goin…"
+    },
+    {
+      "rank": 4,
+      "output": null,
+      "start_s": 321.8,
+      "end_s": 349.42,
+      "duration_s": 27.62,
+      "score": 42.33,
+      "judged_by_llm": true,
+      "prefilter_score": 58.32,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 40.0,
+        "trend_score": 35.0,
+        "emotional_peak": 50.0,
+        "payoff": 30.0,
+        "audio_peak": 41.60841781639889
+      },
+      "signals": {
+        "audio_peak": 41.60841781639889,
+        "speech_rate": 93.76250188317962,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: The creator's genuine enthusiasm ('super satisfying', '9 out of 10') provides emotional engagement. Weakness: The segment lacks context (viewer doesn't know what object is being tested) and ends abruptly mid-sentence, failing to provide a complete payoff or clear subject without the video title.",
+      "title": "This 3D printed toothpaste saver is insane",
+      "refined_from": null,
+      "text": "This is crazy. Okay, I think we're pretty much at max here. It fits the toothpaste perfectly, and it's super satisfying to use. You can see when I twisted it, it starts to push the toothpaste out, which I'm not going to do, but I would say …"
+    },
+    {
+      "rank": 5,
+      "output": null,
+      "start_s": 379.51,
+      "end_s": 414.25,
+      "duration_s": 34.74,
+      "score": 41.45,
+      "judged_by_llm": true,
+      "prefilter_score": 51.46,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 40.0,
+        "payoff": 60.0,
+        "audio_peak": 44.008002674296776
+      },
+      "signals": {
+        "audio_peak": 44.008002674296776,
+        "speech_rate": 26.49493070286264,
+        "emphasis": 28.7852619458837,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Honest, relatable review tone; Flaw: Lacks context about the object and starts mid-action, confusing viewers who haven't seen the intro.",
+      "title": "This 3D Printed Towel Holder Actually Works",
+      "refined_from": null,
+      "text": "Okay, I mounted this terribly, but theoretically this ball should hold the towel when we slide it up into it. Oh, yeah. Wow. How is it taking it out? So I think it looks great. For some reason, it does hold the towel well. Removing the towe…"
+    },
+    {
+      "rank": 6,
+      "output": null,
+      "start_s": 508.63,
+      "end_s": 538.91,
+      "duration_s": 30.28,
+      "score": 40.43,
+      "judged_by_llm": true,
+      "prefilter_score": 51.46,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "trend_score": 35.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 43.64565793551025
+      },
+      "signals": {
+        "audio_peak": 43.64565793551025,
+        "speech_rate": 55.90925966150402,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Introduces a specific, relatable product (Scrub Daddy holder) with concrete stats. Weakness: Starts with a disconnected reaction ('That might be a little harsh') and lacks a strong hook to stop the scroll immediately.",
+      "title": "Is this 3D printed sponge holder actually useful?",
+      "refined_from": null,
+      "text": "That might be a little harsh. I just don't know if I want to be rinsing my food off with a 3D printed object, but you guys can let me know if I'm overreacting. We are on to the next one, and we're staying here at the sink. Guys, let's face …"
+    },
+    {
+      "rank": 7,
+      "output": null,
+      "start_s": 659.17,
+      "end_s": 684.41,
+      "duration_s": 25.24,
+      "score": 36.57,
+      "judged_by_llm": true,
+      "prefilter_score": 61.95,
+      "sub_scores": {
+        "hook_score": 20.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 40.0,
+        "payoff": 60.0,
+        "audio_peak": 46.34695760949785
+      },
+      "signals": {
+        "audio_peak": 46.34695760949785,
+        "speech_rate": 64.01961305693521,
+        "emphasis": 39.61965134706813,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Delivers a clear, actionable takeaway about 3D printing utility. Weakness: Starts with a fragmented reference ('Some of them might') that lacks context, making it confusing for a new viewer.",
+      "title": "Stop Printing What's Popular",
+      "refined_from": null,
+      "text": "Some of them might. A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm usi…"
+    },
+    {
+      "rank": 8,
+      "output": null,
+      "start_s": 238.24,
+      "end_s": 266.7,
+      "duration_s": 28.46,
+      "score": 36.26,
+      "judged_by_llm": true,
+      "prefilter_score": 59.1,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 20.0,
+        "payoff": 40.0,
+        "audio_peak": 40.27508436196949
+      },
+      "signals": {
+        "audio_peak": 40.27508436196949,
+        "speech_rate": 100.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "The segment lacks a clear subject introduction and starts mid-instruction, making it confusing without context, while the critique about separate cables is a weak payoff that doesn't justify the clip.",
+      "title": "The MagSafe Puck Flaw Nobody Talks About",
+      "refined_from": null,
+      "text": "And when you put your phone in, you can push down on that to eject it. I did have to use double -sided tape to keep the puck in because otherwise the magnetic force from my phone's MagSafe would pull it out. But honestly, I think that's an …"
+    },
+    {
+      "rank": 9,
+      "output": null,
+      "start_s": 162.81,
+      "end_s": 193.89,
+      "duration_s": 31.08,
+      "score": 33.55,
+      "judged_by_llm": true,
+      "prefilter_score": 55.34,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 46.010072898718334
+      },
+      "signals": {
+        "audio_peak": 46.010072898718334,
+        "speech_rate": 71.19741865547252,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: The creator's genuine enthusiasm for the key holder provides a relatable emotional peak. Weakness: The segment starts mid-evaluation ('I don't know...') and lacks context for the previous item, making it feel like a disjointed fragment rather than a complete story.",
+      "title": "This 3D Print Is Actually Satisfying",
+      "refined_from": null,
+      "text": "I don't know, man. Maybe I'm being a little harsh. I do like the design. It's really cool. But in terms of the scale, I feel like I'm going to put this at a three. Next print. This next one is a car garage key holder with opening door. This…"
+    },
+    {
+      "rank": 10,
+      "output": null,
+      "start_s": 90.77,
+      "end_s": 117.77,
+      "duration_s": 27.0,
+      "score": 33.4,
+      "judged_by_llm": true,
+      "prefilter_score": 52.53,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 40.0,
+        "payoff": 20.0,
+        "audio_peak": 42.95163406362423
+      },
+      "signals": {
+        "audio_peak": 42.95163406362423,
+        "speech_rate": 62.50540641312456,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: The second item introduces a relatable problem with a clear visual solution. Weakness: The segment starts mid-evaluation ('And then finally') and lacks context for the first item, making the transition jarring and confusing for a new viewer.",
+      "title": "14 Hours to Print a Tablet Stand?",
+      "refined_from": null,
+      "text": "And then finally, let's see how easy it is to tear back down. That was so easy. Okay, honestly, we're starting out really strong. This is compact. It works like it's supposed to and I actually think the design is really great. So I'm gonna …"
+    },
+    {
+      "rank": 11,
+      "output": null,
+      "start_s": 198.92,
+      "end_s": 225.7,
+      "duration_s": 26.78,
+      "score": 28.06,
+      "judged_by_llm": true,
+      "prefilter_score": 54.02,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 25.0,
+        "emotional_peak": 20.0,
+        "payoff": 10.0,
+        "audio_peak": 46.158603467856096
+      },
+      "signals": {
+        "audio_peak": 46.158603467856096,
+        "speech_rate": 64.3333074366827,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Specific data (downloads, time) adds credibility; Weakness: Starts mid-review ('give this one a nine') with no context, making it incoherent as a standalone clip.",
+      "title": "The Most Downloaded 3D Print",
+      "refined_from": null,
+      "text": "I'm going to give this one a nine out of 10. Next print. Okay. This next one might look familiar to a lot of people. This is the iPhone standby dock designed by Scott Yuan and Overwork. The one I printed has been modified to fit an iPhone 1…"
+    },
+    {
+      "rank": 12,
+      "output": null,
+      "start_s": 212.86,
+      "end_s": 247.2,
+      "duration_s": 34.34,
+      "score": 28.06,
+      "judged_by_llm": true,
+      "prefilter_score": 54.78,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 25.0,
+        "emotional_peak": 20.0,
+        "payoff": 10.0,
+        "audio_peak": 46.158603467856096
+      },
+      "signals": {
+        "audio_peak": 46.158603467856096,
+        "speech_rate": 68.11587539527757,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Specific data (print time, filament) adds credibility. Weakness: Starts mid-explanation with no context, making it impossible to understand without the preceding video.",
+      "title": "This 3D Printed Charger Is A Trap",
+      "refined_from": null,
+      "text": "It took 5 .6 hours to print. Used roughly 229 grams of filament and it's been downloaded about 63 ,300 times and honestly probably way more than that given how many variations of this there are online. So if you're unfamiliar with this one,…"
+    },
+    {
+      "rank": 13,
+      "output": null,
+      "start_s": 638.31,
+      "end_s": 667.63,
+      "duration_s": 29.32,
+      "score": 20.39,
+      "judged_by_llm": true,
+      "prefilter_score": 54.59,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 10.0,
+        "payoff": 30.0,
+        "audio_peak": 42.81136178363536
+      },
+      "signals": {
+        "audio_peak": 42.81136178363536,
+        "speech_rate": 73.0226750414309,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Strength: Clear conclusion about utility vs hype; Flaw: Starts with 'Based on that' and 'final object', making it completely dependent on prior context and lacking a standalone hook.",
+      "title": "Stop Printing These Viral 3D Models",
+      "refined_from": null,
+      "text": "Based on that, for the final and most printed object, I'm going to go ahead and give it a 7 out of 10. They're incredibly useful and they're super easy to make, but I can't quite put them at the top of the daily driver category just because…"
+    },
+    {
+      "rank": 14,
+      "output": null,
+      "start_s": 491.89,
+      "end_s": 519.23,
+      "duration_s": 27.34,
+      "score": 19.43,
+      "judged_by_llm": true,
+      "prefilter_score": 60.28,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 15.0,
+        "emotional_peak": 30.0,
+        "payoff": 20.0,
+        "audio_peak": 43.64565793551025
+      },
+      "signals": {
+        "audio_peak": 43.64565793551025,
+        "speech_rate": 100.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "The segment starts with a mid-thought conclusion ('I'm going to put it right in the middle') and ends abruptly mid-sentence ('let's face it'), making it incoherent without context; it lacks a strong hook and feels like a generic transition rather than a standalone clip.",
+      "title": "Is 3D Printed Food Safe?",
+      "refined_from": null,
+      "text": "I think given the amount of time it took to print, mixed with the fact that you would probably have to put some sort of food safe coating on this for me to really feel confident using it, and paired with the fact that you can buy one of the…"
+    },
+    {
+      "rank": 15,
+      "output": null,
+      "start_s": 673.43,
+      "end_s": 698.79,
+      "duration_s": 25.36,
+      "score": 8.32,
+      "judged_by_llm": true,
+      "prefilter_score": 74.85,
+      "sub_scores": {
+        "hook_score": 5.0,
+        "coherence_score": 10.0,
+        "trend_score": 5.0,
+        "emotional_peak": 10.0,
+        "payoff": 5.0,
+        "audio_peak": 41.492364076784504
+      },
+      "signals": {
+        "audio_peak": 41.492364076784504,
+        "speech_rate": 97.79701823936642,
+        "emphasis": 78.8643533123028,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento è un tipico finale di video con ringraziamenti e call-to-action, privo di gancio, contesto o payoff, rendendolo inutilizzabile come clip indipendente.",
+      "title": "Stop Printing Useless 3D Models",
+      "refined_from": null,
+      "text": "The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think about this the next time you're deciding whether or not you want to print that dragon, okay? Jokes aside, …"
+    },
+    {
+      "rank": 16,
+      "output": null,
+      "start_s": 676.33,
+      "end_s": 702.07,
+      "duration_s": 25.74,
+      "score": 72.62,
+      "judged_by_llm": false,
+      "prefilter_score": 72.62,
+      "sub_scores": {
+        "audio_peak": 40.575843105995766
+      },
+      "signals": {
+        "audio_peak": 40.575843105995766,
+        "speech_rate": 89.41473980903503,
+        "emphasis": 77.70007770007767,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Filament costs money. Plastic waste is a real thing. I encourage you to think about this the next time you're deciding whether or not you want to print that dragon, okay? Jokes aside, thank you guys for watching this video. It's been really…"
+    },
+    {
+      "rank": 17,
+      "output": null,
+      "start_s": 673.43,
+      "end_s": 702.07,
+      "duration_s": 28.64,
+      "score": 70.52,
+      "judged_by_llm": false,
+      "prefilter_score": 70.52,
+      "sub_scores": {
+        "audio_peak": 40.575843105995766
+      },
+      "signals": {
+        "audio_peak": 40.575843105995766,
+        "speech_rate": 86.7813824003591,
+        "emphasis": 69.83240223463663,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think about this the next time you're deciding whether or not you want to print that dragon, okay? Jokes aside, …"
+    },
+    {
+      "rank": 18,
+      "output": null,
+      "start_s": 665.81,
+      "end_s": 698.79,
+      "duration_s": 32.98,
+      "score": 69.98,
+      "judged_by_llm": false,
+      "prefilter_score": 69.98,
+      "sub_scores": {
+        "audio_peak": 43.451966695008615
+      },
+      "signals": {
+        "audio_peak": 43.451966695008615,
+        "speech_rate": 88.23802609675977,
+        "emphasis": 60.64281382656153,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic…"
+    },
+    {
+      "rank": 19,
+      "output": null,
+      "start_s": 667.63,
+      "end_s": 698.79,
+      "duration_s": 31.16,
+      "score": 69.13,
+      "judged_by_llm": false,
+      "prefilter_score": 69.13,
+      "sub_scores": {
+        "audio_peak": 41.492364076784504
+      },
+      "signals": {
+        "audio_peak": 41.492364076784504,
+        "speech_rate": 83.8352118530902,
+        "emphasis": 64.18485237483961,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think abo…"
+    },
+    {
+      "rank": 20,
+      "output": null,
+      "start_s": 667.63,
+      "end_s": 702.07,
+      "duration_s": 34.44,
+      "score": 66.34,
+      "judged_by_llm": false,
+      "prefilter_score": 66.34,
+      "sub_scores": {
+        "audio_peak": 41.492364076784504
+      },
+      "signals": {
+        "audio_peak": 41.492364076784504,
+        "speech_rate": 76.00440217009994,
+        "emphasis": 58.07200929152139,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think abo…"
+    },
+    {
+      "rank": 21,
+      "output": null,
+      "start_s": 665.81,
+      "end_s": 695.55,
+      "duration_s": 29.74,
+      "score": 64.84,
+      "judged_by_llm": false,
+      "prefilter_score": 64.84,
+      "sub_scores": {
+        "audio_peak": 43.451966695008615
+      },
+      "signals": {
+        "audio_peak": 43.451966695008615,
+        "speech_rate": 89.53630570086158,
+        "emphasis": 33.624747814391384,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic…"
+    },
+    {
+      "rank": 22,
+      "output": null,
+      "start_s": 667.63,
+      "end_s": 695.55,
+      "duration_s": 27.92,
+      "score": 64.31,
+      "judged_by_llm": false,
+      "prefilter_score": 64.31,
+      "sub_scores": {
+        "audio_peak": 43.451966695008615
+      },
+      "signals": {
+        "audio_peak": 43.451966695008615,
+        "speech_rate": 84.70719313090171,
+        "emphasis": 35.816618911174835,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think abo…"
+    },
+    {
+      "rank": 23,
+      "output": null,
+      "start_s": 665.81,
+      "end_s": 693.13,
+      "duration_s": 27.32,
+      "score": 64.26,
+      "judged_by_llm": false,
+      "prefilter_score": 64.26,
+      "sub_scores": {
+        "audio_peak": 45.95278078590936
+      },
+      "signals": {
+        "audio_peak": 45.95278078590936,
+        "speech_rate": 79.30206378295478,
+        "emphasis": 36.603221083455274,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic…"
+    },
+    {
+      "rank": 24,
+      "output": null,
+      "start_s": 667.63,
+      "end_s": 693.13,
+      "duration_s": 25.5,
+      "score": 62.71,
+      "judged_by_llm": false,
+      "prefilter_score": 62.71,
+      "sub_scores": {
+        "audio_peak": 43.451966695008615
+      },
+      "signals": {
+        "audio_peak": 43.451966695008615,
+        "speech_rate": 73.2842150282932,
+        "emphasis": 39.21568627450981,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It was around 82 hours, some of which I'm using regularly now and others I've already forgotten about. The ranking on Maker World had nothing to do with that. Filament costs money. Plastic waste is a real thing. I encourage you to think abo…"
+    },
+    {
+      "rank": 25,
+      "output": null,
+      "start_s": 659.17,
+      "end_s": 693.13,
+      "duration_s": 33.96,
+      "score": 62.49,
+      "judged_by_llm": false,
+      "prefilter_score": 62.49,
+      "sub_scores": {
+        "audio_peak": 45.95278078590936
+      },
+      "signals": {
+        "audio_peak": 45.95278078590936,
+        "speech_rate": 77.60580449956893,
+        "emphasis": 29.446407538280297,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Some of them might. A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm usi…"
+    },
+    {
+      "rank": 26,
+      "output": null,
+      "start_s": 659.17,
+      "end_s": 689.03,
+      "duration_s": 29.86,
+      "score": 62.33,
+      "judged_by_llm": false,
+      "prefilter_score": 62.33,
+      "sub_scores": {
+        "audio_peak": 45.95278078590936
+      },
+      "signals": {
+        "audio_peak": 45.95278078590936,
+        "speech_rate": 72.75357709579819,
+        "emphasis": 33.4896182183523,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Some of them might. A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm usi…"
+    },
+    {
+      "rank": 27,
+      "output": null,
+      "start_s": 659.95,
+      "end_s": 693.13,
+      "duration_s": 33.18,
+      "score": 62.33,
+      "judged_by_llm": false,
+      "prefilter_score": 62.33,
+      "sub_scores": {
+        "audio_peak": 45.95278078590936
+      },
+      "signals": {
+        "audio_peak": 45.95278078590936,
+        "speech_rate": 76.0909934018637,
+        "emphasis": 30.138637733574487,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm using regularly now and…"
+    },
+    {
+      "rank": 28,
+      "output": null,
+      "start_s": 659.17,
+      "end_s": 686.23,
+      "duration_s": 27.06,
+      "score": 62.32,
+      "judged_by_llm": false,
+      "prefilter_score": 62.32,
+      "sub_scores": {
+        "audio_peak": 46.34695760949785
+      },
+      "signals": {
+        "audio_peak": 46.34695760949785,
+        "speech_rate": 68.5418123781599,
+        "emphasis": 36.95491500369541,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Some of them might. A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine objects. It was around 82 hours, some of which I'm usi…"
+    },
+    {
+      "rank": 29,
+      "output": null,
+      "start_s": 656.89,
+      "end_s": 689.03,
+      "duration_s": 32.14,
+      "score": 62.22,
+      "judged_by_llm": false,
+      "prefilter_score": 62.22,
+      "sub_scores": {
+        "audio_peak": 45.95278078590936
+      },
+      "signals": {
+        "audio_peak": 45.95278078590936,
+        "speech_rate": 74.56772593059738,
+        "emphasis": 31.113876789047932,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Most of these aren't really going to change your life. Some of them might. A big takeaway for me for this video is that download count shouldn't really be your metric for determining what to print. I totaled up the print time for these nine…"
+    },
+    {
+      "rank": 30,
+      "output": null,
+      "start_s": 9.62,
+      "end_s": 38.64,
+      "duration_s": 29.02,
+      "score": 62.14,
+      "judged_by_llm": false,
+      "prefilter_score": 62.14,
+      "sub_scores": {
+        "audio_peak": 47.95302506605419
+      },
+      "signals": {
+        "audio_peak": 47.95302506605419,
+        "speech_rate": 67.31326231851212,
+        "emphasis": 34.45899379738111,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I don't know how many more 3D printed dragons I need to see at a farmer's market before I absolutely lose my mind. So today I tracked down the most popular home 3D prints of all time and we are putting them to the test. Are they actually us…"
+    }
+  ]
+}

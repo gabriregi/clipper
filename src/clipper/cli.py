@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
 from clipper.doctor import format_report, run_checks
 from clipper.logs import configure_logging
-from clipper.settings import get_settings
+from clipper.settings import Settings, get_settings
 
 app = typer.Typer(help="Pipeline di clipping self-hosted.", no_args_is_help=True)
 db_app = typer.Typer(help="Migrazioni del database.", no_args_is_help=True)
@@ -26,6 +26,10 @@ acquisition_app = typer.Typer(help="Drop folder e download del raw footage.", no
 app.add_typer(acquisition_app, name="acquisition")
 review_app = typer.Typer(help="Bot Telegram di review.", no_args_is_help=True)
 app.add_typer(review_app, name="review")
+publish_app = typer.Typer(help="Coda di pubblicazione sui social (ADR 0024).", no_args_is_help=True)
+app.add_typer(publish_app, name="publish")
+auth_app = typer.Typer(help="Collegamento degli account social.", no_args_is_help=True)
+app.add_typer(auth_app, name="auth")
 
 
 @app.callback()
@@ -81,43 +85,329 @@ def process(
     """
     from clipper.contracts import LLMProvider
     from clipper.llm import OllamaProvider
-    from clipper.processing.asr import ASRConfig
-    from clipper.processing.candidates import CandidateConfig
-    from clipper.processing.captions import BrandConfig
-    from clipper.processing.pipeline import process_video, with_duration
-    from clipper.processing.reframe import ReframeConfig
-    from clipper.processing.render import RenderConfig
-    from clipper.processing.scoring import ScoringConfig
+    from clipper.processing.pipeline import process_video
 
     settings = get_settings()
     llm: LLMProvider | None = None if no_llm else OllamaProvider.from_config(settings)
-    try:
-        candidate_config, scoring_config = with_duration(
-            CandidateConfig.from_config(settings.config_dir),
-            ScoringConfig.from_config(settings.config_dir),
-            min_duration,
-            max_duration,
-        )
-    except ValueError as exc:
-        raise typer.BadParameter(str(exc)) from exc
-    outputs = process_video(
-        source,
-        out,
-        ffmpeg_bin=settings.ffmpeg_bin,
-        asr_config=ASRConfig.from_config(settings.config_dir),
-        candidate_config=candidate_config,
-        scoring_config=scoring_config,
-        brand=BrandConfig.from_config(settings.config_dir),
-        render_config=RenderConfig.from_config(settings.config_dir),
-        llm=llm,
-        reframe_config=None if no_reframe else ReframeConfig.from_config(settings.config_dir),
-        max_clips=max_clips,
-    )
+    kwargs = _pipeline_kwargs(settings, min_duration, max_duration, no_reframe=no_reframe)
+    outputs = process_video(source, out, llm=llm, max_clips=max_clips, **kwargs)
     if not outputs:
         typer.echo("nessun candidato entro i limiti di durata: nessuna clip prodotta")
         raise typer.Exit(code=1)
     for path in outputs:
         typer.echo(str(path))
+
+
+def _pipeline_kwargs(
+    settings: Settings,
+    min_duration: float | None,
+    max_duration: float | None,
+    *,
+    no_reframe: bool,
+) -> dict[str, Any]:
+    """Configurazione di `process_video` comune a `process` e `batch`."""
+    from clipper.metadata import MetadataConfig
+    from clipper.processing.asr import ASRConfig
+    from clipper.processing.candidates import CandidateConfig
+    from clipper.processing.captions import BrandConfig
+    from clipper.processing.pipeline import with_duration
+    from clipper.processing.reframe import ReframeConfig
+    from clipper.processing.render import RenderConfig
+    from clipper.processing.scoring import ScoringConfig
+
+    config_dir = settings.config_dir
+    try:
+        candidate_config, scoring_config = with_duration(
+            CandidateConfig.from_config(config_dir),
+            ScoringConfig.from_config(config_dir),
+            min_duration,
+            max_duration,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    return {
+        "ffmpeg_bin": settings.ffmpeg_bin,
+        "asr_config": ASRConfig.from_config(config_dir),
+        "candidate_config": candidate_config,
+        "scoring_config": scoring_config,
+        "brand": BrandConfig.from_config(config_dir),
+        "render_config": RenderConfig.from_config(config_dir),
+        "reframe_config": None if no_reframe else ReframeConfig.from_config(config_dir),
+        "metadata_config": MetadataConfig.from_config(config_dir),
+    }
+
+
+@app.command()
+def batch(
+    inbox: Annotated[Path, typer.Argument(help="Cartella con i video da trasformare in clip.")],
+    out: Annotated[
+        Path | None, typer.Option("--out", help="Cartella delle clip (default: config/batch.yaml).")
+    ] = None,
+    max_clips: Annotated[
+        int | None, typer.Option("--max-clips", help="Clip per video (default: config).")
+    ] = None,
+    min_duration: Annotated[
+        float | None, typer.Option("--min-duration", help="Durata minima delle clip in s.")
+    ] = None,
+    max_duration: Annotated[
+        float | None, typer.Option("--max-duration", help="Durata massima delle clip in s.")
+    ] = None,
+    no_reframe: Annotated[
+        bool, typer.Option("--no-reframe", help="Crop centrale, senza cercare il volto.")
+    ] = False,
+    list_only: Annotated[
+        bool, typer.Option("--list", help="Mostra lo stato dei video senza processare nulla.")
+    ] = False,
+    retry_failed: Annotated[
+        bool, typer.Option("--retry-failed", help="Riprova anche i video già abbandonati.")
+    ] = False,
+) -> None:
+    """Processa i video nuovi di una cartella, uno alla volta (ADR 0020).
+
+    Da lanciare ogni ora con l'Utilità di pianificazione
+    (`scripts/windows/install-batch-task.ps1`). Ogni video finisce in una sottocartella di
+    `--out` con clip, testi dei post e `scores.json`; `batch_state.json` ricorda cosa è già
+    fatto, così un video non si rifà mai due volte, anche se rinominato. Se un altro batch
+    è in corso esce subito.
+    """
+    import json
+    from dataclasses import replace
+
+    from clipper.acquisition import DropFolderConfig
+    from clipper.batch import BatchConfig, ProcessResult, describe, format_summary, run_batch
+    from clipper.llm import OllamaProvider
+    from clipper.processing.pipeline import process_video
+    from clipper.processing.scoring import REPORT_NAME
+
+    settings = get_settings()
+    config = BatchConfig.from_config(settings.config_dir)
+    config = replace(
+        config,
+        out_dir=out if out is not None else config.out_dir,
+        clips_per_video=max_clips if max_clips is not None else config.clips_per_video,
+        min_duration_s=min_duration if min_duration is not None else config.min_duration_s,
+        max_duration_s=max_duration if max_duration is not None else config.max_duration_s,
+    )
+    drop_config = DropFolderConfig.from_config(settings.config_dir)
+    if not inbox.is_dir():
+        raise typer.BadParameter(f"{inbox} non è una cartella")
+
+    if list_only:
+        rows = describe(inbox, config, drop_config)
+        for name, label in rows:
+            typer.echo(f"{name}: {label}")
+        typer.echo(f"{len(rows)} video in {inbox}")
+        return
+
+    llm = OllamaProvider.from_config(settings)
+    kwargs = _pipeline_kwargs(
+        settings, config.min_duration_s, config.max_duration_s, no_reframe=no_reframe
+    )
+
+    def process_one(source: Path, out_dir: Path) -> ProcessResult:
+        outputs = process_video(
+            source, out_dir, llm=llm, max_clips=config.clips_per_video, **kwargs
+        )
+        report = out_dir / REPORT_NAME
+        llm_used = bool(json.loads(report.read_text("utf-8"))["llm_used"]) if outputs else False
+        return ProcessResult(clips=len(outputs), llm_used=llm_used)
+
+    summary = run_batch(
+        inbox, config, drop_config, process_one, llm_ready=llm.is_ready, retry_failed=retry_failed
+    )
+    for line in format_summary(summary):
+        typer.echo(line)
+    if not summary.ok:
+        raise typer.Exit(code=1)
+
+
+ClipsOption = Annotated[
+    Path | None,
+    typer.Option("--clips", help="Cartella delle clip (default: out_dir di config/batch.yaml)."),
+]
+
+
+def _clips_root(clips: Path | None) -> Path:
+    from clipper.batch import BatchConfig
+
+    return (
+        clips if clips is not None else BatchConfig.from_config(get_settings().config_dir).out_dir
+    )
+
+
+def _kill_switch(root: Path) -> Any:
+    from clipper.publishing.flags import FLAGS_NAME, FileFlags
+    from clipper.queue.kill_switch import KillSwitch
+
+    return KillSwitch(FileFlags(root / FLAGS_NAME), get_settings().kill_switch)
+
+
+@publish_app.command("run")
+def publish_run(clips: ClipsOption = None) -> None:
+    """Mette in coda le clip nuove e pubblica quelle arrivate all'ora giusta.
+
+    Da lanciare ogni 15 minuti (`scripts/windows/install-publish-task.ps1`). Al più un post
+    per piattaforma a ogni giro. Con DRY_RUN=true (default) simula; con il kill switch
+    attivo (default) aggiorna solo la coda.
+    """
+    from datetime import UTC, datetime
+
+    from clipper.contracts import Platform, Publisher
+    from clipper.publishing import (
+        InstagramPublisher,
+        InstagramTokenStore,
+        PublishingConfig,
+        run_publishing,
+    )
+    from clipper.publishing.tokens import INSTAGRAM_TOKEN_NAME
+    from clipper.queue.guard import GuardedPublisher
+
+    settings = get_settings()
+    root = _clips_root(clips)
+    config = PublishingConfig.from_config(settings.config_dir)
+    kill_switch = _kill_switch(root)
+    tokens = InstagramTokenStore(settings.clipper_home / INSTAGRAM_TOKEN_NAME, config.instagram)
+    inner: dict[Platform, Publisher] = {
+        Platform.INSTAGRAM: InstagramPublisher(config.instagram, tokens),
+    }
+    publishers: dict[Platform, Publisher] = {
+        platform: GuardedPublisher(pub, kill_switch, force_dry_run=settings.dry_run)
+        for platform, pub in inner.items()
+    }
+    report = run_publishing(
+        root,
+        config,
+        publishers,
+        dry_run=settings.dry_run,
+        kill_switch_active=kill_switch.is_active(),
+        now=datetime.now(UTC),
+    )
+    mode = "prova (DRY_RUN)" if settings.dry_run else "reale"
+    typer.echo(f"modalità {mode}; {report.planned} post nuovi in coda")
+    if report.kill_switch:
+        typer.echo("kill switch attivo: nessun post (clipper publish kill-switch off per attivare)")
+    for item in report.published:
+        typer.echo(f"  pubblicato {item.platform.value:9} {item.clip}  {item.permalink or ''}")
+    for item in report.simulated:
+        typer.echo(f"  simulato   {item.platform.value:9} {item.clip}")
+    for item in report.rescheduled:
+        typer.echo(
+            f"  spostato   {item.platform.value:9} {item.clip} → {item.scheduled_at:%d/%m %H:%M}"
+        )
+    for item in report.failed:
+        typer.echo(f"  ERRORE     {item.platform.value:9} {item.clip}: {item.error}")
+    for item in report.to_verify:
+        typer.echo(f"  VERIFICA   {item.platform.value:9} {item.clip}: {item.error}")
+    if not report.ok:
+        raise typer.Exit(code=1)
+
+
+@publish_app.command("status")
+def publish_status(
+    clips: ClipsOption = None,
+    limit: Annotated[int, typer.Option("--limit", help="Prossimi post da mostrare.")] = 15,
+) -> None:
+    """I prossimi post in coda e quelli pubblicati, falliti o da verificare."""
+    from datetime import UTC, datetime
+
+    from clipper.publishing import ItemStatus, PublishingConfig, PublishQueue
+    from clipper.publishing.queue import QUEUE_NAME
+
+    settings = get_settings()
+    root = _clips_root(clips)
+    tz = PublishingConfig.from_config(settings.config_dir).timezone
+    queue = PublishQueue.load(root / QUEUE_NAME)
+    items = sorted(queue.items.values(), key=lambda i: i.scheduled_at)
+    counts = {s: sum(i.status is s for i in items) for s in ItemStatus}
+    typer.echo(
+        "  ".join(f"{s.value}={n}" for s, n in counts.items())
+        + f"  kill_switch={'attivo' if _kill_switch(root).is_active() else 'disattivo'}"
+        + f"  DRY_RUN={'sì' if settings.dry_run else 'no'}"
+    )
+    now = datetime.now(UTC)
+    upcoming = [i for i in items if i.status is ItemStatus.QUEUED][:limit]
+    if upcoming:
+        typer.echo("prossimi:")
+    for item in upcoming:
+        late = "  (in ritardo)" if item.scheduled_at < now else ""
+        when = item.scheduled_at.astimezone(tz)
+        typer.echo(
+            f"  {item.short_id}  {when:%a %d/%m %H:%M}  {item.platform.value:9} {item.clip}{late}"
+        )
+    others = [i for i in items if i.status is not ItemStatus.QUEUED]
+    for item in others[-limit:]:
+        detail = item.permalink or item.error or ""
+        typer.echo(
+            f"  {item.short_id}  {item.status.value:10} {item.platform.value:9} "
+            f"{item.clip}  {detail}"
+        )
+
+
+@publish_app.command("kill-switch")
+def publish_kill_switch(
+    action: Annotated[str, typer.Argument(help="on, off oppure status.")],
+    clips: ClipsOption = None,
+) -> None:
+    """Blocca (on) o sblocca (off) ogni pubblicazione. Default: attivo, da KILL_SWITCH in .env."""
+    kill_switch = _kill_switch(_clips_root(clips))
+    if action == "on":
+        kill_switch.activate()
+    elif action == "off":
+        kill_switch.deactivate()
+    elif action != "status":
+        raise typer.BadParameter("usa 'on', 'off' o 'status'")
+    typer.echo("attivo" if kill_switch.is_active() else "disattivo")
+
+
+@publish_app.command("requeue")
+def publish_requeue(
+    item_id: Annotated[str, typer.Argument(help="ID mostrato da `clipper publish status`.")],
+    clips: ClipsOption = None,
+) -> None:
+    """Rimette in coda un post fallito o da verificare (dopo aver controllato sul social)."""
+    from datetime import UTC, datetime
+
+    from clipper.publishing import ItemStatus, PublishingConfig, PublishQueue
+    from clipper.publishing.queue import QUEUE_NAME, next_free_slot
+
+    settings = get_settings()
+    queue = PublishQueue.load(_clips_root(clips) / QUEUE_NAME)
+    item = queue.find(item_id)
+    if item is None:
+        raise typer.BadParameter(f"nessun post (o più di uno) con ID {item_id!r}")
+    if item.status is ItemStatus.PUBLISHED:
+        raise typer.BadParameter("già pubblicato: non lo rimetto in coda")
+    config = PublishingConfig.from_config(settings.config_dir)
+    slot = next_free_slot(queue, item.platform, config, datetime.now(UTC))
+    queue.update(item.key, status=ItemStatus.QUEUED, attempts=0, error=None, scheduled_at=slot)
+    typer.echo(
+        f"{item.clip} ({item.platform.value}) di nuovo in coda per "
+        f"{slot.astimezone(config.timezone):%d/%m %H:%M}"
+    )
+
+
+@auth_app.command("instagram")
+def auth_instagram(
+    token: Annotated[str, typer.Argument(help="Token generato nella dashboard dell'app Meta.")],
+) -> None:
+    """Salva il token dell'Instagram API (login Instagram) in ~/.clipper, fuori dal repo."""
+    from datetime import UTC, datetime
+
+    from clipper.publishing import InstagramTokenStore, PublishingConfig
+    from clipper.publishing.tokens import INSTAGRAM_TOKEN_NAME, InstagramAuthError
+
+    settings = get_settings()
+    config = PublishingConfig.from_config(settings.config_dir)
+    store = InstagramTokenStore(settings.clipper_home / INSTAGRAM_TOKEN_NAME, config.instagram)
+    try:
+        saved = store.register(token.strip(), datetime.now(UTC))
+    except InstagramAuthError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(
+        f"collegato @{saved.username} (id {saved.user_id}); token valido fino al "
+        f"{saved.expires_at:%d/%m/%Y}, si rinnova da solo. Salvato in {store.path}"
+    )
 
 
 @db_app.command("upgrade")

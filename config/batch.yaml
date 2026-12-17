@@ -1,0 +1,22 @@
+# Batch notturno su una cartella di video propri (`clipper batch <cartella>`, ADR 0020).
+# Pensato per essere lanciato ogni ora dall'Utilità di pianificazione di Windows
+# (scripts/windows/install-batch-task.ps1). Estensioni e "file completo" vengono da
+# config/acquisition.yaml (drop_folder.patterns e drop_folder.stable_seconds).
+
+# Cartella radice delle clip: una sottocartella per video, più batch_state.json.
+out_dir: clips
+# Clip per video (le migliori, mai sovrapposte).
+clips_per_video: 6
+# Durata delle clip in s; null = quella di config/candidates.yaml.
+min_duration_s: 25
+max_duration_s: 35
+# Senza Ollama le clip uscirebbero solo dal pre-filtro e senza testi del post: con true il
+# batch non parte finché Ollama non risponde, e un video processato senza LLM si riprova.
+require_llm: true
+# Tentativi per video prima di lasciarlo in "failed" (si riprova con --retry-failed).
+max_attempts: 3
+# Dopo questi minuti non si inizia un altro video: il run finisce prima del successivo.
+# Il video in corso non viene interrotto.
+max_run_minutes: 50
+# Un lock più vecchio di così (nessun video finito nel frattempo) è di un run morto.
+lock_stale_minutes: 240

@@ -1,0 +1,75 @@
+{
+  "clip": "clip_03.mp4",
+  "metadata": {
+    "hook_text": "This desk punishes you for checking your phone",
+    "titles": {
+      "youtube": "Desk That Punishes Phone Checking",
+      "tiktok": "This desk punishes you for checking your phone",
+      "instagram": "This desk punishes you for checking your phone"
+    },
+    "captions": {
+      "youtube": "A desk that blocks charging if you pick up your phone before a 25-minute timer ends, helping you stay focused.",
+      "tiktok": "Would you use a desk that punishes you for checking your phone?",
+      "instagram": "This desk literally refuses to charge your phone if you pick it up too soon. It uses a 25-minute timer to force you to stay focused on work."
+    },
+    "hashtags": {
+      "broad": [
+        "#productivity",
+        "#tech"
+      ],
+      "niche": [
+        "#focus",
+        "#desksetup",
+        "#digitaldetox"
+      ]
+    },
+    "claims": [
+      "The desk lights up when pressed.",
+      "A 25-minute timer appears under the phone.",
+      "The desk refuses to charge the phone if picked up before the timer ends.",
+      "The creator added this feature to stay focused and stop checking their phone.",
+      "The creator calls the device 'AirPower Pro Max Ultra Plus'.",
+      "The device can charge devices, remind tasks, and help reduce phone usage."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Stop checking your phone with this desk",
+      "This desk blocks your phone charger"
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "Desk That Punishes Phone Checking",
+      "text": "A desk that blocks charging if you pick up your phone before a 25-minute timer ends, helping you stay focused.\n\n#Shorts #focus #desksetup #digitaldetox #productivity",
+      "hashtags": [
+        "#Shorts",
+        "#focus",
+        "#desksetup",
+        "#digitaldetox",
+        "#productivity"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you use a desk that punishes you for checking your phone?\n\n#focus #desksetup #digitaldetox #productivity #tech",
+      "hashtags": [
+        "#focus",
+        "#desksetup",
+        "#digitaldetox",
+        "#productivity",
+        "#tech"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "This desk literally refuses to charge your phone if you pick it up too soon. It uses a 25-minute timer to force you to stay focused on work.\n\n#focus #desksetup #digitaldetox #productivity #tech",
+      "hashtags": [
+        "#focus",
+        "#desksetup",
+        "#digitaldetox",
+        "#productivity",
+        "#tech"
+      ]
+    }
+  }
+}

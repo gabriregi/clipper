@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:26.66,Title,,0,0,0,,{\fad(200,300)}The #1 Most\NPrinted 3D Item Is\NUseless
+Dialogue: 0,0:00:00.00,0:00:00.78,Default,,0,0,0,,{\k32}I'm {\k16}here {\k12}to {\k18}tell
+Dialogue: 0,0:00:00.78,0:00:01.58,Default,,0,0,0,,{\k14}you {\k16}that {\k10}it {\k40}doesn't
+Dialogue: 0,0:00:01.58,0:00:03.22,Default,,0,0,0,,{\k46}because {\k24}the {\k44}number {\k50}one
+Dialogue: 0,0:00:03.22,0:00:04.98,Default,,0,0,0,,{\k74}most {\k36}printed {\k38}item {\k28}in
+Dialogue: 0,0:00:04.98,0:00:06.48,Default,,0,0,0,,{\k10}the {\k24}home {\k46}{\1c&H00D7FF&}category{\r} {\k70}is
+Dialogue: 0,0:00:06.48,0:00:07.92,Default,,0,0,0,,{\k28}a {\k36}mini {\k50}bag {\k30}clip.
+Dialogue: 0,0:00:08.04,0:00:08.88,Default,,0,0,0,,{\k20}Yes, {\k12}this {\k16}little {\k20}guy
+Dialogue: 0,0:00:08.88,0:00:09.66,Default,,0,0,0,,{\k20}right {\k22}here {\k22}was {\k14}the
+Dialogue: 0,0:00:09.66,0:00:11.38,Default,,0,0,0,,{\k36}most {\k50}popular {\k44}home {\k42}3D
+Dialogue: 0,0:00:11.38,0:00:12.20,Default,,0,0,0,,{\k24}print. {\k18}Coming {\k14}in {\k12}at
+Dialogue: 0,0:00:12.20,0:00:14.62,Default,,0,0,0,,{\k28}over {\k88}100 {\k74},000 {\k52}{\1c&H00D7FF&}downloads,{\r}
+Dialogue: 0,0:00:14.86,0:00:15.96,Default,,0,0,0,,{\k10}this {\k20}took {\k50}14 {\k30}minutes
+Dialogue: 0,0:00:15.96,0:00:16.88,Default,,0,0,0,,{\k16}to {\k24}print {\k22}with {\k30}just
+Dialogue: 0,0:00:16.88,0:00:18.08,Default,,0,0,0,,{\k36}four {\k40}grams {\k16}of {\k28}{\1c&H00D7FF&}filament{\r}
+Dialogue: 0,0:00:18.08,0:00:18.96,Default,,0,0,0,,{\k38}used. {\k6}And {\k14}of {\k16}course,
+Dialogue: 0,0:00:19.08,0:00:19.52,Default,,0,0,0,,{\k4}it {\k20}wouldn't {\k10}be {\k10}a
+Dialogue: 0,0:00:19.52,0:00:20.80,Default,,0,0,0,,{\k16}true {\k26}test {\k22}without {\k64}{\1c&H00D7FF&}bringing{\r}
+Dialogue: 0,0:00:20.80,0:00:21.86,Default,,0,0,0,,{\k38}others {\k22}to {\k12}the {\k34}table.
+Dialogue: 0,0:00:22.00,0:00:22.78,Default,,0,0,0,,{\k18}Why {\k20}go {\k20}out {\k20}and
+Dialogue: 0,0:00:22.78,0:00:23.64,Default,,0,0,0,,{\k20}pay {\k16}for {\k26}clips {\k24}when
+Dialogue: 0,0:00:23.64,0:00:24.42,Default,,0,0,0,,{\k14}you {\k18}could {\k20}just {\k26}print
+Dialogue: 0,0:00:24.42,0:00:25.52,Default,,0,0,0,,{\k22}your {\k28}own? {\k40}That's {\k10}the
+Dialogue: 0,0:00:25.52,0:00:26.66,Default,,0,0,0,,{\k32}{\1c&H00D7FF&}question{\r} {\k24}we're {\k28}solving {\k30}today.

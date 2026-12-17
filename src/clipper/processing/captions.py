@@ -53,7 +53,8 @@ _NON_BMP = re.compile(r"[^\u0000-\uFFFF]")
 @dataclass(frozen=True, slots=True)
 class TitleConfig:
     enabled: bool
-    duration_s: float
+    # None = per tutta la clip.
+    duration_s: float | None
     style: str
     font_size: int
     color: str
@@ -70,8 +71,8 @@ class TitleConfig:
     fade_out_ms: int
 
     def __post_init__(self) -> None:
-        if self.duration_s <= 0:
-            raise ValueError("title.duration_s deve essere > 0")
+        if self.duration_s is not None and self.duration_s <= 0:
+            raise ValueError("title.duration_s deve essere > 0 (o null per tutta la clip)")
         if self.style not in TITLE_STYLES:
             raise ValueError(f"title.style deve essere uno di {TITLE_STYLES}")
         if not 0 <= self.margin_top_fraction < 1:
@@ -83,7 +84,7 @@ class TitleConfig:
     def from_dict(cls, data: dict[str, Any]) -> TitleConfig:
         return cls(
             enabled=bool(data["enabled"]),
-            duration_s=float(data["duration_s"]),
+            duration_s=float(data["duration_s"]) if data.get("duration_s") is not None else None,
             style=str(data["style"]),
             font_size=int(data["font_size"]),
             color=str(data["color"]),
@@ -238,7 +239,9 @@ def title_event(title: str, config: TitleConfig, clip_duration_s: float) -> str 
     lines = wrap_title(title, config.max_words, config.max_chars_per_line)
     if not lines:
         return None
-    end_s = min(config.duration_s, clip_duration_s)
+    end_s = (
+        clip_duration_s if config.duration_s is None else min(config.duration_s, clip_duration_s)
+    )
     text = "\\N".join(_escape(line) for line in lines)
     fade = f"{{\\fad({config.fade_in_ms},{config.fade_out_ms})}}"
     return f"Dialogue: 1,{format_ass_time(0)},{format_ass_time(end_s)},Title,,0,0,0,,{fade}{text}"

@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}One Coil Charges\NYour Whole Desk
+Dialogue: 0,0:00:00.00,0:00:00.60,Default,,0,0,0,,{\k14}You {\k10}would {\k20}only {\k16}need
+Dialogue: 0,0:00:00.60,0:00:01.14,Default,,0,0,0,,{\k8}to {\k12}put {\k12}your {\k22}phone
+Dialogue: 0,0:00:01.14,0:00:01.96,Default,,0,0,0,,{\k18}on {\k10}a {\k34}desk {\k20}and
+Dialogue: 0,0:00:01.96,0:00:02.92,Default,,0,0,0,,{\k10}it {\k10}would {\k34}charge. {\k22}You
+Dialogue: 0,0:00:02.92,0:00:03.66,Default,,0,0,0,,{\k12}could {\k18}even {\k32}use {\k12}it
+Dialogue: 0,0:00:03.66,0:00:04.54,Default,,0,0,0,,{\k26}as {\k10}a {\k24}normal {\k28}work
+Dialogue: 0,0:00:04.54,0:00:05.92,Default,,0,0,0,,{\k24}desk. {\k18}The {\k34}idea {\k38}behind
+Dialogue: 0,0:00:05.92,0:00:07.24,Default,,0,0,0,,{\k48}{\1c&H00D7FF&}AirPower{\r} {\k34}is {\k34}easy {\k16}to
+Dialogue: 0,0:00:07.24,0:00:08.34,Default,,0,0,0,,{\k46}{\1c&H00D7FF&}understand.{\r} {\k20}This {\k12}is {\k10}a
+Dialogue: 0,0:00:08.34,0:00:09.66,Default,,0,0,0,,{\k24}{\1c&H00D7FF&}wireless{\r} {\k32}{\1c&H00D7FF&}charging{\r} {\k36}coil. {\k16}Put
+Dialogue: 0,0:00:09.66,0:00:10.42,Default,,0,0,0,,{\k12}your {\k14}phone {\k26}above {\k24}it
+Dialogue: 0,0:00:10.42,0:00:11.26,Default,,0,0,0,,{\k20}and {\k12}it {\k10}will {\k42}charge.
+Dialogue: 0,0:00:11.56,0:00:12.62,Default,,0,0,0,,{\k16}With {\k26}enough {\k42}coils {\k22}to
+Dialogue: 0,0:00:12.62,0:00:13.40,Default,,0,0,0,,{\k18}cover {\k12}the {\k18}whole {\k30}pad,
+Dialogue: 0,0:00:13.68,0:00:14.56,Default,,0,0,0,,{\k18}your {\k24}phone {\k18}can {\k28}charge
+Dialogue: 0,0:00:14.56,0:00:15.72,Default,,0,0,0,,{\k52}{\1c&H00D7FF&}anywhere{\r} {\k32}on {\k10}it. {\k10}But
+Dialogue: 0,0:00:15.72,0:00:16.74,Default,,0,0,0,,{\k30}{\1c&H00D7FF&}covering{\r} {\k16}your {\k18}whole {\k38}desk
+Dialogue: 0,0:00:16.74,0:00:17.84,Default,,0,0,0,,{\k20}would {\k12}need {\k42}600 {\k36}{\1c&H00D7FF&}charging{\r}
+Dialogue: 0,0:00:17.84,0:00:18.78,Default,,0,0,0,,{\k44}coils. {\k10}That {\k10}would {\k16}be
+Dialogue: 0,0:00:18.78,0:00:20.18,Default,,0,0,0,,{\k26}too {\k44}{\1c&H00D7FF&}expensive.{\r} {\k26}I {\k22}mean,
+Dialogue: 0,0:00:20.26,0:00:20.88,Default,,0,0,0,,{\k8}it {\k6}would {\k12}be {\k36}very
+Dialogue: 0,0:00:20.88,0:00:21.94,Default,,0,0,0,,{\k28}bad {\k30}for {\k10}the {\k38}{\1c&H00D7FF&}environment.{\r}
+Dialogue: 0,0:00:22.34,0:00:23.16,Default,,0,0,0,,{\k40}{\1c&H00D7FF&}Actually,{\r} {\k10}there {\k8}is {\k8}a
+Dialogue: 0,0:00:23.16,0:00:23.94,Default,,0,0,0,,{\k24}smarter {\k18}way {\k12}to {\k24}solve
+Dialogue: 0,0:00:23.94,0:00:25.18,Default,,0,0,0,,{\k26}this. {\k40}Instead {\k16}of {\k22}using
+Dialogue: 0,0:00:25.18,0:00:26.86,Default,,0,0,0,,{\k46}{\1c&H00D7FF&}hundreds{\r} {\k26}of {\k46}coils, {\k26}why
+Dialogue: 0,0:00:26.86,0:00:28.12,Default,,0,0,0,,{\k22}not {\k32}let {\k30}one {\k42}coil
+Dialogue: 0,0:00:28.12,0:00:29.52,Default,,0,0,0,,{\k38}travel {\k36}across {\k20}the {\k16}whole {\k30}desk?

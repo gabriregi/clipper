@@ -59,3 +59,56 @@ Se preferite Ollama in container (senza GPU): `docker compose --profile ollama u
 ## 4. Avvio automatico
 
 Docker Desktop: *Settings → General → Start Docker Desktop when you sign in*. Ollama si avvia al login da solo. I worker Python verranno registrati come attività pianificate o servizi quando esisteranno (WP-04, WP-20).
+
+## 5. Batch notturno (`clipper batch`, ADR 0020)
+
+Una cartella con i vostri video; ogni ora il PC prende quelli nuovi e ne fa le clip (6 per video, 25–35 s, `config/batch.yaml`), uno alla volta. Prima di schedularlo, un run a mano:
+
+```powershell
+uv run clipper batch "D:\Video\da-clippare" --list   # cosa verrebbe processato
+uv run clipper batch "D:\Video\da-clippare"          # clip in clips\<video>__<hash>\
+```
+
+Poi l'attività pianificata (da PowerShell, nella cartella del repo, senza privilegi di amministratore):
+
+```powershell
+.\scripts\windows\install-batch-task.ps1 -Inbox "D:\Video\da-clippare"                          # ogni ora
+.\scripts\windows\install-batch-task.ps1 -Inbox "D:\Video\da-clippare" -Start "23:00" -Hours 8  # solo di notte
+Start-ScheduledTask -TaskName clipper-batch        # prova subito
+.\scripts\windows\install-batch-task.ps1 -Remove                                                  # rimuove
+```
+
+- L'attività gira solo con l'utente connesso (serve Ollama, che parte al login) e non parte se il run precedente è ancora in corso.
+- Il PC non deve andare in sospensione: *Impostazioni → Sistema → Alimentazione → Sospensione: Mai* (oppure `powercfg /change standby-timeout-ac 0`).
+- Log: `logs\batch-<data>_<ora>.log` (tenuti 14 giorni). Stato dei video: `clipper batch <cartella> --list`.
+- Se Ollama non risponde il run non fa nulla e riprova l'ora dopo; un video che fallisce 3 volte viene lasciato stare (`--retry-failed` per riprovarlo).
+
+## 6. Pubblicazione automatica su Instagram (`clipper publish`, ADR 0024)
+
+Serve un account Instagram **professionale** (Creator o Business). Una volta sola:
+
+1. Su [developers.facebook.com](https://developers.facebook.com/apps) → *Crea app* → caso d'uso **Gestire messaggi e contenuti su Instagram** (Instagram API) → tipo *Business*. L'app resta in modalità sviluppo: basta per pubblicare sul **tuo** account.
+2. Nell'app: *Instagram* → **API setup with Instagram login** → *Genera token di accesso* → *Aggiungi account* e accedi con il tuo Instagram. Se chiede di accettare un invito da tester: nell'app Instagram *Impostazioni → App e siti web → Inviti da tester*. Le autorizzazioni devono includere `instagram_business_basic` e `instagram_business_content_publish`.
+3. Copia il token e collegalo (finisce in `%UserProfile%\.clipper\instagram.json`, fuori dal repo; si rinnova da solo):
+   ```powershell
+   uv run clipper auth instagram "<token>"
+   ```
+
+Prova senza pubblicare nulla (default: `DRY_RUN=true`, kill switch attivo):
+
+```powershell
+uv run clipper publish run      # mette in coda le clip di clips\ (o --clips test_mio6)
+uv run clipper publish status   # prossimi post con orario
+```
+
+Per pubblicare davvero: in `.env` `DRY_RUN=false`, poi `uv run clipper publish kill-switch off`, poi un `publish run` a mano quando è arrivata l'ora del primo post e controlla il Reel su Instagram. Se va, attiva il giro automatico ogni 15 minuti:
+
+```powershell
+.\scripts\windows\install-publish-task.ps1
+```
+
+- Emergenza: `uv run clipper publish kill-switch on` blocca subito ogni post.
+- Orari e post al giorno: `config/publishing.yaml` (10 al giorno tra le 08 e le 23 = uno ogni 90 minuti).
+- Un post rimasto "da verificare" (PC spento durante la pubblicazione) non viene ripubblicato da solo: controlla su Instagram e, se manca, `uv run clipper publish requeue <id>`.
+- Log: `logs\publish-<data>.log`.
+

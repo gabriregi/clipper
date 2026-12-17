@@ -1,0 +1,46 @@
+# Coda di pubblicazione locale (WP-16/17, ADR 0024): `clipper publish run` la aggiorna con
+# le clip nuove di `clips/` e pubblica quelle il cui orario è arrivato.
+# Niente viene pubblicato davvero finché in .env restano DRY_RUN=true o KILL_SWITCH=true.
+
+timezone: Europe/Amsterdam
+# Fascia oraria dei post: gli slot del giorno sono distribuiti in modo uniforme qui dentro.
+window:
+  start: "08:00"
+  end: "23:00"
+
+# Se il PC era spento e un post è in ritardo di più di così, lo si sposta al prossimo slot
+# libero invece di pubblicare tutto l'arretrato insieme.
+max_delay_minutes: 90
+# Tentativi per post prima di lasciarlo in "failed", e attesa tra un tentativo e l'altro.
+max_attempts: 3
+retry_delay_minutes: 30
+
+platforms:
+  instagram:
+    enabled: true
+    posts_per_day: 10
+    # Nome dell'account (serve alla chiave di idempotenza: mai lo stesso post due volte).
+    account: main
+  youtube:
+    # Publisher non ancora pronto (ADR 0024): resta false finché non c'è.
+    enabled: false
+    posts_per_day: 6
+    account: main
+  tiktok:
+    # Publisher non ancora pronto: per le app non verificate TikTok accetta al massimo 5 bozze
+    # al giorno, da completare nell'app.
+    enabled: false
+    posts_per_day: 5
+    account: main
+
+instagram:
+  # Instagram API con login Instagram (graph.instagram.com); token in ~/.clipper/instagram.json
+  # creato da `clipper auth instagram`.
+  graph_host: https://graph.instagram.com
+  graph_version: v23.0
+  share_to_feed: true
+  # Attesa dell'elaborazione del video lato Instagram prima di pubblicarlo.
+  poll_interval_s: 10
+  max_wait_s: 600
+  # Il token dura 60 giorni: lo si rinnova da solo quando ne mancano meno di così.
+  refresh_before_days: 10

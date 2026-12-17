@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import structlog
 
 from clipper.contracts import Candidate, LLMProvider, ScoredClip, SubScores, Transcript
+from clipper.language import is_other_language
 from clipper.llm.base import LLMOutputError
 from clipper.processing.scoring.config import ScoringConfig
 from clipper.processing.scoring.judge import ClipJudgement, judge_candidate
@@ -102,16 +103,40 @@ def make_ranked(
         judged=verdict is not None,
         reason=verdict.reason if verdict is not None else None,
         refined_from=refined_from,
-        title=(verdict.hook_text.strip() or None) if verdict is not None else None,
+        title=_title(verdict, transcript, clip.clip_id),
     )
 
 
+def _title(verdict: ClipJudgement | None, transcript: Transcript, cid: str) -> str | None:
+    """Il titolo proposto dall'LLM, scartato se è in un'altra lingua rispetto al video:
+    meglio nessun titolo che uno in italiano su un video in inglese (ADR 0022)."""
+    if verdict is None or not verdict.hook_text.strip():
+        return None
+    title = verdict.hook_text.strip()
+    if is_other_language(title, transcript.language):
+        log.warning(
+            "title_wrong_language",
+            stage="processing",
+            clip_id=cid,
+            expected=transcript.language,
+            title=title,
+        )
+        return None
+    return title
+
+
 def try_judge(
-    llm: LLMProvider, cand: Candidate, transcript: Transcript, config: ScoringConfig
+    llm: LLMProvider,
+    cand: Candidate,
+    transcript: Transcript,
+    config: ScoringConfig,
+    video_context: str = "",
 ) -> ClipJudgement | None:
     """Il giudizio dell'LLM, o None se l'output resta invalido dopo i retry."""
     try:
-        return judge_candidate(llm, cand, config.max_transcript_chars)
+        return judge_candidate(
+            llm, cand, config.max_transcript_chars, transcript.language, video_context
+        )
     except LLMOutputError as exc:
         log.warning(
             "scoring_judge_invalid",
@@ -129,8 +154,11 @@ def score_candidates(
     *,
     loudness: Sequence[float] | None = None,
     llm: LLMProvider | None = None,
+    video_context: str = "",
 ) -> list[RankedClip]:
     """Tutti i candidati, ordinati dal migliore. Al più `top_k` chiamate all'LLM.
+
+    `video_context` è il riassunto del video intero (ADR 0023), passato al giudice.
 
     `LLMUnavailableError` (Ollama giù) non viene intercettato: decide il chiamante se
     ritentare o ripiegare sul solo pre-filtro. Un output invalido dopo i retry
@@ -143,7 +171,7 @@ def score_candidates(
     ranked = dict(base)
     if llm is not None and config.llm_enabled and config.top_k > 0:
         for cand in diverse_top_k(ordered, config.top_k, config.max_overlap_iou):
-            verdict = try_judge(llm, cand, transcript, config)
+            verdict = try_judge(llm, cand, transcript, config, video_context)
             if verdict is not None:
                 ranked[cand] = make_ranked(transcript, cand, ctx, config, verdict)
 
@@ -162,6 +190,7 @@ def select_non_overlapping(
     *,
     max_overlap_s: float = 0.0,
     min_score: float | None = None,
+    min_coherence: float | None = None,
     judged_only: bool = False,
 ) -> list[RankedClip]:
     """Greedy nell'ordine di `ranked`: una clip entra solo se rispetta la distanza dalle già
@@ -172,6 +201,8 @@ def select_non_overlapping(
     - `judged_only`: solo clip giudicate dall'LLM; lo score del solo pre-filtro non è
       confrontabile con `min_score` (ADR 0017).
     - `min_score`: score minimo.
+    - `min_coherence`: voto minimo di coerenza dell'LLM, che si capisca senza il resto del
+      video (ADR 0023); le clip senza voto di coerenza non passano.
     Se nessuna clip passa i filtri si tiene comunque la prima di `ranked`.
     """
     required_ms = round(min_gap_s * 1000) if min_gap_s > 0 else -round(max_overlap_s * 1000)
@@ -182,6 +213,9 @@ def select_non_overlapping(
         if judged_only and not item.judged:
             continue
         if min_score is not None and item.clip.score < min_score:
+            continue
+        coherence = item.clip.sub_scores.coherence_score
+        if min_coherence is not None and (coherence is None or coherence < min_coherence):
             continue
         if all(_separation_ms(item.candidate, o.candidate) >= required_ms for o in chosen):
             chosen.append(item)

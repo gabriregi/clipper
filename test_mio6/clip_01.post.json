@@ -1,0 +1,74 @@
+{
+  "clip": "clip_01.mp4",
+  "metadata": {
+    "hook_text": "Charging 3 devices with one coil?",
+    "titles": {
+      "youtube": "One Coil Charging 3 Devices? The AirPower Tribute Desk",
+      "tiktok": "Charging 3 devices with one coil?",
+      "instagram": "Charging 3 devices with one coil?"
+    },
+    "captions": {
+      "youtube": "This smart desk features a moving wireless charging coil inspired by Apple's canceled AirPower, capable of charging multiple devices sequentially. It also includes health reminders and a focus timer that punishes early phone pickup.",
+      "tiktok": "Can one coil really charge three devices at once? Let me know your thoughts in the comments. 🤔",
+      "instagram": "This smart desk uses a single moving coil to charge your devices, inspired by Apple's canceled AirPower project. It even features a 'charging cat' animation and a focus timer that punishes early phone pickup."
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#gadgets"
+      ],
+      "niche": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#airpower",
+        "#diytech"
+      ]
+    },
+    "claims": [
+      "The desk features a moving wireless charging coil inspired by Apple's canceled AirPower.",
+      "The desk includes a 'charging cat' animation that moves under the device being charged.",
+      "The desk has a focus timer that punishes early phone pickup.",
+      "The creator compares charging three devices with one coil to drinking from three cups with one straw."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "One coil, three devices? The truth.",
+      "Apple's canceled AirPower, rebuilt."
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "One Coil Charging 3 Devices? The AirPower Tribute Desk",
+      "text": "This smart desk features a moving wireless charging coil inspired by Apple's canceled AirPower, capable of charging multiple devices sequentially. It also includes health reminders and a focus timer that punishes early phone pickup.\n\n#Shorts #wirelesscharging #smartdesk #airpower #diytech",
+      "hashtags": [
+        "#Shorts",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#airpower",
+        "#diytech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Can one coil really charge three devices at once? Let me know your thoughts in the comments. 🤔\n\n#wirelesscharging #smartdesk #airpower #diytech #tech",
+      "hashtags": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#airpower",
+        "#diytech",
+        "#tech"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "This smart desk uses a single moving coil to charge your devices, inspired by Apple's canceled AirPower project. It even features a 'charging cat' animation and a focus timer that punishes early phone pickup.\n\n#wirelesscharging #smartdesk #airpower #diytech #tech",
+      "hashtags": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#airpower",
+        "#diytech",
+        "#tech"
+      ]
+    }
+  }
+}

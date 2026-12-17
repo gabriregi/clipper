@@ -33,7 +33,9 @@ def test_env_example_matches_settings() -> None:
         for line in (root / ".env.example").read_text(encoding="utf-8").splitlines()
         if line and not line.startswith("#")
     }
-    fields = {name.upper() for name in Settings.model_fields} - {"CONFIG_DIR"}
+    # Percorsi con default dipendente dalla macchina: un valore vuoto copiato da .env.example
+    # sarebbe pericoloso (CLIPPER_HOME="" metterebbe i token dentro il repo).
+    fields = {name.upper() for name in Settings.model_fields} - {"CONFIG_DIR", "CLIPPER_HOME"}
     assert fields <= documented
 
 

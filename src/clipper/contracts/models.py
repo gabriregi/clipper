@@ -167,6 +167,8 @@ class ClipMetadata(Contract):
     hashtags: Hashtags
     claims: tuple[str, ...] = ()
     required_disclosures: tuple[str, ...] = ()
+    # Ganci alternativi a `hook_text` da ruotare per l'A/B test (PLAN §6 e §9, ADR 0021).
+    hook_variants: tuple[NonEmptyStr, ...] = ()
 
 
 class PublishRequest(Contract):

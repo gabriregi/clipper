@@ -1,0 +1,72 @@
+{
+  "clip": "clip_02.mp4",
+  "metadata": {
+    "hook_text": "Built a cable system that fails",
+    "titles": {
+      "youtube": "I Built a Cable System That Fails",
+      "tiktok": "Built a cable system that fails",
+      "instagram": "Built a cable system that fails"
+    },
+    "captions": {
+      "youtube": "A week of work to manage wires, only to discover a better solution exists. See the result and the hidden flaw.",
+      "tiktok": "Would you still use this if you knew about the leaner slide?",
+      "instagram": "I spent a whole week building this cable system, only to find out about the leaner slide. It turns out there's a much faster way to manage wires without moving parts."
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#diy"
+      ],
+      "niche": [
+        "#cablemanagement",
+        "#desksetup",
+        "#engineeringfails"
+      ]
+    },
+    "claims": [
+      "The cable system took a whole week to build.",
+      "The leaner slide has no moving wires and is much faster.",
+      "The creator managed the wires perfectly as long as you do not look under the desk."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Why did I build this complex cable system?",
+      "The mistake I made with my desk setup."
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "I Built a Cable System That Fails",
+      "text": "A week of work to manage wires, only to discover a better solution exists. See the result and the hidden flaw.\n\n#Shorts #cablemanagement #desksetup #engineeringfails #tech",
+      "hashtags": [
+        "#Shorts",
+        "#cablemanagement",
+        "#desksetup",
+        "#engineeringfails",
+        "#tech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you still use this if you knew about the leaner slide?\n\n#cablemanagement #desksetup #engineeringfails #tech #diy",
+      "hashtags": [
+        "#cablemanagement",
+        "#desksetup",
+        "#engineeringfails",
+        "#tech",
+        "#diy"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "I spent a whole week building this cable system, only to find out about the leaner slide. It turns out there's a much faster way to manage wires without moving parts.\n\n#cablemanagement #desksetup #engineeringfails #tech #diy",
+      "hashtags": [
+        "#cablemanagement",
+        "#desksetup",
+        "#engineeringfails",
+        "#tech",
+        "#diy"
+      ]
+    }
+  }
+}

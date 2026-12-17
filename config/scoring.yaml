@@ -47,13 +47,22 @@ llm:
 
 # Combinatore finale sui sotto-score disponibili (quelli None non contano).
 # trend_score è il voto di viralità complessivo dell'LLM.
+# La coerenza pesa quanto la viralità: una clip che non si capisce senza il resto del video
+# non performa, per quanto forte sia il gancio (ADR 0023, test su test_mio5).
 weights:
-  trend_score: 0.30
-  hook_score: 0.25
+  trend_score: 0.25
+  hook_score: 0.20
   payoff: 0.20
-  coherence_score: 0.15
+  coherence_score: 0.25
   emotional_peak: 0.05
   audio_peak: 0.05
+
+context:
+  # Riassunto del video intero (1 chiamata LLM in più per video): lo ricevono giudice,
+  # rifinitura dei tagli e testi del post, così sanno cosa manca a chi vede solo la clip.
+  enabled: true
+  # Si manda l'inizio della trascrizione (dove c'è la premessa); ~4000 token, sta in num_ctx.
+  max_transcript_chars: 16000
 
 refine:
   # Per le migliori `top_m` clip giudicate l'LLM rivede i tagli: vede le frasi prima e dopo
@@ -75,6 +84,9 @@ selection:
   # 1 clip forte che 3 mediocri); se nessuna ci arriva si rende comunque la migliore.
   # Senza LLM non si applica.
   min_score: 60.0
+  # Voto minimo di coerenza dell'LLM: sotto questa soglia la clip non si capisce senza il
+  # resto del video e non viene resa, anche a costo di avere meno clip (null = nessuna soglia).
+  min_coherence: 60.0
 
 report:
   # Quante posizioni del ranking completo finiscono in scores.json accanto alle clip.

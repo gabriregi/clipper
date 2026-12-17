@@ -1,0 +1,74 @@
+{
+  "clip": "clip_00.mp4",
+  "metadata": {
+    "hook_text": "This desk punishes you for checking your phone",
+    "titles": {
+      "youtube": "Smart Desk That Punishes Phone Addiction",
+      "tiktok": "This desk punishes you for checking your phone",
+      "instagram": "This desk punishes you for checking your phone"
+    },
+    "captions": {
+      "youtube": "This custom-built desk features a focus timer that stops charging your phone if you pick it up too early, helping you stay productive. It also includes health reminders and a tribute to Apple's canceled AirPower.",
+      "tiktok": "Would you use a desk that stops charging your phone if you check it too early?",
+      "instagram": "This smart desk punishes you for checking your phone by refusing to charge it if you pick it up before the 25-minute timer ends. It’s a tribute to Apple's canceled AirPower, designed to help you focus and care about your health."
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#productivity"
+      ],
+      "niche": [
+        "#smartdesk",
+        "#airpower",
+        "#focus",
+        "#diytech"
+      ]
+    },
+    "claims": [
+      "The desk has a 25-minute focus timer.",
+      "If you pick up your phone before the timer ends, the desk refuses to charge it.",
+      "The creator built this as a tribute to Apple's canceled AirPower.",
+      "The desk includes health reminders and helps you use your phone less."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Desk stops charging if you check your phone",
+      "My version of Apple's canceled AirPower"
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "Smart Desk That Punishes Phone Addiction",
+      "text": "This custom-built desk features a focus timer that stops charging your phone if you pick it up too early, helping you stay productive. It also includes health reminders and a tribute to Apple's canceled AirPower.\n\n#Shorts #smartdesk #airpower #focus #diytech",
+      "hashtags": [
+        "#Shorts",
+        "#smartdesk",
+        "#airpower",
+        "#focus",
+        "#diytech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you use a desk that stops charging your phone if you check it too early?\n\n#smartdesk #airpower #focus #diytech #tech",
+      "hashtags": [
+        "#smartdesk",
+        "#airpower",
+        "#focus",
+        "#diytech",
+        "#tech"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "This smart desk punishes you for checking your phone by refusing to charge it if you pick it up before the 25-minute timer ends. It’s a tribute to Apple's canceled AirPower, designed to help you focus and care about your health.\n\n#smartdesk #airpower #focus #diytech #tech",
+      "hashtags": [
+        "#smartdesk",
+        "#airpower",
+        "#focus",
+        "#diytech",
+        "#tech"
+      ]
+    }
+  }
+}

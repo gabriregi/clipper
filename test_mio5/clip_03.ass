@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}This desk punishes\Nyou for checking\Nyour phone
+Dialogue: 0,0:00:00.00,0:00:00.76,Default,,0,0,0,,{\k28}Press {\k20}it {\k18}and {\k10}the
+Dialogue: 0,0:00:00.76,0:00:01.76,Default,,0,0,0,,{\k24}desk {\k20}lights {\k24}up. {\k18}A
+Dialogue: 0,0:00:01.76,0:00:03.22,Default,,0,0,0,,{\k30}25 {\k24}minute {\k34}timer {\k58}appears
+Dialogue: 0,0:00:03.22,0:00:04.32,Default,,0,0,0,,{\k28}under {\k18}your {\k30}phone. {\k28}It
+Dialogue: 0,0:00:04.32,0:00:05.40,Default,,0,0,0,,{\k36}reminds {\k22}you {\k16}to {\k34}focus
+Dialogue: 0,0:00:05.40,0:00:06.92,Default,,0,0,0,,{\k30}for {\k34}25 {\k36}minutes. {\k52}If
+Dialogue: 0,0:00:06.92,0:00:07.38,Default,,0,0,0,,{\k10}you {\k14}pick {\k12}up {\k10}your
+Dialogue: 0,0:00:07.38,0:00:08.40,Default,,0,0,0,,{\k24}phone {\k32}before {\k18}the {\k28}timer
+Dialogue: 0,0:00:08.40,0:00:09.94,Default,,0,0,0,,{\k36}ends, {\k8}the {\k42}desk {\k24}will
+Dialogue: 0,0:00:09.94,0:00:10.84,Default,,0,0,0,,{\k26}refuse {\k20}to {\k24}charge {\k20}it
+Dialogue: 0,0:00:10.84,0:00:11.44,Default,,0,0,0,,{\k32}when {\k6}you {\k12}put {\k10}it
+Dialogue: 0,0:00:11.44,0:00:12.64,Default,,0,0,0,,{\k22}back. {\k22}I {\k22}added {\k26}this
+Dialogue: 0,0:00:12.64,0:00:13.20,Default,,0,0,0,,{\k24}because {\k14}I {\k10}want {\k8}to
+Dialogue: 0,0:00:13.20,0:00:14.16,Default,,0,0,0,,{\k16}stay {\k42}focused {\k30}while {\k8}I
+Dialogue: 0,0:00:14.16,0:00:15.30,Default,,0,0,0,,{\k30}work {\k46}and {\k18}stop {\k20}{\1c&H00D7FF&}checking{\r}
+Dialogue: 0,0:00:15.30,0:00:15.98,Default,,0,0,0,,{\k18}my {\k22}phone {\k18}all {\k10}the
+Dialogue: 0,0:00:15.98,0:00:17.56,Default,,0,0,0,,{\k20}time. {\k36}Finally, {\k26}after {\k32}9
+Dialogue: 0,0:00:17.56,0:00:18.48,Default,,0,0,0,,{\k30}years, {\k14}I {\k14}have {\k14}my
+Dialogue: 0,0:00:18.48,0:00:19.82,Default,,0,0,0,,{\k22}own {\k36}{\1c&H00D7FF&}AirPower{\r} {\k52}Pro {\k24}Max
+Dialogue: 0,0:00:19.82,0:00:20.90,Default,,0,0,0,,{\k30}Ultra {\k30}Plus. {\k20}It {\k10}can
+Dialogue: 0,0:00:20.90,0:00:22.02,Default,,0,0,0,,{\k20}charge {\k12}your {\k36}devices. {\k40}It
+Dialogue: 0,0:00:22.02,0:00:22.88,Default,,0,0,0,,{\k10}can {\k34}remind {\k22}you {\k20}what
+Dialogue: 0,0:00:22.88,0:00:23.32,Default,,0,0,0,,{\k8}you {\k12}need {\k10}to {\k14}do
+Dialogue: 0,0:00:23.32,0:00:24.28,Default,,0,0,0,,{\k30}today. {\k14}It {\k16}cares {\k20}about
+Dialogue: 0,0:00:24.28,0:00:25.10,Default,,0,0,0,,{\k14}your {\k30}health. {\k16}It {\k10}can
+Dialogue: 0,0:00:25.10,0:00:25.70,Default,,0,0,0,,{\k16}help {\k16}you {\k16}use {\k12}your
+Dialogue: 0,0:00:25.70,0:00:26.14,Default,,0,0,0,,{\k20}phone {\k24}less.

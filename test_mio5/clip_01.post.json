@@ -1,0 +1,73 @@
+{
+  "clip": "clip_01.mp4",
+  "metadata": {
+    "hook_text": "Apple lo cancellò. Io lo costruii.",
+    "titles": {
+      "youtube": "Ho costruito l'AirPower che Apple ha cancellato",
+      "tiktok": "Apple lo cancellò. Io lo costruii.",
+      "instagram": "Apple lo cancellò. Io lo costruii."
+    },
+    "captions": {
+      "youtube": "Dopo 9 anni di attesa, ho deciso di realizzare da solo il caricatore wireless che Apple aveva abbandonato nel 2019.",
+      "tiktok": "Sapevi che Apple ha cancellato l'AirPower nel 2019?",
+      "instagram": "Apple ha cancellato il suo progetto AirPower nel 2019, quindi ho deciso di costruirlo io. Il mio obiettivo era creare una versione ancora migliore, grande come una scrivania, per caricare il telefono ovunque lo posassi."
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#apple"
+      ],
+      "niche": [
+        "#airpower",
+        "#wirelesscharging",
+        "#diytech"
+      ]
+    },
+    "claims": [
+      "Apple canceled the AirPower project in 2019.",
+      "The creator waited until the 9th next year for the product to be released.",
+      "The creator built their own AirPower to replace the canceled version.",
+      "The creator's version is the size of a desk."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Apple canceled it, so I built it.",
+      "Why I built my own AirPower."
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "Ho costruito l'AirPower che Apple ha cancellato",
+      "text": "Dopo 9 anni di attesa, ho deciso di realizzare da solo il caricatore wireless che Apple aveva abbandonato nel 2019.\n\n#Shorts #airpower #wirelesscharging #diytech #tech",
+      "hashtags": [
+        "#Shorts",
+        "#airpower",
+        "#wirelesscharging",
+        "#diytech",
+        "#tech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Sapevi che Apple ha cancellato l'AirPower nel 2019?\n\n#airpower #wirelesscharging #diytech #tech #apple",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#diytech",
+        "#tech",
+        "#apple"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "Apple ha cancellato il suo progetto AirPower nel 2019, quindi ho deciso di costruirlo io. Il mio obiettivo era creare una versione ancora migliore, grande come una scrivania, per caricare il telefono ovunque lo posassi.\n\n#airpower #wirelesscharging #diytech #tech #apple",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#diytech",
+        "#tech",
+        "#apple"
+      ]
+    }
+  }
+}

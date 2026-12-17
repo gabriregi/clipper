@@ -63,6 +63,17 @@ class OllamaProvider(JSONProvider):
             keep_alive=config.get("keep_alive"),
         )
 
+    def is_ready(self, timeout_s: float = 5.0) -> bool:
+        """Vero se Ollama risponde e il modello configurato è scaricato (`/api/tags`)."""
+        try:
+            response = self.client.get(f"{self.base_url}/api/tags", timeout=timeout_s)
+            response.raise_for_status()
+            models = response.json().get("models", [])
+        except (httpx.HTTPError, ValueError):
+            return False
+        names = {m.get("name") for m in models} | {m.get("model") for m in models}
+        return self.model in names or f"{self.model}:latest" in names
+
     def _complete(self, system: str, user: str, schema: type[BaseModel]) -> str:
         payload: dict[str, Any] = {
             "model": self.model,

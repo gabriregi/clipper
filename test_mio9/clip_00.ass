@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:31.72,Title,,0,0,0,,{\fad(200,300)}Are Top 3D Prints\NActually Useful?
+Dialogue: 0,0:00:00.00,0:00:01.18,Default,,0,0,0,,{\k36}3D {\k32}{\1c&H00D7FF&}printers{\r} {\k32}might {\k18}be
+Dialogue: 0,0:00:01.18,0:00:02.26,Default,,0,0,0,,{\k14}the {\k22}most {\k38}{\1c&H00D7FF&}powerful{\r} {\k34}tool
+Dialogue: 0,0:00:02.26,0:00:03.26,Default,,0,0,0,,{\k36}you {\k14}can {\k28}have {\k22}in
+Dialogue: 0,0:00:03.26,0:00:03.98,Default,,0,0,0,,{\k10}your {\k22}home, {\k12}but {\k12}the
+Dialogue: 0,0:00:03.98,0:00:04.64,Default,,0,0,0,,{\k14}thing {\k16}about {\k14}a {\k22}tool
+Dialogue: 0,0:00:04.64,0:00:05.62,Default,,0,0,0,,{\k18}that {\k12}can {\k22}make {\k46}pretty
+Dialogue: 0,0:00:05.62,0:00:07.30,Default,,0,0,0,,{\k26}much {\k46}{\1c&H00D7FF&}anything{\r} {\k72}is {\k24}it
+Dialogue: 0,0:00:07.30,0:00:08.80,Default,,0,0,0,,{\k14}can {\k32}also {\k42}make {\k62}a
+Dialogue: 0,0:00:08.80,0:00:09.48,Default,,0,0,0,,{\k16}whole {\k20}lot {\k8}of {\k24}nothing.
+Dialogue: 0,0:00:09.62,0:00:09.98,Default,,0,0,0,,{\k8}I {\k6}don't {\k8}know {\k14}how
+Dialogue: 0,0:00:09.98,0:00:10.92,Default,,0,0,0,,{\k12}many {\k16}more {\k42}3D {\k24}printed
+Dialogue: 0,0:00:10.92,0:00:11.94,Default,,0,0,0,,{\k48}dragons {\k26}I {\k18}need {\k10}to
+Dialogue: 0,0:00:11.94,0:00:12.92,Default,,0,0,0,,{\k22}see {\k20}at {\k12}a {\k44}farmer's
+Dialogue: 0,0:00:12.92,0:00:14.62,Default,,0,0,0,,{\k26}market {\k32}before {\k38}I {\k74}{\1c&H00D7FF&}absolutely{\r}
+Dialogue: 0,0:00:14.62,0:00:15.60,Default,,0,0,0,,{\k38}lose {\k16}my {\k26}mind. {\k10}So
+Dialogue: 0,0:00:15.60,0:00:16.36,Default,,0,0,0,,{\k20}today {\k12}I {\k22}tracked {\k22}down
+Dialogue: 0,0:00:16.36,0:00:17.74,Default,,0,0,0,,{\k28}the {\k28}most {\k46}popular {\k36}home
+Dialogue: 0,0:00:17.74,0:00:19.08,Default,,0,0,0,,{\k48}3D {\k34}prints {\k28}of {\k24}all
+Dialogue: 0,0:00:19.08,0:00:19.90,Default,,0,0,0,,{\k28}time {\k24}and {\k16}we {\k14}are
+Dialogue: 0,0:00:19.90,0:00:20.90,Default,,0,0,0,,{\k32}putting {\k20}them {\k24}to {\k24}the
+Dialogue: 0,0:00:20.90,0:00:22.44,Default,,0,0,0,,{\k42}test. {\k44}Are {\k12}they {\k30}{\1c&H00D7FF&}actually{\r}
+Dialogue: 0,0:00:22.44,0:00:23.90,Default,,0,0,0,,{\k42}useful {\k46}or {\k44}are {\k14}they
+Dialogue: 0,0:00:23.90,0:00:24.50,Default,,0,0,0,,{\k18}just {\k14}a {\k14}waste {\k14}of
+Dialogue: 0,0:00:24.50,0:00:25.42,Default,,0,0,0,,{\k30}plastic? {\k10}We're {\k18}{\1c&H00D7FF&}counting{\r} {\k20}down
+Dialogue: 0,0:00:25.42,0:00:26.44,Default,,0,0,0,,{\k18}from {\k16}the {\k24}least {\k44}popular
+Dialogue: 0,0:00:26.44,0:00:27.22,Default,,0,0,0,,{\k30}all {\k18}the {\k14}way {\k16}to
+Dialogue: 0,0:00:27.22,0:00:27.96,Default,,0,0,0,,{\k14}the {\k22}print {\k26}that's {\k12}been
+Dialogue: 0,0:00:27.96,0:00:29.20,Default,,0,0,0,,{\k44}{\1c&H00D7FF&}downloaded{\r} {\k26}more {\k18}than {\k36}any
+Dialogue: 0,0:00:29.20,0:00:30.56,Default,,0,0,0,,{\k34}other {\k32}home {\k44}3D {\k26}print
+Dialogue: 0,0:00:30.56,0:00:31.72,Default,,0,0,0,,{\k62}on {\k26}Maker {\k28}World.

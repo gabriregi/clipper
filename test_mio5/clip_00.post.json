@@ -1,0 +1,72 @@
+{
+  "clip": "clip_00.mp4",
+  "metadata": {
+    "hook_text": "Charge 3 devices at once?",
+    "titles": {
+      "youtube": "Charging 3 devices at once? The truth revealed",
+      "tiktok": "Charge 3 devices at once?",
+      "instagram": "Charge 3 devices at once?"
+    },
+    "captions": {
+      "youtube": "A desk that charges three devices simultaneously? Here is how the technology works and what is actually possible.",
+      "tiktok": "Can a desk really charge 3 devices at once? Let me know if you'd buy this!",
+      "instagram": "Imagine a desk that charges three devices at once. Is this the future of workspace tech or just a clever trick?"
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#gadgets"
+      ],
+      "niche": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#techfacts"
+      ]
+    },
+    "claims": [
+      "The coil moves between devices quickly to simulate simultaneous charging.",
+      "Two fixed coils are placed in the corner to charge extra devices.",
+      "A Mac mini is installed inside the desk to function as a computer."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Is this real wireless charging?",
+      "The secret behind fast charging."
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "Charging 3 devices at once? The truth revealed",
+      "text": "A desk that charges three devices simultaneously? Here is how the technology works and what is actually possible.\n\n#Shorts #wirelesscharging #smartdesk #techfacts #tech",
+      "hashtags": [
+        "#Shorts",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#techfacts",
+        "#tech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Can a desk really charge 3 devices at once? Let me know if you'd buy this!\n\n#wirelesscharging #smartdesk #techfacts #tech #gadgets",
+      "hashtags": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#techfacts",
+        "#tech",
+        "#gadgets"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "Imagine a desk that charges three devices at once. Is this the future of workspace tech or just a clever trick?\n\n#wirelesscharging #smartdesk #techfacts #tech #gadgets",
+      "hashtags": [
+        "#wirelesscharging",
+        "#smartdesk",
+        "#techfacts",
+        "#tech",
+        "#gadgets"
+      ]
+    }
+  }
+}

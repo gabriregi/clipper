@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Apple lo cancellò.\NIo lo costruii.
+Dialogue: 0,0:00:00.00,0:00:00.94,Default,,0,0,0,,{\k8}So {\k16}I {\k38}waited {\k32}and
+Dialogue: 0,0:00:00.94,0:00:02.42,Default,,0,0,0,,{\k38}waited {\k40}and {\k38}waited {\k32}and
+Dialogue: 0,0:00:02.42,0:00:03.62,Default,,0,0,0,,{\k32}waited {\k34}until {\k20}the {\k34}9th
+Dialogue: 0,0:00:03.62,0:00:04.64,Default,,0,0,0,,{\k22}next {\k32}year. {\k10}I {\k22}already
+Dialogue: 0,0:00:04.64,0:00:05.48,Default,,0,0,0,,{\k18}had {\k10}a {\k28}job {\k28}and
+Dialogue: 0,0:00:05.48,0:00:06.12,Default,,0,0,0,,{\k10}it {\k14}was {\k18}still {\k22}not
+Dialogue: 0,0:00:06.12,0:00:06.92,Default,,0,0,0,,{\k18}out. {\k16}Then {\k10}I {\k22}{\1c&H00D7FF&}searched{\r}
+Dialogue: 0,0:00:06.92,0:00:07.92,Default,,0,0,0,,{\k16}a {\k18}line {\k36}and {\k30}guess
+Dialogue: 0,0:00:07.92,0:00:09.44,Default,,0,0,0,,{\k32}what? {\k48}Apple {\k24}had {\k26}already
+Dialogue: 0,0:00:09.44,0:00:10.90,Default,,0,0,0,,{\k38}{\1c&H00D7FF&}canceled{\r} {\k20}it {\k26}in {\k62}2019.
+Dialogue: 0,0:00:11.24,0:00:12.22,Default,,0,0,0,,{\k44}To {\k16}make {\k22}up {\k16}for
+Dialogue: 0,0:00:12.22,0:00:13.50,Default,,0,0,0,,{\k16}those {\k50}wasted {\k32}9 {\k30}years,
+Dialogue: 0,0:00:13.74,0:00:14.86,Default,,0,0,0,,{\k26}I {\k42}decided {\k26}to {\k18}build
+Dialogue: 0,0:00:14.86,0:00:16.50,Default,,0,0,0,,{\k14}my {\k34}own {\k50}{\1c&H00D7FF&}AirPower.{\r} {\k36}And
+Dialogue: 0,0:00:16.50,0:00:17.36,Default,,0,0,0,,{\k30}mine {\k30}had {\k10}to {\k16}be
+Dialogue: 0,0:00:17.36,0:00:18.92,Default,,0,0,0,,{\k28}even {\k36}better. {\k66}Apple's {\k26}idea
+Dialogue: 0,0:00:18.92,0:00:19.78,Default,,0,0,0,,{\k32}was {\k16}to {\k20}charge {\k18}your
+Dialogue: 0,0:00:19.78,0:00:20.90,Default,,0,0,0,,{\k18}phone {\k54}{\1c&H00D7FF&}anywhere{\r} {\k30}on {\k10}the
+Dialogue: 0,0:00:20.90,0:00:21.82,Default,,0,0,0,,{\k18}pad. {\k18}So {\k10}I {\k26}wanted
+Dialogue: 0,0:00:21.82,0:00:22.66,Default,,0,0,0,,{\k16}to {\k18}build {\k12}an {\k38}{\1c&H00D7FF&}AirPower{\r}
+Dialogue: 0,0:00:22.66,0:00:23.52,Default,,0,0,0,,{\k38}the {\k26}size {\k12}of {\k10}a
+Dialogue: 0,0:00:23.52,0:00:24.58,Default,,0,0,0,,{\k26}desk. {\k14}You {\k10}would {\k20}only
+Dialogue: 0,0:00:24.58,0:00:25.06,Default,,0,0,0,,{\k16}need {\k8}to {\k12}put {\k12}your
+Dialogue: 0,0:00:25.06,0:00:25.90,Default,,0,0,0,,{\k22}phone {\k18}on {\k10}a {\k34}desk
+Dialogue: 0,0:00:25.90,0:00:26.64,Default,,0,0,0,,{\k20}and {\k10}it {\k10}would {\k34}charge.

@@ -383,3 +383,51 @@ def test_report_lists_selected_and_ranking(tmp_path: Path) -> None:
     assert report["selected"][0]["reason"] == "bella"
     assert len(report["ranking"]) == 4
     assert report["ranking"][0]["output"] == "clip_00.mp4"
+
+
+# --- lingua del titolo (ADR 0022) -------------------------------------------------
+
+
+def test_judge_prompt_names_the_language() -> None:
+    from clipper.processing.scoring.judge import judge_prompt
+
+    candidate = Candidate(start_ms=0, end_ms=30_000, text="hello there")
+    assert judge_prompt(candidate, 1000, "en").endswith(
+        "Scrivi hook_text in English, la lingua della trascrizione."
+    )
+    assert "Scrivi hook_text" not in judge_prompt(candidate, 1000, None)
+
+
+def test_title_in_wrong_language_is_dropped() -> None:
+    from clipper.processing.scoring.ranking import score_candidates
+
+    words = tuple(
+        Word(word=w, start=i * 0.5, end=i * 0.5 + 0.4, confidence=0.9)
+        for i, w in enumerate(("So I waited and waited until Apple canceled it. " * 8).split())
+    )
+    tr = Transcript(source_video_id="v", language="en", words=words)
+    candidate = Candidate(start_ms=0, end_ms=30_000, text="So I waited and waited")
+
+    def judge(title: str) -> ClipJudgement:
+        return ClipJudgement(
+            hook_strength=80,
+            standalone_coherence=80,
+            emotional_peak=80,
+            payoff=80,
+            virality=80,
+            reason="ok",
+            hook_text=title,
+        )
+
+    [italian] = score_candidates(
+        [candidate],
+        tr,
+        CONFIG,
+        llm=FakeProvider(lambda s, u, sc: judge("Apple lo cancellò. Io lo costruii.")),
+    )
+    assert italian.judged
+    assert italian.title is None
+    [english] = score_candidates(
+        [candidate], tr, CONFIG, llm=FakeProvider(lambda s, u, sc: judge("Apple canceled it"))
+    )
+    assert english.title == "Apple canceled it"

@@ -1,0 +1,74 @@
+{
+  "clip": "clip_03.mp4",
+  "metadata": {
+    "hook_text": "I Built Apple's Canceled AirPower",
+    "titles": {
+      "youtube": "I Built Apple's Canceled AirPower as a Desk",
+      "tiktok": "I Built Apple's Canceled AirPower",
+      "instagram": "I Built Apple's Canceled AirPower"
+    },
+    "captions": {
+      "youtube": "After discovering Apple canceled AirPower in 2019, the creator spent years engineering a smart desk with a moving wireless charging coil to replace it. This project evolved into a complex device with health features and a transparent screen.",
+      "tiktok": "Would you use a desk that charges your phone anywhere on it? 📱",
+      "instagram": "Apple canceled AirPower in 2019, so I decided to build my own version as a full-sized desk. It features a moving wireless charging coil and even a transparent screen with animations. What do you think of this tribute?"
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#engineering"
+      ],
+      "niche": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#apple"
+      ]
+    },
+    "claims": [
+      "Apple canceled AirPower in 2019.",
+      "The creator built a desk-sized version of AirPower.",
+      "The desk features a moving wireless charging coil.",
+      "The desk includes a transparent screen with animations."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Apple canceled AirPower, so I built a desk.",
+      "Charging your phone anywhere on a desk."
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "I Built Apple's Canceled AirPower as a Desk",
+      "text": "After discovering Apple canceled AirPower in 2019, the creator spent years engineering a smart desk with a moving wireless charging coil to replace it. This project evolved into a complex device with health features and a transparent screen.\n\n#Shorts #airpower #wirelesscharging #smartdesk #apple",
+      "hashtags": [
+        "#Shorts",
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#apple"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you use a desk that charges your phone anywhere on it? 📱\n\n#airpower #wirelesscharging #smartdesk #apple #tech",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#apple",
+        "#tech"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "Apple canceled AirPower in 2019, so I decided to build my own version as a full-sized desk. It features a moving wireless charging coil and even a transparent screen with animations. What do you think of this tribute?\n\n#airpower #wirelesscharging #smartdesk #apple #tech",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#apple",
+        "#tech"
+      ]
+    }
+  }
+}

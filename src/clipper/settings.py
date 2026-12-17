@@ -55,6 +55,8 @@ class Settings(BaseSettings):
     log_json: bool = True
 
     config_dir: Path = Path("config")
+    # Token dei social e altri segreti generati sul PC: fuori dal repository (ADR 0024).
+    clipper_home: Path = Path.home() / ".clipper"
 
 
 @lru_cache(maxsize=1)

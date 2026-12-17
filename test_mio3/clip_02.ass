@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Is Andrew Garfield\Na Nice Guy?
+Dialogue: 0,0:00:00.00,0:00:01.22,Default,,0,0,0,,{\k30}Is {\k24}Andrew {\k48}{\1c&H00D7FF&}Garfield{\r} {\k20}a
+Dialogue: 0,0:00:01.22,0:00:02.82,Default,,0,0,0,,{\k26}nice {\k30}guy? {\k24}You {\k58}decide,
+Dialogue: 0,0:00:03.08,0:00:03.86,Default,,0,0,0,,{\k10}man. {\k8}You {\k32}decide. {\k4}I
+Dialogue: 0,0:00:03.86,0:00:04.60,Default,,0,0,0,,{\k12}don't {\k16}know. {\k8}You {\k18}tell
+Dialogue: 0,0:00:04.60,0:00:05.12,Default,,0,0,0,,{\k18}me. {\k14}Am {\k2}I {\k10}a
+Dialogue: 0,0:00:05.12,0:00:06.90,Default,,0,0,0,,{\k14}nice {\k18}guy? {\k32}{\1c&H00D7FF&}Sometimes.{\r} {\k16}Like
+Dialogue: 0,0:00:06.90,0:00:07.46,Default,,0,0,0,,{\k12}if {\k12}I'm {\k18}walking {\k14}down
+Dialogue: 0,0:00:07.46,0:00:08.00,Default,,0,0,0,,{\k12}the {\k16}street, {\k6}I'm {\k14}having
+Dialogue: 0,0:00:08.00,0:00:08.56,Default,,0,0,0,,{\k8}a {\k16}nice {\k18}day, {\k8}and
+Dialogue: 0,0:00:08.56,0:00:09.14,Default,,0,0,0,,{\k6}you {\k14}say {\k18}yo, {\k8}and
+Dialogue: 0,0:00:09.14,0:00:10.22,Default,,0,0,0,,{\k8}I'm {\k10}like {\k28}yo, {\k28}that's
+Dialogue: 0,0:00:10.22,0:00:11.24,Default,,0,0,0,,{\k18}nice. {\k10}But {\k12}then {\k36}{\1c&H00D7FF&}sometimes{\r}
+Dialogue: 0,0:00:11.24,0:00:11.86,Default,,0,0,0,,{\k14}I'm {\k16}like, {\k12}hey, {\k8}I
+Dialogue: 0,0:00:11.86,0:00:12.34,Default,,0,0,0,,{\k14}don't {\k10}want {\k10}to {\k14}say
+Dialogue: 0,0:00:12.34,0:00:13.76,Default,,0,0,0,,{\k20}yo. {\k28}I'm {\k30}tired. {\k28}Or
+Dialogue: 0,0:00:13.76,0:00:14.46,Default,,0,0,0,,{\k16}like {\k16}{\1c&H00D7FF&}something{\r} {\k14}just {\k24}{\1c&H00D7FF&}happened{\r}
+Dialogue: 0,0:00:14.46,0:00:15.12,Default,,0,0,0,,{\k14}that {\k10}made {\k8}me {\k34}sad.
+Dialogue: 0,0:00:15.12,0:00:15.82,Default,,0,0,0,,{\k46}I {\k10}just {\k8}want {\k6}to
+Dialogue: 0,0:00:15.82,0:00:16.52,Default,,0,0,0,,{\k6}be {\k8}a {\k34}person, {\k10}man.
+Dialogue: 0,0:00:16.88,0:00:18.06,Default,,0,0,0,,{\k12}So {\k16}yeah, {\k52}yes {\k16}and
+Dialogue: 0,0:00:18.06,0:00:19.06,Default,,0,0,0,,{\k16}no. {\k1}Is {\k22}Andrew {\k38}{\1c&H00D7FF&}Garfield{\r}
+Dialogue: 0,0:00:19.06,0:00:20.38,Default,,0,0,0,,{\k16}in {\k42}Uptown {\k34}Funk? {\k36}I
+Dialogue: 0,0:00:20.38,0:00:21.70,Default,,0,0,0,,{\k26}wish. {\k16}Is {\k20}Andrew {\k34}{\1c&H00D7FF&}Garfield{\r}
+Dialogue: 0,0:00:21.70,0:00:22.74,Default,,0,0,0,,{\k26}playing {\k34}Spider {\k18}-Man {\k26}again?
+Dialogue: 0,0:00:23.26,0:00:24.66,Default,,0,0,0,,{\k40}Oh, {\k26}you {\k36}almost {\k24}got
+Dialogue: 0,0:00:24.66,0:00:25.78,Default,,0,0,0,,{\k22}me. {\k16}No, {\k24}no, {\k20}no.

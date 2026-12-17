@@ -103,7 +103,7 @@ Il processing trasforma un video lungo in N clip renderizzate con score, transcr
    - **Audio:** picchi di loudness (RMS, LUFS a breve termine con `pyloudnorm`), eventi di risate, urla e applausi con un classificatore audio gratuito (YAMNet o PANNs).
    - **Visual:** motion intensity (optical flow medio con OpenCV su frame campionati), densità di cambi scena.
    - **Score finale** = combinazione pesata dei segnali; i pesi si calibrano poi con i dati reali (sezione 9).
-   - **Implementazione (WP-10, ADR 0015):** `src/clipper/processing/scoring/`, pesi e soglie in `config/scoring.yaml`. Pre-filtro con volume RMS dal WAV, ritmo del parlato, enfasi (`!`/`?`) e durata ideale 20–45 s; NMS sui quasi-duplicati prima dei top-K; LLM con schema `ClipJudgement`; i candidati giudicati precedono gli altri. Eventi audio e motion sono rinviati (`SubScores.motion = None`). `clipper process` sceglie le clip migliori senza sovrapposizioni (`clip_00` è la migliore), scrive `scores.json` con il perché della scelta e ripiega sul solo pre-filtro se Ollama non risponde (`--no-llm` per forzarlo). Il few-shot dallo storico arriverà con WP-19.
+   - **Implementazione (WP-10, ADR 0015):** `src/clipper/processing/scoring/`, pesi e soglie in `config/scoring.yaml`. Pre-filtro con volume RMS dal WAV, ritmo del parlato, enfasi (`!`/`?`) e durata ideale 20–45 s; NMS sui quasi-duplicati prima dei top-K; LLM con schema `ClipJudgement`; i candidati giudicati precedono gli altri. Eventi audio e motion sono rinviati (`SubScores.motion = None`). Un riassunto del video intero (1 chiamata LLM) va a giudice, rifinitura e post, il titolo sul video deve dire di cosa si parla e le clip con coerenza < `selection.min_coherence` (60) non si rendono (ADR 0023). `clipper process` sceglie le clip migliori senza sovrapposizioni (`clip_00` è la migliore), scrive `scores.json` con il perché della scelta e ripiega sul solo pre-filtro se Ollama non risponde (`--no-llm` per forzarlo). Il few-shot dallo storico arriverà con WP-19.
    - **Rifinitura e viralità (ADR 0016):** candidati 25–90 s (ideale 35–75 s); l'LLM dà anche un voto di `virality` (→ `trend_score`, peso più alto) e, per le migliori `refine.top_m` clip, sceglie tra le frasi di una finestra allargata l'inizio che non richiede contesto e la fine con il payoff; la versione rifinita sostituisce l'originale solo se lo score sale. Si rendono solo clip giudicate dall'LLM con score ≥ `selection.min_score` (almeno la migliore), con al più `selection.max_overlap_s` in comune tra loro (ADR 0017); `--min-duration`/`--max-duration` cambiano la durata per un singolo run.
 5. **Hook optimization:** i primi 1–3 s decidono la retention. Se il momento migliore è a metà clip, si antepone come cold open (2–3 s) e poi si riparte dall'inizio del segmento.
 6. **Reframing 9:16:** face detection (MediaPipe o YOLOv8-face) → tracking (ByteTrack, via libreria `supervision`) → scelta di chi inquadrare → smoothing della traiettoria del crop (filtro di Kalman o EMA) per evitare jitter → crop 1080×1920. Nelle inquadrature larghe senza volti: layout con sfondo sfocato (blur fill).
@@ -170,6 +170,7 @@ Il campo `claims` alimenta il check di factual consistency (sezione 5): ogni cla
 - **Per piattaforma:** `#Shorts` solo su YouTube; su TikTok testo più corto e colloquiale; su Instagram 3–5 hashtag mirati.
 - **Variant generation:** generate 2–3 hook alternativi per clip e ruotateli su account o giorni diversi. È il carburante dell'A/B testing (sezione 9).
 - **Validazione:** Pydantic sul JSON, limiti di lunghezza per piattaforma, blocklist di parole e hashtag bannati o shadowbannati. Se la validazione fallisce: fino a 2 retry con l'errore nel prompt, poi auto-reject.
+- **Implementazione (WP-15, ADR 0019):** `clipper process` scrive `<clip>.post.json` e `<clip>.post.txt` accanto a ogni clip; le regole (hashtag, `#Shorts`, blocklist, lunghezze, disclosure) sono applicate nel codice dopo l'LLM, config in `config/metadata.yaml`. Few-shot da `examples` in config, 2 ganci alternativi in `hook_variants` (campo nuovo di `ClipMetadata`) e verifica deterministica di claims e numeri sulla trascrizione della clip, con retry (ADR 0021). La lingua dei testi è detta per nome nei prompt e controllata: post in un'altra lingua → retry, titolo sul video in un'altra lingua → scartato (ADR 0022).
 
 ## 7. Distribution
 
@@ -207,6 +208,10 @@ Un singolo server con Docker Compose basta fino a qualche centinaio di clip al g
 | API interna | FastAPI | endpoint WebSub, eventi interni, callback dei bottoni di review |
 | Notifiche e review | bot Telegram | review dal telefono con inline keyboard; alert sugli errori; pacchetti semi-manuali |
 | Osservabilità | log JSON strutturati (structlog) + Grafana o Metabase self-hosted (+ Sentry free tier, opzionale) | capire dove si blocca la pipeline senza leggere log a mano |
+
+**Pubblicazione locale (ADR 0024):** come il batch, senza DB né Redis: `clipper publish run` (ogni 15 minuti) tiene una coda su file (`publish_queue.json`) con slot distanziati per piattaforma, al più un post per giro, kill switch su file (`clipper publish kill-switch`) e `DRY_RUN` di default. Primo publisher: Instagram Reels con upload resumable dal PC (`clipper auth instagram`); YouTube e TikTok da fare.
+
+**Batch su cartella (ADR 0020):** per un solo creator sul PC di casa, `clipper batch <cartella>` sostituisce coda e DB: processa solo i video nuovi (stato in `batch_state.json`, video identificati dallo SHA-256), uno alla volta con un lock su file, ogni ora dall'Utilità di pianificazione di Windows (`scripts/windows/`); retry fino a 3 tentativi e niente run senza Ollama. Config in `config/batch.yaml`.
 
 **Retention dello storage (nuovo, per restare nei 10 GB gratuiti):** il raw footage si cancella dopo che tutte le sue clip sono in stato finale; i render MP4 si cancellano 14 giorni dopo la pubblicazione; transcript, metadata e metriche (piccoli) si tengono per sempre, perché sono i dati di training. Regole in `config/storage.yaml`, chiavi `{kind}/{video_id}/{version}/{name}`, comando `clipper storage retention [--apply]` (ADR 0005).
 
@@ -367,7 +372,7 @@ clipping-pipeline/
 │   ├── analytics/            # collector per piattaforma, KPI
 │   ├── learning/             # few-shot refresh, bandit, ranker
 │   ├── api/                  # FastAPI app
-│   └── cli.py                # `clipper process <file>`, `clipper doctor`, ecc.
+│   └── cli.py                # `clipper process <file>`, `clipper batch <dir>`, `clipper doctor`, ecc.
 └── tests/
     ├── fixtures/             # generate da script (vedi 13.5)
     ├── unit/

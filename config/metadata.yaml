@@ -1,0 +1,79 @@
+# Titoli, caption e hashtag per piattaforma (PLAN §6, WP-15, ADR 0019).
+# L'LLM propone i testi; lunghezze, hashtag obbligatori/vietati e disclosure li applica il
+# codice, così il risultato rispetta sempre le regole anche se il modello sbaglia.
+enabled: true
+
+creator:
+  # Chi sei e di cosa parli, in una frase: entra nel prompt, così i testi hanno la tua voce.
+  # Esempio: "studente di ingegneria meccanica che parla di studio, palestra e soldi"
+  description: ""
+  # Lingua dei testi: "auto" = la stessa del video (dal transcript), altrimenti es. "it", "en".
+  language: auto
+  # Invito all'azione in fondo alle caption di TikTok e Instagram (vuoto = nessuno).
+  call_to_action: ""
+
+# Testi aggiunti sempre in fondo a ogni post. Se un post è pubblicità pagata va dichiarato
+# (in Olanda Reclamecode: es. "#adv"); lasciate vuoto per i contenuti non sponsorizzati.
+required_disclosures: []
+
+# Hashtag e parole mai usati (senza distinzione tra maiuscole e minuscole). Gli hashtag
+# generici non aiutano la distribuzione e sprecano posti.
+blocklist:
+  - "#fyp"
+  - "#foryou"
+  - "#foryoupage"
+  - "#viral"
+  - "#xyzbca"
+
+hashtags:
+  # Quanti ne può proporre l'LLM: generici (argomento ampio) e di nicchia (specifici).
+  broad_max: 2
+  niche_max: 4
+
+platforms:
+  youtube:
+    title_max_chars: 100
+    caption_max_chars: 500
+    max_hashtags: 5
+    # Per gli Shorts: sempre presente, e solo su YouTube.
+    required_hashtags: ["#Shorts"]
+  tiktok:
+    caption_max_chars: 300
+    max_hashtags: 5
+    required_hashtags: []
+  instagram:
+    caption_max_chars: 600
+    max_hashtags: 5
+    required_hashtags: []
+
+# Esempi dei vostri post migliori (few-shot): il modello ne imita tono, lunghezza e stile,
+# non gli argomenti. Basta uno dei tre campi per esempio; più sono simili ai video che
+# processate, meglio è. Lasciate [] finché non ne avete.
+examples: []
+#  - youtube_title: "Ho studiato 3 ore al giorno per un mese: com'è andata"
+#    tiktok_caption: "Voi quante ore riuscite a stare concentrati?"
+#    instagram_caption: "Il problema non erano le ore. Era come le usavo."
+max_examples: 10
+
+# Ganci alternativi al titolo sul video, salvati nel post per l'A/B test (PLAN §9).
+hook_variants:
+  count: 2
+  max_words: 8
+
+# Verifica dei testi sulla trascrizione della clip (PLAN §5): niente fatti inventati.
+claims:
+  enabled: true
+  # Frazione delle parole di contenuto di ogni claim che deve comparire nella trascrizione.
+  min_support: 0.5
+  min_word_chars: 4
+  # Confronto sulle prime 5 lettere (senza l'ultima nelle parole corte): "studiare" e
+  # "studio", "notte" e "notti" contano come la stessa parola.
+  stem_chars: 5
+  # Ogni numero scritto nei testi deve comparire nella trascrizione (in cifre o in lettere).
+  check_numbers: true
+
+# Tentativi con l'errore nel prompt se i testi violano blocklist o verifica dei claims, poi
+# la clip resta senza post.
+max_retries: 2
+# Tetto al transcript della clip mandato al modello.
+max_transcript_chars: 4000

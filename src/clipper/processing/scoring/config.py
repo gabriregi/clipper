@@ -7,6 +7,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from clipper.processing.scoring.context import ContextConfig
 from clipper.settings import load_yaml_config
 
 PREFILTER_SIGNALS = ("audio_peak", "speech_rate", "emphasis", "duration_fit")
@@ -100,6 +101,8 @@ class ScoringConfig:
     min_score: float
     refine: RefineConfig
     report_top_n: int
+    context: ContextConfig
+    min_coherence: float | None = None
 
     def __post_init__(self) -> None:
         if self.top_k < 0:
@@ -114,6 +117,8 @@ class ScoringConfig:
             raise ValueError("selection.max_overlap_s deve essere >= 0")
         if not 0 <= self.min_score <= 100:
             raise ValueError("selection.min_score deve stare in [0, 100]")
+        if self.min_coherence is not None and not 0 <= self.min_coherence <= 100:
+            raise ValueError("selection.min_coherence deve stare in [0, 100]")
         if self.report_top_n < 0:
             raise ValueError("report.top_n deve essere >= 0")
 
@@ -152,6 +157,15 @@ class ScoringConfig:
                 context_after_s=float(data["refine"]["context_after_s"]),
             ),
             report_top_n=int(data["report"]["top_n"]),
+            context=ContextConfig(
+                enabled=bool(data["context"]["enabled"]),
+                max_transcript_chars=int(data["context"]["max_transcript_chars"]),
+            ),
+            min_coherence=(
+                float(data["selection"]["min_coherence"])
+                if data["selection"].get("min_coherence") is not None
+                else None
+            ),
         )
 
     @classmethod

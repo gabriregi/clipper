@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Built a cable\Nsystem that fails
+Dialogue: 0,0:00:00.00,0:00:01.20,Default,,0,0,0,,{\k26}A {\k28}double {\k26}-ended {\k40}cable
+Dialogue: 0,0:00:01.20,0:00:02.36,Default,,0,0,0,,{\k32}reel. {\k20}It {\k36}{\1c&H00D7FF&}connects{\r} {\k18}to
+Dialogue: 0,0:00:02.36,0:00:03.18,Default,,0,0,0,,{\k8}the {\k28}motor. {\k14}When {\k10}the
+Dialogue: 0,0:00:03.18,0:00:04.24,Default,,0,0,0,,{\k24}motor {\k28}moves {\k24}out, {\k14}it
+Dialogue: 0,0:00:04.24,0:00:05.28,Default,,0,0,0,,{\k32}pulls {\k20}the {\k30}cable {\k22}from
+Dialogue: 0,0:00:05.28,0:00:06.12,Default,,0,0,0,,{\k14}the {\k20}reel. {\k24}When {\k10}the
+Dialogue: 0,0:00:06.12,0:00:07.24,Default,,0,0,0,,{\k20}motor {\k26}moves {\k30}back, {\k18}the
+Dialogue: 0,0:00:07.24,0:00:08.88,Default,,0,0,0,,{\k26}reel {\k54}quietly {\k52}returns {\k32}under
+Dialogue: 0,0:00:08.88,0:00:09.94,Default,,0,0,0,,{\k14}the {\k32}desk. {\k18}The {\k26}cable
+Dialogue: 0,0:00:09.94,0:00:10.80,Default,,0,0,0,,{\k28}system {\k28}took {\k16}me {\k14}a
+Dialogue: 0,0:00:10.80,0:00:11.72,Default,,0,0,0,,{\k24}whole {\k28}week {\k18}to {\k22}build.
+Dialogue: 0,0:00:11.90,0:00:12.86,Default,,0,0,0,,{\k28}I {\k16}was {\k18}so {\k34}happy
+Dialogue: 0,0:00:12.86,0:00:13.86,Default,,0,0,0,,{\k22}when {\k12}it {\k28}finally {\k38}worked.
+Dialogue: 0,0:00:14.26,0:00:15.22,Default,,0,0,0,,{\k48}Then {\k8}I {\k22}found {\k18}out
+Dialogue: 0,0:00:15.22,0:00:16.08,Default,,0,0,0,,{\k28}{\1c&H00D7FF&}something{\r} {\k20}called {\k12}the {\k26}leaner
+Dialogue: 0,0:00:16.08,0:00:17.24,Default,,0,0,0,,{\k22}slide {\k30}exist. {\k50}It {\k14}has
+Dialogue: 0,0:00:17.24,0:00:18.36,Default,,0,0,0,,{\k16}no {\k24}moving {\k34}wires {\k38}and
+Dialogue: 0,0:00:18.36,0:00:19.54,Default,,0,0,0,,{\k12}is {\k24}much {\k40}faster. {\k22}Anyway,
+Dialogue: 0,0:00:19.76,0:00:20.56,Default,,0,0,0,,{\k8}we {\k28}managed {\k16}the {\k28}wires
+Dialogue: 0,0:00:20.56,0:00:21.72,Default,,0,0,0,,{\k56}{\1c&H00D7FF&}perfectly.{\r} {\k18}As {\k18}long {\k10}as
+Dialogue: 0,0:00:21.72,0:00:22.56,Default,,0,0,0,,{\k16}you {\k12}do {\k26}not {\k30}look
+Dialogue: 0,0:00:22.56,0:00:23.54,Default,,0,0,0,,{\k22}under {\k14}the {\k26}desk. {\k6}So
+Dialogue: 0,0:00:23.54,0:00:24.08,Default,,0,0,0,,{\k18}how {\k12}do {\k8}we {\k16}make
+Dialogue: 0,0:00:24.08,0:00:25.20,Default,,0,0,0,,{\k14}the {\k32}desk {\k24}less {\k42}boring?
+Dialogue: 0,0:00:25.38,0:00:26.00,Default,,0,0,0,,{\k18}Let's {\k16}put {\k10}a {\k18}phone
+Dialogue: 0,0:00:26.00,0:00:26.32,Default,,0,0,0,,{\k22}on {\k10}it.

@@ -43,8 +43,10 @@ che si può ricavare da quel passaggio.
 
 Regole:
 - L'inizio deve reggersi da solo e agganciare subito: una domanda, un'affermazione forte o \
-l'inizio di una storia. Scarta frasi che rimandano a cose dette prima ("come dicevo", \
-"questo", "now with…", "so…").
+l'inizio di una storia. Chi guarda non ha visto il resto del video: meglio partire una o \
+due frasi prima, dove si dice di cosa si parla, che da "it", "this", "the desk", "two \
+hours later". Scarta frasi che rimandano a cose dette prima ("come dicevo", "questo", \
+"now with…", "so…").
 - La fine deve contenere il payoff: la risposta, la rivelazione, la battuta o la frase \
 che chiude il ragionamento. Non fermarti prima della conclusione.
 - La durata (fine dell'ultima frase meno inizio della prima) deve stare tra \
@@ -52,8 +54,10 @@ che chiude il ragionamento. Non fermarti prima della conclusione.
 Rispondi solo con l'oggetto JSON richiesto; in `reason` spiega la scelta in una frase."""
 
 REFINE_USER = """\
-Frasi del passaggio:
+{context}Frasi del passaggio:
 {lines}"""
+
+CONTEXT = "Il video intero (chi guarda la clip NON lo conosce): {context}\n"
 
 
 class BoundaryChoice(BaseModel):
@@ -95,11 +99,14 @@ def window_sentences(
     return [s for s in sentences if s.end > lo and s.start < hi]
 
 
-def refine_prompt(window: Sequence[Sentence], max_chars: int) -> str:
+def refine_prompt(window: Sequence[Sentence], max_chars: int, video_context: str = "") -> str:
     lines = "\n".join(
         f"[{n}] {s.start:.1f}-{s.end:.1f}s: {s.text}" for n, s in enumerate(window, start=1)
     )
-    return REFINE_USER.format(lines=truncate(lines, max_chars))
+    return REFINE_USER.format(
+        context=CONTEXT.format(context=video_context) if video_context else "",
+        lines=truncate(lines, max_chars),
+    )
 
 
 def candidate_from_choice(
@@ -133,6 +140,7 @@ def refine_top(
     max_duration_s: float,
     llm: LLMProvider,
     loudness: Sequence[float] | None = None,
+    video_context: str = "",
 ) -> list[RankedClip]:
     """`ranked` con le migliori `top_m` clip giudicate eventualmente rifinite, riordinato.
 
@@ -158,7 +166,9 @@ def refine_top(
         cid = item.clip.clip_id
         try:
             choice = llm.generate_json(
-                system, refine_prompt(window, config.max_transcript_chars), BoundaryChoice
+                system,
+                refine_prompt(window, config.max_transcript_chars, video_context),
+                BoundaryChoice,
             )
         except LLMOutputError as exc:
             log.warning(
@@ -171,7 +181,7 @@ def refine_top(
             item.candidate.end_ms,
         ):
             continue
-        verdict = try_judge(llm, new, transcript, config)
+        verdict = try_judge(llm, new, transcript, config, video_context)
         if verdict is None:
             continue
         refined = make_ranked(transcript, new, ctx, config, verdict, refined_from=item.candidate)

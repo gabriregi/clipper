@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}This desk has 3\Nserious problems
+Dialogue: 0,0:00:00.00,0:00:10.59,Default,,0,0,0,,{\k44}Two {\k44}hours {\k48}later. {\k44}It
+Dialogue: 0,0:00:10.59,0:00:12.01,Default,,0,0,0,,{\k18}works {\k46}{\1c&H00D7FF&}perfectly.{\r} {\k36}Except {\k22}for
+Dialogue: 0,0:00:12.01,0:00:13.39,Default,,0,0,0,,{\k22}three {\k40}very {\k36}serious {\k40}{\1c&H00D7FF&}problems.{\r}
+Dialogue: 0,0:00:13.69,0:00:14.85,Default,,0,0,0,,{\k22}First, {\k12}the {\k30}motors {\k30}are
+Dialogue: 0,0:00:14.85,0:00:16.23,Default,,0,0,0,,{\k28}too {\k38}slow. {\k26}Though, {\k12}they
+Dialogue: 0,0:00:16.23,0:00:16.91,Default,,0,0,0,,{\k6}may {\k18}be {\k8}still {\k36}faster
+Dialogue: 0,0:00:16.91,0:00:17.67,Default,,0,0,0,,{\k20}than {\k6}I {\k16}make {\k34}videos.
+Dialogue: 0,0:00:18.03,0:00:19.01,Default,,0,0,0,,{\k28}Second, {\k16}there {\k12}are {\k20}too
+Dialogue: 0,0:00:19.01,0:00:20.27,Default,,0,0,0,,{\k20}many {\k26}moving {\k38}wires {\k42}inside
+Dialogue: 0,0:00:20.27,0:00:21.23,Default,,0,0,0,,{\k16}the {\k30}desk. {\k18}They {\k18}look
+Dialogue: 0,0:00:21.23,0:00:22.17,Default,,0,0,0,,{\k42}messy {\k24}and {\k10}can {\k18}get
+Dialogue: 0,0:00:22.17,0:00:22.97,Default,,0,0,0,,{\k26}caught {\k20}on {\k22}on {\k12}other
+Dialogue: 0,0:00:22.97,0:00:24.27,Default,,0,0,0,,{\k38}parts. {\k12}The {\k22}biggest {\k44}problem
+Dialogue: 0,0:00:24.27,0:00:25.15,Default,,0,0,0,,{\k28}is {\k12}that {\k14}the {\k34}desk
+Dialogue: 0,0:00:25.15,0:00:26.27,Default,,0,0,0,,{\k22}is {\k18}just {\k30}too {\k42}boring.

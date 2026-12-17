@@ -34,3 +34,7 @@ tests/fixtures/generated/
 .DS_Store
 .idea/
 .vscode/
+
+# Output del batch e log locali
+clips/
+logs/

@@ -1,0 +1,71 @@
+{
+  "clip": "clip_04.mp4",
+  "metadata": {
+    "hook_text": "This desk has 3 serious problems",
+    "titles": {
+      "youtube": "3 Serious Problems With This Motorized Desk",
+      "tiktok": "This desk has 3 serious problems",
+      "instagram": "This desk has 3 serious problems"
+    },
+    "captions": {
+      "youtube": "The desk works perfectly but has three serious flaws: slow motors, messy internal wiring, and a boring design.",
+      "tiktok": "Would you fix the wires or just buy a new desk?",
+      "instagram": "It works perfectly, but this desk has three serious problems you need to know about. The slow motors and messy internal wiring are annoying, but the biggest issue is that it is just too boring."
+    },
+    "hashtags": {
+      "broad": [
+        "#desksetup"
+      ],
+      "niche": [
+        "#motorizeddesk",
+        "#deskreview",
+        "#diydesk"
+      ]
+    },
+    "claims": [
+      "The desk works perfectly.",
+      "The motors are too slow.",
+      "There are too many moving wires inside the desk.",
+      "The wires look messy and can get caught on other parts.",
+      "The desk is too boring."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Why is this desk so boring?",
+      "Are these desk motors too slow?"
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "3 Serious Problems With This Motorized Desk",
+      "text": "The desk works perfectly but has three serious flaws: slow motors, messy internal wiring, and a boring design.\n\n#Shorts #motorizeddesk #deskreview #diydesk #desksetup",
+      "hashtags": [
+        "#Shorts",
+        "#motorizeddesk",
+        "#deskreview",
+        "#diydesk",
+        "#desksetup"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you fix the wires or just buy a new desk?\n\n#motorizeddesk #deskreview #diydesk #desksetup",
+      "hashtags": [
+        "#motorizeddesk",
+        "#deskreview",
+        "#diydesk",
+        "#desksetup"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "It works perfectly, but this desk has three serious problems you need to know about. The slow motors and messy internal wiring are annoying, but the biggest issue is that it is just too boring.\n\n#motorizeddesk #deskreview #diydesk #desksetup",
+      "hashtags": [
+        "#motorizeddesk",
+        "#deskreview",
+        "#diydesk",
+        "#desksetup"
+      ]
+    }
+  }
+}

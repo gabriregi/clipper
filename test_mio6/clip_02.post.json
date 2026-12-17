@@ -1,0 +1,74 @@
+{
+  "clip": "clip_02.mp4",
+  "metadata": {
+    "hook_text": "One Coil Charges Your Whole Desk",
+    "titles": {
+      "youtube": "One Coil Charges Your Whole Desk: The AirPower Tribute",
+      "tiktok": "One Coil Charges Your Whole Desk",
+      "instagram": "One Coil Charges Your Whole Desk"
+    },
+    "captions": {
+      "youtube": "The creator builds a smart desk inspired by Apple's canceled AirPower, using a single moving wireless charging coil to charge devices anywhere on the surface.",
+      "tiktok": "Would you trust one moving coil to charge your whole desk? 🤔",
+      "instagram": "Apple canceled AirPower, so this creator built a smarter version using just one moving wireless charging coil. It charges your phone anywhere on the desk without needing hundreds of expensive coils."
+    },
+    "hashtags": {
+      "broad": [
+        "#tech",
+        "#engineering"
+      ],
+      "niche": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#diytech"
+      ]
+    },
+    "claims": [
+      "The creator built a smart desk inspired by Apple's canceled AirPower.",
+      "The desk uses a single moving wireless charging coil to charge devices.",
+      "Covering a whole desk with static coils would require 600 coils.",
+      "Using 600 coils would be too expensive and bad for the environment."
+    ],
+    "required_disclosures": [],
+    "hook_variants": [
+      "Why Apple's AirPower Failed",
+      "One Coil, Infinite Charging"
+    ]
+  },
+  "posts": {
+    "youtube": {
+      "title": "One Coil Charges Your Whole Desk: The AirPower Tribute",
+      "text": "The creator builds a smart desk inspired by Apple's canceled AirPower, using a single moving wireless charging coil to charge devices anywhere on the surface.\n\n#Shorts #airpower #wirelesscharging #smartdesk #diytech",
+      "hashtags": [
+        "#Shorts",
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#diytech"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "text": "Would you trust one moving coil to charge your whole desk? 🤔\n\n#airpower #wirelesscharging #smartdesk #diytech #tech",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#diytech",
+        "#tech"
+      ]
+    },
+    "instagram": {
+      "title": null,
+      "text": "Apple canceled AirPower, so this creator built a smarter version using just one moving wireless charging coil. It charges your phone anywhere on the desk without needing hundreds of expensive coils.\n\n#airpower #wirelesscharging #smartdesk #diytech #tech",
+      "hashtags": [
+        "#airpower",
+        "#wirelesscharging",
+        "#smartdesk",
+        "#diytech",
+        "#tech"
+      ]
+    }
+  }
+}

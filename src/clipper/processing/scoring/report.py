@@ -48,6 +48,8 @@ def write_report(
     llm_used: bool,
     top_n: int,
     crop_centers: Sequence[float | None] | None = None,
+    post_files: Sequence[Path | None] | None = None,
+    video_context: str = "",
 ) -> Path:
     """Le clip rese (con il file prodotto e il centro del crop) e i primi `top_n` del ranking.
 
@@ -55,12 +57,17 @@ def write_report(
     se non è stato trovato un volto (crop centrale, ADR 0017)."""
     outputs = {id(item): out for item, out in selected}
     centers = list(crop_centers) if crop_centers is not None else [None] * len(selected)
+    posts = list(post_files) if post_files is not None else [None] * len(selected)
     report = {
         "llm_used": llm_used,
+        "video_context": video_context or None,
         "candidates": len(ranked),
         "selected": [
-            _entry(i, item, out) | {"crop_center_x": center}
-            for i, ((item, out), center) in enumerate(zip(selected, centers, strict=True), 1)
+            _entry(i, item, out)
+            | {"crop_center_x": center, "post": post.name if post is not None else None}
+            for i, ((item, out), center, post) in enumerate(
+                zip(selected, centers, posts, strict=True), 1
+            )
         ],
         "ranking": [
             _entry(i, item, outputs.get(id(item))) for i, item in enumerate(ranked[:top_n], 1)

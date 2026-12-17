@@ -447,3 +447,17 @@ def test_process_video_uses_face_crop_and_title(fixtures_dir: Path, tmp_path: Pa
     assert selected["crop_center_x"] == pytest.approx(0.3)
     assert selected["title"] == "Titolo dal modello"
     assert "Titolo dal modello" in (tmp_path / "clip_00.ass").read_text("utf-8")
+
+
+def test_title_can_stay_for_the_whole_clip() -> None:
+    import dataclasses
+
+    from clipper.processing.captions import title_event
+
+    assert BRAND.title is not None
+    whole = dataclasses.replace(BRAND.title, duration_s=None)
+    event = title_event("I built a desk", whole, clip_duration_s=27.5)
+    assert event is not None
+    assert ",0:00:00.00,0:00:27.50,Title," in event
+    five = dataclasses.replace(BRAND.title, duration_s=5.0)
+    assert ",0:00:05.00,Title," in (title_event("I built a desk", five, 27.5) or "")

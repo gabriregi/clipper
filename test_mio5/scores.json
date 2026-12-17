@@ -1,0 +1,923 @@
+{
+  "llm_used": true,
+  "candidates": 342,
+  "selected": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 216.12,
+      "end_s": 241.94,
+      "duration_s": 25.82,
+      "score": 75.26,
+      "judged_by_llm": true,
+      "prefilter_score": 71.33,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 75.0,
+        "emotional_peak": 60.0,
+        "payoff": 80.0,
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 61.11560944892429,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il titolo iniziale crea una forte curiosità tecnica, ma la coerenza è penalizzata dal fatto che la spiegazione si basa su un'analogia inventata ('straw') che potrebbe confondere chi cerca informazioni reali.",
+      "title": "Charge 3 devices at once?",
+      "refined_from": null,
+      "text": "Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly moves between them. If the coil moves faster than the device…",
+      "crop_center_x": null,
+      "post": "clip_00.post.json"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 36.8,
+      "end_s": 63.44,
+      "duration_s": 26.64,
+      "score": 74.09,
+      "judged_by_llm": true,
+      "prefilter_score": 63.42,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 72.0,
+        "emotional_peak": 60.0,
+        "payoff": 75.0,
+        "audio_peak": 54.778837432369265
+      },
+      "signals": {
+        "audio_peak": 54.778837432369265,
+        "speech_rate": 58.68316157884506,
+        "emphasis": 37.53753753753754,
+        "duration_fit": 100.0
+      },
+      "reason": "Il hook è forte grazie alla rivelazione shockante sulla cancellazione del prodotto e alla promessa di una soluzione alternativa, ma la clip perde coerenza e impatto finale perché si interrompe bruscamente sulla descrizione del concetto senza mostrare il risultato o la conclusione del progetto.",
+      "title": "Apple lo cancellò. Io lo costruii.",
+      "refined_from": null,
+      "text": "So I waited and waited and waited and waited until the 9th next year. I already had a job and it was still not out. Then I searched a line and guess what? Apple had already canceled it in 2019. To make up for those wasted 9 years, I decided…",
+      "crop_center_x": 0.4916357100009918,
+      "post": "clip_01.post.json"
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 155.68,
+      "end_s": 182.0,
+      "duration_s": 26.32,
+      "score": 72.46,
+      "judged_by_llm": true,
+      "prefilter_score": 61.23,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 70.0,
+        "trend_score": 75.0,
+        "emotional_peak": 80.0,
+        "payoff": 85.0,
+        "audio_peak": 44.23100067389014
+      },
+      "signals": {
+        "audio_peak": 44.23100067389014,
+        "speech_rate": 65.76876189018397,
+        "emphasis": 37.99392097264439,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: il twist umoristico finale ('As long as you do not look under the desk') crea un momento di condivisione e sorpresa. Difetto principale: l'hook iniziale è descrittivo e non abbastanza urgente da fermare lo scroll immediatamente rispetto a contenuti più visivamente impattanti.",
+      "title": "Built a cable system that fails",
+      "refined_from": null,
+      "text": "A double -ended cable reel. It connects to the motor. When the motor moves out, it pulls the cable from the reel. When the motor moves back, the reel quietly returns under the desk. The cable system took me a whole week to build. I was so h…",
+      "crop_center_x": null,
+      "post": "clip_02.post.json"
+    },
+    {
+      "rank": 4,
+      "output": "clip_03.mp4",
+      "start_s": 283.44,
+      "end_s": 309.58,
+      "duration_s": 26.14,
+      "score": 71.69,
+      "judged_by_llm": true,
+      "prefilter_score": 57.36,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 75.0,
+        "audio_peak": 48.88311015505225
+      },
+      "signals": {
+        "audio_peak": 48.88311015505225,
+        "speech_rate": 76.23804858179267,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il concetto di scrivania che punisce l'uso del telefono è un hook forte e controintuitivo, ma la clip soffre di un finale promozionale generico e di una mancanza di contesto visivo immediato che riduce la coerenza per chi non vede il video.",
+      "title": "This desk punishes you for checking your phone",
+      "refined_from": null,
+      "text": "Press it and the desk lights up. A 25 minute timer appears under your phone. It reminds you to focus for 25 minutes. If you pick up your phone before the timer ends, the desk will refuse to charge it when you put it back. I added this becau…",
+      "crop_center_x": null,
+      "post": "clip_03.post.json"
+    },
+    {
+      "rank": 5,
+      "output": "clip_04.mp4",
+      "start_s": 118.65,
+      "end_s": 144.92,
+      "duration_s": 26.27,
+      "score": 65.82,
+      "judged_by_llm": true,
+      "prefilter_score": 39.49,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 40.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 70.0,
+        "audio_peak": 41.39195128546975
+      },
+      "signals": {
+        "audio_peak": 41.39195128546975,
+        "speech_rate": 0.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia finale ('too boring') e l'autocritica creano un tono umano e coinvolgente; difetto principale: la mancanza del contesto iniziale ('Two hours later', 'It works') rende la clip incomprensibile per chi non ha visto il video originale.",
+      "title": "This desk has 3 serious problems",
+      "refined_from": null,
+      "text": "Two hours later. It works perfectly. Except for three very serious problems. First, the motors are too slow. Though, they may be still faster than I make videos. Second, there are too many moving wires inside the desk. They look messy and c…",
+      "crop_center_x": 0.5061659544706345,
+      "post": "clip_04.post.json"
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "output": "clip_00.mp4",
+      "start_s": 216.12,
+      "end_s": 241.94,
+      "duration_s": 25.82,
+      "score": 75.26,
+      "judged_by_llm": true,
+      "prefilter_score": 71.33,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 75.0,
+        "emotional_peak": 60.0,
+        "payoff": 80.0,
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 61.11560944892429,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il titolo iniziale crea una forte curiosità tecnica, ma la coerenza è penalizzata dal fatto che la spiegazione si basa su un'analogia inventata ('straw') che potrebbe confondere chi cerca informazioni reali.",
+      "title": "Charge 3 devices at once?",
+      "refined_from": null,
+      "text": "Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly moves between them. If the coil moves faster than the device…"
+    },
+    {
+      "rank": 2,
+      "output": "clip_01.mp4",
+      "start_s": 36.8,
+      "end_s": 63.44,
+      "duration_s": 26.64,
+      "score": 74.09,
+      "judged_by_llm": true,
+      "prefilter_score": 63.42,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 72.0,
+        "emotional_peak": 60.0,
+        "payoff": 75.0,
+        "audio_peak": 54.778837432369265
+      },
+      "signals": {
+        "audio_peak": 54.778837432369265,
+        "speech_rate": 58.68316157884506,
+        "emphasis": 37.53753753753754,
+        "duration_fit": 100.0
+      },
+      "reason": "Il hook è forte grazie alla rivelazione shockante sulla cancellazione del prodotto e alla promessa di una soluzione alternativa, ma la clip perde coerenza e impatto finale perché si interrompe bruscamente sulla descrizione del concetto senza mostrare il risultato o la conclusione del progetto.",
+      "title": "Apple lo cancellò. Io lo costruii.",
+      "refined_from": null,
+      "text": "So I waited and waited and waited and waited until the 9th next year. I already had a job and it was still not out. Then I searched a line and guess what? Apple had already canceled it in 2019. To make up for those wasted 9 years, I decided…"
+    },
+    {
+      "rank": 3,
+      "output": "clip_02.mp4",
+      "start_s": 155.68,
+      "end_s": 182.0,
+      "duration_s": 26.32,
+      "score": 72.46,
+      "judged_by_llm": true,
+      "prefilter_score": 61.23,
+      "sub_scores": {
+        "hook_score": 65.0,
+        "coherence_score": 70.0,
+        "trend_score": 75.0,
+        "emotional_peak": 80.0,
+        "payoff": 85.0,
+        "audio_peak": 44.23100067389014
+      },
+      "signals": {
+        "audio_peak": 44.23100067389014,
+        "speech_rate": 65.76876189018397,
+        "emphasis": 37.99392097264439,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: il twist umoristico finale ('As long as you do not look under the desk') crea un momento di condivisione e sorpresa. Difetto principale: l'hook iniziale è descrittivo e non abbastanza urgente da fermare lo scroll immediatamente rispetto a contenuti più visivamente impattanti.",
+      "title": "Built a cable system that fails",
+      "refined_from": null,
+      "text": "A double -ended cable reel. It connects to the motor. When the motor moves out, it pulls the cable from the reel. When the motor moves back, the reel quietly returns under the desk. The cable system took me a whole week to build. I was so h…"
+    },
+    {
+      "rank": 4,
+      "output": "clip_03.mp4",
+      "start_s": 283.44,
+      "end_s": 309.58,
+      "duration_s": 26.14,
+      "score": 71.69,
+      "judged_by_llm": true,
+      "prefilter_score": 57.36,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 75.0,
+        "audio_peak": 48.88311015505225
+      },
+      "signals": {
+        "audio_peak": 48.88311015505225,
+        "speech_rate": 76.23804858179267,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il concetto di scrivania che punisce l'uso del telefono è un hook forte e controintuitivo, ma la clip soffre di un finale promozionale generico e di una mancanza di contesto visivo immediato che riduce la coerenza per chi non vede il video.",
+      "title": "This desk punishes you for checking your phone",
+      "refined_from": null,
+      "text": "Press it and the desk lights up. A 25 minute timer appears under your phone. It reminds you to focus for 25 minutes. If you pick up your phone before the timer ends, the desk will refuse to charge it when you put it back. I added this becau…"
+    },
+    {
+      "rank": 5,
+      "output": null,
+      "start_s": 191.88,
+      "end_s": 221.24,
+      "duration_s": 29.36,
+      "score": 71.48,
+      "judged_by_llm": true,
+      "prefilter_score": 74.27,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 75.0,
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 68.1872390371081,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il titolo iniziale è forte e visivo, ma la clip soffre di una struttura frammentata che spazia dalla descrizione tecnica a una domanda retorica finale senza una risoluzione chiara o un payoff emotivo soddisfacente.",
+      "title": "This Desk Charges Your Phone",
+      "refined_from": null,
+      "text": "Whenever you place your phone on the desk, our little fairy cat of light and power moves under it. It then summons the mysterious electric power from the cyber world to charge your phone. Once one device is full, the desk looks for the next…"
+    },
+    {
+      "rank": 6,
+      "output": "clip_04.mp4",
+      "start_s": 118.65,
+      "end_s": 144.92,
+      "duration_s": 26.27,
+      "score": 65.82,
+      "judged_by_llm": true,
+      "prefilter_score": 39.49,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 40.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 70.0,
+        "audio_peak": 41.39195128546975
+      },
+      "signals": {
+        "audio_peak": 41.39195128546975,
+        "speech_rate": 0.0,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Punto di forza: l'ironia finale ('too boring') e l'autocritica creano un tono umano e coinvolgente; difetto principale: la mancanza del contesto iniziale ('Two hours later', 'It works') rende la clip incomprensibile per chi non ha visto il video originale.",
+      "title": "This desk has 3 serious problems",
+      "refined_from": null,
+      "text": "Two hours later. It works perfectly. Except for three very serious problems. First, the motors are too slow. Though, they may be still faster than I make videos. Second, there are too many moving wires inside the desk. They look messy and c…"
+    },
+    {
+      "rank": 7,
+      "output": null,
+      "start_s": 58.08,
+      "end_s": 92.88,
+      "duration_s": 34.8,
+      "score": 64.62,
+      "judged_by_llm": true,
+      "prefilter_score": 61.18,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 70.0,
+        "trend_score": 65.0,
+        "emotional_peak": 60.0,
+        "payoff": 40.0,
+        "audio_peak": 47.31291361508302
+      },
+      "signals": {
+        "audio_peak": 47.31291361508302,
+        "speech_rate": 69.34585090548255,
+        "emphasis": 28.73563218390805,
+        "duration_fit": 100.0
+      },
+      "reason": "L'hook iniziale è forte e promette una soluzione ingegneristica interessante, ma il segmento si interrompe prima di rivelare il 'come' o il risultato finale, lasciando la curiosità aperta.",
+      "title": "Charge your phone anywhere on your desk",
+      "refined_from": null,
+      "text": "So I wanted to build an AirPower the size of a desk. You would only need to put your phone on a desk and it would charge. You could even use it as a normal work desk. The idea behind AirPower is easy to understand. This is a wireless chargi…"
+    },
+    {
+      "rank": 8,
+      "output": null,
+      "start_s": 169.94,
+      "end_s": 196.08,
+      "duration_s": 26.14,
+      "score": 52.05,
+      "judged_by_llm": true,
+      "prefilter_score": 54.56,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 55.0,
+        "emotional_peak": 60.0,
+        "payoff": 70.0,
+        "audio_peak": 55.96028046350141
+      },
+      "signals": {
+        "audio_peak": 55.96028046350141,
+        "speech_rate": 11.606884347151114,
+        "emphasis": 38.255547054322854,
+        "duration_fit": 100.0
+      },
+      "reason": "Il concetto finale di scrivania interattiva è visivamente intrigante, ma l'inizio è debole e il contesto tecnico precedente manca, rendendo la clip confusa senza il video originale.",
+      "title": "Transform your desk into a screen",
+      "refined_from": null,
+      "text": "Then I found out something called the leaner slide exist. It has no moving wires and is much faster. Anyway, we managed the wires perfectly. As long as you do not look under the desk. So how do we make the desk less boring? Let's put a phon…"
+    },
+    {
+      "rank": 9,
+      "output": null,
+      "start_s": 18.12,
+      "end_s": 45.04,
+      "duration_s": 26.92,
+      "score": 47.44,
+      "judged_by_llm": true,
+      "prefilter_score": 65.16,
+      "sub_scores": {
+        "hook_score": 85.0,
+        "coherence_score": 60.0,
+        "trend_score": 35.0,
+        "emotional_peak": 40.0,
+        "payoff": 10.0,
+        "audio_peak": 53.86952572823982
+      },
+      "signals": {
+        "audio_peak": 53.86952572823982,
+        "speech_rate": 69.39311255304821,
+        "emphasis": 37.147102526002975,
+        "duration_fit": 100.0
+      },
+      "reason": "Il hook è forte e relazionabile, ma il segmento si interrompe bruscamente senza fornire la rivelazione promessa, rendendolo frustrante e non autoconclusivo.",
+      "title": "Why Apple killed AirPower",
+      "refined_from": null,
+      "text": "If you have used a round wireless charger, you know the phone had to be put right in the center. Move it a little and it will not charge. Sometimes, I put my phone on the charger and went to sleep. Then I woke up for class and found it was …"
+    },
+    {
+      "rank": 10,
+      "output": null,
+      "start_s": 80.64,
+      "end_s": 106.14,
+      "duration_s": 25.5,
+      "score": 42.86,
+      "judged_by_llm": true,
+      "prefilter_score": 65.74,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "trend_score": 35.0,
+        "emotional_peak": 30.0,
+        "payoff": 40.0,
+        "audio_peak": 52.27217046316217
+      },
+      "signals": {
+        "audio_peak": 52.27217046316217,
+        "speech_rate": 73.0287769784173,
+        "emphasis": 39.21568627450981,
+        "duration_fit": 100.0
+      },
+      "reason": "Il concetto di carica wireless mobile è interessante ma l'hook è debole e la clip si interrompe bruscamente senza mostrare il risultato o la conclusione.",
+      "title": "Charging without cables? Here's how",
+      "refined_from": null,
+      "text": "I mean, it would be very bad for the environment. Actually, there is a smarter way to solve this. Instead of using hundreds of coils, why not let one coil travel across the whole desk? There is a type of wireless charger that can track your…"
+    },
+    {
+      "rank": 11,
+      "output": null,
+      "start_s": 264.34,
+      "end_s": 295.1,
+      "duration_s": 30.76,
+      "score": 37.62,
+      "judged_by_llm": true,
+      "prefilter_score": 53.14,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 35.0,
+        "emotional_peak": 20.0,
+        "payoff": 40.0,
+        "audio_peak": 47.3716027554971
+      },
+      "signals": {
+        "audio_peak": 47.3716027554971,
+        "speech_rate": 57.80160397039942,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il contenuto è troppo tecnico e descrittivo, privo di un hook emotivo o narrativo che giustifichi l'interesse per un pubblico generale senza il contesto del video originale.",
+      "title": "This Desk Punishes You For Distraction",
+      "refined_from": null,
+      "text": "Then the charging cat comes out and reminds you to move. A raise button also appears on the desk. Tap it and the desk rises to my saved height. Another health feature moves my cup in front of me every hour. It reminds me to drink more water…"
+    },
+    {
+      "rank": 12,
+      "output": null,
+      "start_s": 2.86,
+      "end_s": 30.24,
+      "duration_s": 27.38,
+      "score": 33.94,
+      "judged_by_llm": true,
+      "prefilter_score": 56.96,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 60.0,
+        "trend_score": 25.0,
+        "emotional_peak": 30.0,
+        "payoff": 10.0,
+        "audio_peak": 53.86952572823982
+      },
+      "signals": {
+        "audio_peak": 53.86952572823982,
+        "speech_rate": 65.53917421212776,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il punto di forza è l'aneddoto personale sulla frustrazione della ricarica wireless, ma il difetto principale è che il segmento si interrompe senza fornire la soluzione o il payoff promesso, lasciando il pubblico insoddisfatto.",
+      "title": "Why your phone won't charge",
+      "refined_from": null,
+      "text": "To understand what it does, we need to go back on an Apple event 9 years ago. In 2017, I had just started college when Apple showed its wireless charging pad, AirPower. The best part was simple. Put your phone on it and it would charge. Thi…"
+    },
+    {
+      "rank": 13,
+      "output": null,
+      "start_s": 246.48,
+      "end_s": 276.4,
+      "duration_s": 29.92,
+      "score": 29.54,
+      "judged_by_llm": true,
+      "prefilter_score": 56.55,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 25.0,
+        "emotional_peak": 20.0,
+        "payoff": 15.0,
+        "audio_peak": 45.81716919401997
+      },
+      "signals": {
+        "audio_peak": 45.81716919401997,
+        "speech_rate": 77.54604605085996,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il titolo promette una rivelazione ('vedrete cosa fanno i puntini') ma il payoff è debole e la coerenza è bassa perché il video salta subito a dettagli tecnici senza chiudere la promessa iniziale.",
+      "title": "Cosa fanno questi puntini?",
+      "refined_from": null,
+      "text": "At the start of each day, you can set a few tasks. Every time you finish the task, a new dot lights up. You will see what these dots do at the end of the video. For the second feature, I added standing desk legs. I also changed their contro…"
+    },
+    {
+      "rank": 14,
+      "output": null,
+      "start_s": 232.44,
+      "end_s": 258.4,
+      "duration_s": 25.96,
+      "score": 28.3,
+      "judged_by_llm": true,
+      "prefilter_score": 54.0,
+      "sub_scores": {
+        "hook_score": 45.0,
+        "coherence_score": 30.0,
+        "trend_score": 25.0,
+        "emotional_peak": 20.0,
+        "payoff": 10.0,
+        "audio_peak": 40.92542470231033
+      },
+      "signals": {
+        "audio_peak": 40.92542470231033,
+        "speech_rate": 73.38783518639653,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il hook è debole e confuso ('I just made all that up' senza contesto), e il payoff è assente perché rimanda al resto del video ('at the end of the video'), rendendolo un segmento incompleto e poco coerente per un pubblico esterno.",
+      "title": "3 Hidden Desk Features",
+      "refined_from": null,
+      "text": "I just made all that up. I also put two fixed coils in the corner. You can charge extra devices there. There is also a Mac mini inside the desk. You can connect a monitor and use it as a computer. Besides charging animation and normal infor…"
+    },
+    {
+      "rank": 15,
+      "output": null,
+      "start_s": 134.4,
+      "end_s": 161.3,
+      "duration_s": 26.9,
+      "score": 16.06,
+      "judged_by_llm": true,
+      "prefilter_score": 52.66,
+      "sub_scores": {
+        "hook_score": 15.0,
+        "coherence_score": 20.0,
+        "trend_score": 12.0,
+        "emotional_peak": 10.0,
+        "payoff": 15.0,
+        "audio_peak": 44.23100067389014
+      },
+      "signals": {
+        "audio_peak": 44.23100067389014,
+        "speech_rate": 60.90088523976354,
+        "emphasis": 0.0,
+        "duration_fit": 100.0
+      },
+      "reason": "Il segmento inizia con un riferimento contestuale incomprensibile ('Though, they may be...') e manca di un hook visivo o narrativo forte, risultando troppo tecnico e frammentato per un pubblico generale.",
+      "title": "Ho trasformato la mia scrivania in un mostro",
+      "refined_from": null,
+      "text": "Though, they may be still faster than I make videos. Second, there are too many moving wires inside the desk. They look messy and can get caught on on other parts. The biggest problem is that the desk is just too boring. So I decided to spi…"
+    },
+    {
+      "rank": 16,
+      "output": null,
+      "start_s": 189.84,
+      "end_s": 221.24,
+      "duration_s": 31.4,
+      "score": 73.38,
+      "judged_by_llm": false,
+      "prefilter_score": 73.38,
+      "sub_scores": {
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 68.2049328689914,
+        "emphasis": 95.54140127388534,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I turn the desk into a transparent screen. Whenever you place your phone on the desk, our little fairy cat of light and power moves under it. It then summons the mysterious electric power from the cyber world to charge your phone. Once one …"
+    },
+    {
+      "rank": 17,
+      "output": null,
+      "start_s": 191.88,
+      "end_s": 222.78,
+      "duration_s": 30.9,
+      "score": 72.17,
+      "judged_by_llm": false,
+      "prefilter_score": 72.17,
+      "sub_scores": {
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 60.58549277083185,
+        "emphasis": 97.08737864077666,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Whenever you place your phone on the desk, our little fairy cat of light and power moves under it. It then summons the mysterious electric power from the cyber world to charge your phone. Once one device is full, the desk looks for the next…"
+    },
+    {
+      "rank": 18,
+      "output": null,
+      "start_s": 196.26,
+      "end_s": 222.78,
+      "duration_s": 26.52,
+      "score": 71.69,
+      "judged_by_llm": false,
+      "prefilter_score": 71.69,
+      "sub_scores": {
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 55.2792245841335,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It then summons the mysterious electric power from the cyber world to charge your phone. Once one device is full, the desk looks for the next device it can charge and start charging it. When there is nothing left, the coil returns under the…"
+    },
+    {
+      "rank": 19,
+      "output": null,
+      "start_s": 212.6,
+      "end_s": 241.94,
+      "duration_s": 29.34,
+      "score": 71.18,
+      "judged_by_llm": false,
+      "prefilter_score": 71.18,
+      "sub_scores": {
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 60.40042812375867,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly m…"
+    },
+    {
+      "rank": 20,
+      "output": null,
+      "start_s": 189.84,
+      "end_s": 222.78,
+      "duration_s": 32.94,
+      "score": 71.06,
+      "judged_by_llm": false,
+      "prefilter_score": 71.06,
+      "sub_scores": {
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 61.0731414868106,
+        "emphasis": 91.07468123861567,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I turn the desk into a transparent screen. Whenever you place your phone on the desk, our little fairy cat of light and power moves under it. It then summons the mysterious electric power from the cyber world to charge your phone. Once one …"
+    },
+    {
+      "rank": 21,
+      "output": null,
+      "start_s": 212.6,
+      "end_s": 239.4,
+      "duration_s": 26.8,
+      "score": 70.8,
+      "judged_by_llm": false,
+      "prefilter_score": 70.8,
+      "sub_scores": {
+        "audio_peak": 40.92542470231033
+      },
+      "signals": {
+        "audio_peak": 40.92542470231033,
+        "speech_rate": 57.3775904649414,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly m…"
+    },
+    {
+      "rank": 22,
+      "output": null,
+      "start_s": 200.3,
+      "end_s": 226.68,
+      "duration_s": 26.38,
+      "score": 70.11,
+      "judged_by_llm": false,
+      "prefilter_score": 70.11,
+      "sub_scores": {
+        "audio_peak": 43.29813471526856
+      },
+      "signals": {
+        "audio_peak": 43.29813471526856,
+        "speech_rate": 49.796567598082305,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Once one device is full, the desk looks for the next device it can charge and start charging it. When there is nothing left, the coil returns under the keyboard. I also put a receiver coil under the keyboard so we can charge wirelessly too.…"
+    },
+    {
+      "rank": 23,
+      "output": null,
+      "start_s": 196.26,
+      "end_s": 226.68,
+      "duration_s": 30.42,
+      "score": 70.01,
+      "judged_by_llm": false,
+      "prefilter_score": 70.01,
+      "sub_scores": {
+        "audio_peak": 43.29813471526856
+      },
+      "signals": {
+        "audio_peak": 43.29813471526856,
+        "speech_rate": 50.66046571027192,
+        "emphasis": 98.61932938856012,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "It then summons the mysterious electric power from the cyber world to charge your phone. Once one device is full, the desk looks for the next device it can charge and start charging it. When there is nothing left, the coil returns under the…"
+    },
+    {
+      "rank": 24,
+      "output": null,
+      "start_s": 205.18,
+      "end_s": 235.46,
+      "duration_s": 30.28,
+      "score": 69.63,
+      "judged_by_llm": false,
+      "prefilter_score": 69.63,
+      "sub_scores": {
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 53.5584069072351,
+        "emphasis": 99.07529722589167,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "When there is nothing left, the coil returns under the keyboard. I also put a receiver coil under the keyboard so we can charge wirelessly too. Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? …"
+    },
+    {
+      "rank": 25,
+      "output": null,
+      "start_s": 208.06,
+      "end_s": 235.46,
+      "duration_s": 27.4,
+      "score": 69.63,
+      "judged_by_llm": false,
+      "prefilter_score": 69.63,
+      "sub_scores": {
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 52.617497243081424,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I also put a receiver coil under the keyboard so we can charge wirelessly too. Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from…"
+    },
+    {
+      "rank": 26,
+      "output": null,
+      "start_s": 216.12,
+      "end_s": 248.48,
+      "duration_s": 32.36,
+      "score": 69.57,
+      "judged_by_llm": false,
+      "prefilter_score": 69.57,
+      "sub_scores": {
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 59.63466309770489,
+        "emphasis": 92.70704573547594,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly moves between them. If the coil moves faster than the device…"
+    },
+    {
+      "rank": 27,
+      "output": null,
+      "start_s": 205.18,
+      "end_s": 233.46,
+      "duration_s": 28.28,
+      "score": 69.13,
+      "judged_by_llm": false,
+      "prefilter_score": 69.13,
+      "sub_scores": {
+        "audio_peak": 40.29479946825021
+      },
+      "signals": {
+        "audio_peak": 40.29479946825021,
+        "speech_rate": 50.121421957200866,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "When there is nothing left, the coil returns under the keyboard. I also put a receiver coil under the keyboard so we can charge wirelessly too. Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? …"
+    },
+    {
+      "rank": 28,
+      "output": null,
+      "start_s": 216.12,
+      "end_s": 246.28,
+      "duration_s": 30.16,
+      "score": 69.08,
+      "judged_by_llm": false,
+      "prefilter_score": 69.08,
+      "sub_scores": {
+        "audio_peak": 39.10696374345346
+      },
+      "signals": {
+        "audio_peak": 39.10696374345346,
+        "speech_rate": 52.47650420777443,
+        "emphasis": 99.46949602122017,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from three cups? Of course. When the desk finds several devices, the coil quickly moves between them. If the coil moves faster than the device…"
+    },
+    {
+      "rank": 29,
+      "output": null,
+      "start_s": 191.88,
+      "end_s": 226.68,
+      "duration_s": 34.8,
+      "score": 69.06,
+      "judged_by_llm": false,
+      "prefilter_score": 69.06,
+      "sub_scores": {
+        "audio_peak": 44.66489491193514
+      },
+      "signals": {
+        "audio_peak": 44.66489491193514,
+        "speech_rate": 55.95339245844699,
+        "emphasis": 86.20689655172411,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "Whenever you place your phone on the desk, our little fairy cat of light and power moves under it. It then summons the mysterious electric power from the cyber world to charge your phone. Once one device is full, the desk looks for the next…"
+    },
+    {
+      "rank": 30,
+      "output": null,
+      "start_s": 208.06,
+      "end_s": 237.22,
+      "duration_s": 29.16,
+      "score": 69.04,
+      "judged_by_llm": false,
+      "prefilter_score": 69.04,
+      "sub_scores": {
+        "audio_peak": 39.10696374345346
+      },
+      "signals": {
+        "audio_peak": 39.10696374345346,
+        "speech_rate": 51.77169375610626,
+        "emphasis": 100.0,
+        "duration_fit": 100.0
+      },
+      "reason": null,
+      "title": null,
+      "refined_from": null,
+      "text": "I also put a receiver coil under the keyboard so we can charge wirelessly too. Some of you may ask, but hey, your desk only had one coil. Can it charge three devices at once? Like air power? I don't know. Can you use one straw to drink from…"
+    }
+  ]
+}

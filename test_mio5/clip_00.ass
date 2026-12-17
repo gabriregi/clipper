@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Charge 3 devices\Nat once?
+Dialogue: 0,0:00:00.00,0:00:00.68,Default,,0,0,0,,{\k20}Can {\k10}it {\k20}charge {\k18}three
+Dialogue: 0,0:00:00.68,0:00:01.90,Default,,0,0,0,,{\k38}devices {\k22}at {\k30}once? {\k10}Like
+Dialogue: 0,0:00:01.90,0:00:02.98,Default,,0,0,0,,{\k24}air {\k24}power? {\k20}I {\k14}don't
+Dialogue: 0,0:00:02.98,0:00:03.66,Default,,0,0,0,,{\k16}know. {\k12}Can {\k12}you {\k12}use
+Dialogue: 0,0:00:03.66,0:00:04.44,Default,,0,0,0,,{\k18}one {\k22}straw {\k20}to {\k18}drink
+Dialogue: 0,0:00:04.44,0:00:06.40,Default,,0,0,0,,{\k16}from {\k22}three {\k30}cups? {\k40}Of
+Dialogue: 0,0:00:06.40,0:00:07.60,Default,,0,0,0,,{\k26}course. {\k22}When {\k10}the {\k30}desk
+Dialogue: 0,0:00:07.60,0:00:09.02,Default,,0,0,0,,{\k28}finds {\k30}several {\k42}devices, {\k10}the
+Dialogue: 0,0:00:09.02,0:00:10.34,Default,,0,0,0,,{\k34}coil {\k34}quickly {\k34}moves {\k30}between
+Dialogue: 0,0:00:10.34,0:00:11.40,Default,,0,0,0,,{\k22}them. {\k22}If {\k14}the {\k32}coil
+Dialogue: 0,0:00:11.40,0:00:12.48,Default,,0,0,0,,{\k28}moves {\k52}faster {\k14}than {\k14}the
+Dialogue: 0,0:00:12.48,0:00:13.64,Default,,0,0,0,,{\k30}devices {\k24}can {\k34}notice, {\k12}then
+Dialogue: 0,0:00:13.64,0:00:14.56,Default,,0,0,0,,{\k16}from {\k20}our {\k22}view, {\k20}it's
+Dialogue: 0,0:00:14.56,0:00:15.80,Default,,0,0,0,,{\k36}{\1c&H00D7FF&}charging{\r} {\k26}all {\k26}three {\k36}at
+Dialogue: 0,0:00:15.80,0:00:16.88,Default,,0,0,0,,{\k32}once. {\k20}I {\k16}just {\k20}made
+Dialogue: 0,0:00:16.88,0:00:17.66,Default,,0,0,0,,{\k12}all {\k14}that {\k20}up. {\k22}I
+Dialogue: 0,0:00:17.66,0:00:18.38,Default,,0,0,0,,{\k18}also {\k16}put {\k12}two {\k26}fixed
+Dialogue: 0,0:00:18.38,0:00:19.34,Default,,0,0,0,,{\k40}coils {\k20}in {\k10}the {\k26}corner.
+Dialogue: 0,0:00:19.34,0:00:20.38,Default,,0,0,0,,{\k24}You {\k12}can {\k32}charge {\k36}extra
+Dialogue: 0,0:00:20.38,0:00:21.64,Default,,0,0,0,,{\k38}devices {\k34}there. {\k24}There {\k12}is
+Dialogue: 0,0:00:21.64,0:00:22.46,Default,,0,0,0,,{\k22}also {\k16}a {\k16}Mac {\k28}mini
+Dialogue: 0,0:00:22.46,0:00:23.52,Default,,0,0,0,,{\k36}inside {\k18}the {\k28}desk. {\k8}You
+Dialogue: 0,0:00:23.52,0:00:24.42,Default,,0,0,0,,{\k12}can {\k30}connect {\k14}a {\k34}monitor
+Dialogue: 0,0:00:24.42,0:00:25.36,Default,,0,0,0,,{\k34}and {\k32}use {\k12}it {\k16}as
+Dialogue: 0,0:00:25.36,0:00:25.82,Default,,0,0,0,,{\k8}a {\k38}{\1c&H00D7FF&}computer.{\r}

@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}The absurdity of\NAndrew Garfield's\Nfirst movie
+Dialogue: 0,0:00:00.00,0:00:00.54,Default,,0,0,0,,{\k10}What {\k8}do {\k8}you {\k28}see?
+Dialogue: 0,0:00:01.30,0:00:02.20,Default,,0,0,0,,{\k40}What {\k4}do {\k4}you {\k42}feel?
+Dialogue: 0,0:00:02.50,0:00:04.54,Default,,0,0,0,,{\k30}What {\k24}is {\k44}Andrew {\k106}{\1c&H00D7FF&}Garfield's{\r}
+Dialogue: 0,0:00:04.54,0:00:06.58,Default,,0,0,0,,{\k60}accent? {\k22}This {\k18}one. {\k40}It's
+Dialogue: 0,0:00:06.58,0:00:07.46,Default,,0,0,0,,{\k8}an {\k20}English {\k30}one. {\k18}I
+Dialogue: 0,0:00:07.46,0:00:08.06,Default,,0,0,0,,{\k14}was {\k18}born {\k14}in {\k14}Los
+Dialogue: 0,0:00:08.06,0:00:09.02,Default,,0,0,0,,{\k36}Angeles, {\k8}but {\k8}I {\k16}was
+Dialogue: 0,0:00:09.02,0:00:10.16,Default,,0,0,0,,{\k28}raised {\k18}in {\k28}England. {\k28}South
+Dialogue: 0,0:00:10.16,0:00:11.60,Default,,0,0,0,,{\k14}of {\k26}England, {\k24}{\1c&H00D7FF&}specifically.{\r} {\k40}{\1c&H00D7FF&}Banstead,{\r}
+Dialogue: 0,0:00:11.70,0:00:13.86,Default,,0,0,0,,{\k38}Surrey. {\k52}{\1c&H00D7FF&}SM71DY{\r} {\k44}is {\k14}my
+Dialogue: 0,0:00:13.86,0:00:15.38,Default,,0,0,0,,{\k54}{\1c&H00D7FF&}postcode,{\r} {\k14}or {\k30}was. {\k18}What
+Dialogue: 0,0:00:15.38,0:00:17.68,Default,,0,0,0,,{\k40}was {\k46}Andrew {\k108}{\1c&H00D7FF&}Garfield's{\r} {\k36}first
+Dialogue: 0,0:00:17.68,0:00:19.58,Default,,0,0,0,,{\k54}movie? {\k40}Lions {\k26}for {\k50}Lambs.
+Dialogue: 0,0:00:19.70,0:00:21.16,Default,,0,0,0,,{\k14}A {\k44}{\1c&H00D7FF&}ridiculous{\r} {\k44}first {\k44}movie
+Dialogue: 0,0:00:21.16,0:00:22.48,Default,,0,0,0,,{\k34}to {\k20}do, {\k30}because {\k36}Robert
+Dialogue: 0,0:00:22.48,0:00:24.00,Default,,0,0,0,,{\k34}Redford {\k16}was {\k44}{\1c&H00D7FF&}directing{\r} {\k58}and
+Dialogue: 0,0:00:24.00,0:00:25.26,Default,,0,0,0,,{\k48}{\1c&H00D7FF&}starring.{\r} {\k30}Next {\k14}on {\k10}the
+Dialogue: 0,0:00:25.26,0:00:26.30,Default,,0,0,0,,{\k18}call {\k28}sheet {\k22}was {\k36}Meryl
+Dialogue: 0,0:00:26.30,0:00:27.40,Default,,0,0,0,,{\k42}Streep. {\k4}And {\k10}then {\k24}after
+Dialogue: 0,0:00:27.40,0:00:28.78,Default,,0,0,0,,{\k34}Meryl {\k26}Streep {\k20}was {\k58}Thomas
+Dialogue: 0,0:00:28.78,0:00:30.12,Default,,0,0,0,,{\k46}Cruise. {\k20}And {\k12}then {\k22}after
+Dialogue: 0,0:00:30.12,0:00:31.00,Default,,0,0,0,,{\k28}that, {\k20}it {\k14}was {\k16}this
+Dialogue: 0,0:00:31.00,0:00:32.34,Default,,0,0,0,,{\k24}little {\k48}child {\k32}called {\k30}Andrew
+Dialogue: 0,0:00:32.34,0:00:33.30,Default,,0,0,0,,{\k56}{\1c&H00D7FF&}Garfield{\r} {\k14}that {\k10}had {\k16}never
+Dialogue: 0,0:00:33.30,0:00:34.12,Default,,0,0,0,,{\k16}made {\k10}a {\k20}film {\k36}before.

@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,TikTok Sans ExtraBold,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,130,130,384,1
+Style: Title,TikTok Sans ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,130,130,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\fad(200,300)}Charging 3 devices\Nwith one coil?
+Dialogue: 0,0:00:00.00,0:00:00.84,Default,,0,0,0,,{\k30}{\1c&H00D7FF&}Whenever{\r} {\k24}you {\k20}place {\k10}your
+Dialogue: 0,0:00:00.84,0:00:01.46,Default,,0,0,0,,{\k18}phone {\k10}on {\k6}the {\k28}desk,
+Dialogue: 0,0:00:01.70,0:00:02.54,Default,,0,0,0,,{\k16}our {\k16}little {\k26}fairy {\k26}cat
+Dialogue: 0,0:00:02.54,0:00:03.38,Default,,0,0,0,,{\k22}of {\k26}light {\k14}and {\k22}power
+Dialogue: 0,0:00:03.38,0:00:04.72,Default,,0,0,0,,{\k40}moves {\k24}under {\k18}it. {\k34}It
+Dialogue: 0,0:00:04.72,0:00:05.76,Default,,0,0,0,,{\k16}then {\k36}summons {\k12}the {\k40}{\1c&H00D7FF&}mysterious{\r}
+Dialogue: 0,0:00:05.76,0:00:06.90,Default,,0,0,0,,{\k40}{\1c&H00D7FF&}electric{\r} {\k26}power {\k34}from {\k14}the
+Dialogue: 0,0:00:06.90,0:00:07.86,Default,,0,0,0,,{\k26}cyber {\k32}world {\k20}to {\k18}charge
+Dialogue: 0,0:00:07.86,0:00:08.80,Default,,0,0,0,,{\k16}your {\k22}phone. {\k20}Once {\k18}one
+Dialogue: 0,0:00:08.80,0:00:09.94,Default,,0,0,0,,{\k28}device {\k20}is {\k26}full, {\k12}the
+Dialogue: 0,0:00:09.94,0:00:10.80,Default,,0,0,0,,{\k36}desk {\k24}looks {\k14}for {\k12}the
+Dialogue: 0,0:00:10.80,0:00:11.72,Default,,0,0,0,,{\k22}next {\k34}device {\k24}it {\k12}can
+Dialogue: 0,0:00:11.72,0:00:13.02,Default,,0,0,0,,{\k34}charge {\k40}and {\k22}start {\k34}{\1c&H00D7FF&}charging{\r}
+Dialogue: 0,0:00:13.02,0:00:13.82,Default,,0,0,0,,{\k18}it. {\k26}When {\k14}there {\k12}is
+Dialogue: 0,0:00:13.82,0:00:14.98,Default,,0,0,0,,{\k24}nothing {\k30}left, {\k14}the {\k30}coil
+Dialogue: 0,0:00:14.98,0:00:16.18,Default,,0,0,0,,{\k42}returns {\k34}under {\k12}the {\k32}{\1c&H00D7FF&}keyboard.{\r}
+Dialogue: 0,0:00:16.18,0:00:17.12,Default,,0,0,0,,{\k54}I {\k18}also {\k14}put {\k8}a
+Dialogue: 0,0:00:17.12,0:00:18.32,Default,,0,0,0,,{\k36}{\1c&H00D7FF&}receiver{\r} {\k36}coil {\k32}under {\k16}the
+Dialogue: 0,0:00:18.32,0:00:19.24,Default,,0,0,0,,{\k34}{\1c&H00D7FF&}keyboard{\r} {\k38}so {\k10}we {\k10}can
+Dialogue: 0,0:00:19.24,0:00:21.12,Default,,0,0,0,,{\k32}charge {\k58}{\1c&H00D7FF&}wirelessly{\r} {\k26}too. {\k40}Some
+Dialogue: 0,0:00:21.12,0:00:21.78,Default,,0,0,0,,{\k10}of {\k10}you {\k16}may {\k30}ask,
+Dialogue: 0,0:00:21.92,0:00:23.06,Default,,0,0,0,,{\k20}but {\k20}hey, {\k12}your {\k28}desk
+Dialogue: 0,0:00:23.06,0:00:24.06,Default,,0,0,0,,{\k20}only {\k16}had {\k24}one {\k40}coil.
+Dialogue: 0,0:00:24.24,0:00:24.92,Default,,0,0,0,,{\k20}Can {\k10}it {\k20}charge {\k18}three
+Dialogue: 0,0:00:24.92,0:00:26.14,Default,,0,0,0,,{\k38}devices {\k22}at {\k30}once? {\k10}Like
+Dialogue: 0,0:00:26.14,0:00:27.22,Default,,0,0,0,,{\k24}air {\k24}power? {\k20}I {\k14}don't
+Dialogue: 0,0:00:27.22,0:00:27.90,Default,,0,0,0,,{\k16}know. {\k12}Can {\k12}you {\k12}use
+Dialogue: 0,0:00:27.90,0:00:28.68,Default,,0,0,0,,{\k18}one {\k22}straw {\k20}to {\k18}drink
+Dialogue: 0,0:00:28.68,0:00:29.36,Default,,0,0,0,,{\k16}from {\k22}three {\k30}cups?

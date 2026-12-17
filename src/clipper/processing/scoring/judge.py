@@ -10,6 +10,7 @@ from __future__ import annotations
 from pydantic import BaseModel, ConfigDict, Field
 
 from clipper.contracts import Candidate, LLMProvider, SubScores
+from clipper.language import language_name
 
 JUDGE_SYSTEM = """\
 Sei l'editor di un creator che ritaglia i propri video lunghi in clip verticali \
@@ -22,8 +23,12 @@ Voti interi da 0 a 100:
 apre una curiosità, affermazione controintuitiva o forte, conflitto, promessa concreta \
 ("ecco perché…", "nessuno ti dice che…"). 20 = saluti, "allora", "come dicevo", inizio a \
 metà frase o che rimanda a qualcosa detto prima ("questo", "come abbiamo visto").
-- standalone_coherence: chi non ha visto il video capisce tutto? Penalizza pronomi e \
-riferimenti senza antecedente, termini mai spiegati, "prima vi ho detto".
+- standalone_coherence: chi scorre non ha visto il video: sa solo quello che dice il \
+segmento e il titolo in sovrimpressione. Capisce entro 5 secondi di cosa si parla (qual è \
+il soggetto, cosa sta succedendo)? 90+ = il segmento presenta da solo il soggetto; 60 = \
+si capisce solo grazie a un buon titolo; 30 o meno = parte a metà di una storia ("it", \
+"the desk", "two hours later", "press it") senza dire di cosa si tratta. Penalizza \
+pronomi e riferimenti senza antecedente, termini mai spiegati, "prima vi ho detto".
 - emotional_peak: c'è un momento forte (sorpresa, risata, tensione, rivelazione, \
 vulnerabilità, entusiasmo)?
 - payoff: la curiosità aperta dall'inizio si chiude? 90+ = risposta, twist, battuta finale \
@@ -39,14 +44,27 @@ condivideresti davvero superano 75. In `reason` scrivi in una frase il punto di 
 principale e il difetto principale.
 
 In `hook_text` scrivi il titolo da mostrare in sovrimpressione nei primi secondi: al \
-massimo 8 parole, nella lingua del transcript, che apra una curiosità senza svelare il \
-finale. Niente hashtag, emoji o virgolette.
+massimo 8 parole, nella lingua del transcript. Deve dire di cosa si parla (il soggetto del \
+video, se il segmento non lo nomina) e aprire una curiosità senza svelare il finale: chi \
+guarda deve capire subito cosa sta vedendo. Su un video in cui il creator costruisce una \
+scrivania, "I built a desk that charges anything" è meglio di "Charge 3 devices at once?". \
+Niente hashtag, emoji o virgolette.
 Rispondi solo con l'oggetto JSON richiesto."""
 
 JUDGE_USER = """\
-Durata del segmento: {duration_s:.0f} s
-Trascrizione:
-\"\"\"{text}\"\"\""""
+{context}Durata del segmento: {duration_s:.0f} s
+Trascrizione del segmento:
+\"\"\"{text}\"\"\"{language}"""
+
+# La lingua del titolo va detta per nome: con "nella lingua del transcript" e il prompt in
+# italiano, il modello a volte scrive il titolo in italiano su un video in inglese (ADR 0022).
+LANGUAGE_LINE = "\nScrivi hook_text in {name}, la lingua della trascrizione."
+
+# Il riassunto del video intero (ADR 0023): serve a giudicare cosa manca a chi vede solo il
+# segmento, non a premiare il segmento per cose che non dice.
+CONTEXT = """\
+Il video intero da cui viene il segmento (chi guarda la clip NON lo conosce): {context}
+"""
 
 
 class ClipJudgement(BaseModel):
@@ -78,12 +96,25 @@ def truncate(text: str, max_chars: int) -> str:
     return text if len(text) <= max_chars else text[:max_chars].rstrip() + " …"
 
 
-def judge_prompt(candidate: Candidate, max_chars: int) -> str:
+def judge_prompt(
+    candidate: Candidate, max_chars: int, language: str | None = None, video_context: str = ""
+) -> str:
+    name = language_name(language)
     return JUDGE_USER.format(
-        duration_s=candidate.duration_ms / 1000, text=truncate(candidate.text, max_chars)
+        context=CONTEXT.format(context=video_context) if video_context else "",
+        duration_s=candidate.duration_ms / 1000,
+        text=truncate(candidate.text, max_chars),
+        language=LANGUAGE_LINE.format(name=name) if name else "",
     )
 
 
-def judge_candidate(llm: LLMProvider, candidate: Candidate, max_chars: int) -> ClipJudgement:
+def judge_candidate(
+    llm: LLMProvider,
+    candidate: Candidate,
+    max_chars: int,
+    language: str | None = None,
+    video_context: str = "",
+) -> ClipJudgement:
     """Una sola chiamata logica all'LLM (i retry di validazione li gestisce il provider)."""
-    return llm.generate_json(JUDGE_SYSTEM, judge_prompt(candidate, max_chars), ClipJudgement)
+    prompt = judge_prompt(candidate, max_chars, language, video_context)
+    return llm.generate_json(JUDGE_SYSTEM, prompt, ClipJudgement)
